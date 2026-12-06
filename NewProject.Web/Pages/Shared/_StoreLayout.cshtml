@@ -11,17 +11,28 @@
 
     var apiBaseUrl = Configuration["ApiSettings:BaseUrl"] ?? "";
 
-
-
     bool isCustomer =
         !string.IsNullOrWhiteSpace(token) &&
-        string.Equals(role, "Customer",
-            StringComparison.OrdinalIgnoreCase);
+        string.Equals(role, "Customer", StringComparison.OrdinalIgnoreCase);
 
     bool isAdmin =
         !string.IsNullOrWhiteSpace(token) &&
-        string.Equals(role, "Admin",
-            StringComparison.OrdinalIgnoreCase);
+        string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase);
+
+    string? profileImageUrl = null;
+
+    if (!string.IsNullOrWhiteSpace(profileImage))
+    {
+        if (Uri.TryCreate(profileImage, UriKind.Absolute, out var absoluteUri))
+        {
+            profileImageUrl = absoluteUri.ToString();
+        }
+        else
+        {
+            profileImageUrl =
+                $"{apiBaseUrl.TrimEnd('/')}/{profileImage.TrimStart('/')}";
+        }
+    }
 }
 
 @{
@@ -48,115 +59,60 @@
 
 <head>
     <meta charset="utf-8" />
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>@ViewData["Title"] - NOYA</title>
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet" />
 
+    <!-- Icons -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-    <link rel="stylesheet"
-          href="~/css/store.css"
-          asp-append-version="true" />
+    <!-- Main Store CSS -->
+    <link rel="stylesheet" href="~/css/store.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-shopping.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-brands.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-products.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-header.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-footer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-search.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/product-details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-video.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-statement.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-tarzan.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/noya-story.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-gaming.css" asp-append-version="true" />
 
-    <link rel="stylesheet"
-          href="~/css/auth.css"
-          asp-append-version="true" />
+    <!-- Customer Pages CSS -->
+    <link rel="stylesheet" href="~/css/store-account-profile.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-support.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-my-orders.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-order-details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store-contact.css" asp-append-version="true" />
 
-    <link rel="stylesheet"
-          href="~/css/store-shopping.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-brands.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-home.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-products.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-header.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-footer.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-search.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/product-details.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-      href="~/css/store-video.css"
-      asp-append-version="true" />
-
-    <link rel="stylesheet"
-      href="~/css/store-statement.css"
-      asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-base.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-tarzan.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/noya-story.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-gaming.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-account-profile.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-support.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-my-orders.css"
-          asp-append-version="true" />
-
-    <link rel="stylesheet"
-          href="~/css/store-order-details.css"
-          asp-append-version="true" />
- 
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body class="store-body">
 
-    <!-- header -->
+    <!-- HEADER -->
     <header class="store-header">
 
         <div class="header-inner">
-        
+
+            <!-- BRAND -->
             <div class="noya-festive-brand">
 
-                <!-- Left Bengali decoration -->
-                <div class="boishakh-decoration left-decoration"
-                     aria-hidden="true">
+                <div class="boishakh-decoration left-decoration" aria-hidden="true">
                     <span class="folk-flower">✿</span>
                     <span class="folk-star">✦</span>
                     <span class="folk-dot">●</span>
@@ -169,9 +125,7 @@
                          class="store-navbar-logo" />
                 </a>
 
-                <!-- Right Bengali decoration -->
-                <div class="boishakh-decoration right-decoration"
-                     aria-hidden="true">
+                <div class="boishakh-decoration right-decoration" aria-hidden="true">
                     <span class="folk-flower">❀</span>
                     <span class="folk-star">✧</span>
                     <span class="folk-dot">●</span>
@@ -179,13 +133,10 @@
 
             </div>
 
-
-
-            @* Navabar *@
+            <!-- DESKTOP NAVIGATION -->
             <nav class="main-navigation">
 
-
-                @* TARZAN WALKING TRACK *@
+                <!-- Animated Dragon -->
                 <div class="navbar-tarzan" aria-hidden="true">
                     <img src="~/images/animations/Armoured Dragon Fire-Breathing Animation.gif"
                          asp-append-version="true"
@@ -194,11 +145,7 @@
                          draggable="false" />
                 </div>
 
-                @*end*@
-
-
-
-                <a asp-page="/Index" class="nav-link active">
+                <a asp-page="/Index" class="nav-link">
                     Home
                 </a>
 
@@ -206,7 +153,7 @@
                     Products
                 </a>
 
-                @* Categories Dropdown *@
+                <!-- Categories -->
                 <div class="nav-dropdown">
 
                     <a asp-page="/Categories" class="nav-link">
@@ -226,20 +173,14 @@
                             <a asp-page="/Products"
                                asp-route-CategoryId="@category.Id"
                                class="dropdown-item">
-
                                 @category.Name
-
                             </a>
                         }
 
                     </div>
-
                 </div>
 
-
-
-
-                @* Brands Dropdown *@
+                <!-- Brands -->
                 <div class="nav-dropdown">
 
                     <a asp-page="/Brands" class="nav-link">
@@ -259,32 +200,25 @@
                             <a asp-page="/Products"
                                asp-route-BrandId="@brand.Id"
                                class="dropdown-item">
-
                                 @brand.Name
-
                             </a>
                         }
 
                     </div>
-
                 </div>
 
                 <a asp-page="/About" class="nav-link">
                     About
                 </a>
 
-                <a asp-page="/Index"
-                   asp-fragment="contact"
-                   class="nav-link">
+                <!-- FIXED: Contact now opens Contact page -->
+                <a asp-page="/Contact" class="nav-link">
                     Contact
                 </a>
 
             </nav>
 
-
-
-            @* search*@
-                        
+            <!-- SEARCH -->
             <form method="get"
                   asp-page="/Search"
                   class="header-search">
@@ -303,25 +237,21 @@
 
             </form>
 
-
-
-            
-            
-            
+            <!-- HEADER ACTIONS -->
             <div class="header-actions">
 
-                @* Customer account *@
                 @if (isCustomer)
                 {
+                    <!-- CUSTOMER ACCOUNT -->
                     <details class="profile-menu-wrapper">
 
-                        
                         <summary class="icon-action profile-menu-trigger"
                                  title="My Account"
                                  aria-label="My Account">
-                            @if (!string.IsNullOrWhiteSpace(profileImage))
+
+                            @if (!string.IsNullOrWhiteSpace(profileImageUrl))
                             {
-                                <img src="@($"{apiBaseUrl.TrimEnd('/')}{profileImage}")"
+                                <img src="@profileImageUrl"
                                      alt="Profile"
                                      class="navbar-profile-avatar" />
                             }
@@ -329,32 +259,29 @@
                             {
                                 <i data-lucide="user-round"></i>
                             }
+
                         </summary>
 
-
-                        
                         <div class="profile-menu">
 
-                            <a asp-page="/Account"
-                               class="profile-menu-link">
-
+                            <a asp-page="/Account" class="profile-menu-link">
                                 <i data-lucide="user-round"></i>
                                 <span>My Profile</span>
-
                             </a>
 
-                            <a asp-page="/MyOrders"
-                               class="profile-menu-link">
+                            <a asp-page="/MyOrders" class="profile-menu-link">
                                 <i data-lucide="package"></i>
                                 <span>My Orders</span>
                             </a>
 
-                            <a asp-page="/Cart"
-                               class="profile-menu-link">
-
+                            <a asp-page="/Cart" class="profile-menu-link">
                                 <i data-lucide="shopping-cart"></i>
                                 <span>My Cart</span>
+                            </a>
 
+                            <a asp-page="/MySupport" class="profile-menu-link">
+                                <i data-lucide="headset"></i>
+                                <span>My Support</span>
                             </a>
 
                             <form method="post"
@@ -373,7 +300,6 @@
 
                         </div>
 
-
                     </details>
 
                     @if (!string.IsNullOrWhiteSpace(userName))
@@ -381,18 +307,18 @@
                         <span class="account-name">@userName</span>
                     }
                 }
-
-                @* Admin account *@
                 else if (isAdmin)
                 {
+                    <!-- ADMIN ACCOUNT -->
                     <details class="profile-menu-wrapper">
 
                         <summary class="icon-action profile-menu-trigger"
                                  title="My Account"
                                  aria-label="My Account">
-                            @if (!string.IsNullOrWhiteSpace(profileImage))
+
+                            @if (!string.IsNullOrWhiteSpace(profileImageUrl))
                             {
-                                <img src="@($"{apiBaseUrl.TrimEnd('/')}{profileImage}")"
+                                <img src="@profileImageUrl"
                                      alt="Profile"
                                      class="navbar-profile-avatar" />
                             }
@@ -400,16 +326,14 @@
                             {
                                 <i data-lucide="user-round"></i>
                             }
+
                         </summary>
 
                         <div class="profile-menu">
 
-                            <a asp-page="/Dashboard"
-                               class="profile-menu-link">
-
+                            <a asp-page="/Dashboard" class="profile-menu-link">
                                 <i data-lucide="layout-dashboard"></i>
                                 <span>My Dashboard</span>
-
                             </a>
 
                             <form method="post"
@@ -435,15 +359,15 @@
                         <span class="account-name">@userName</span>
                     }
                 }
-
-                @* Guest login with original jumping monkey *@
                 else
                 {
+                    <!-- GUEST LOGIN -->
                     <a asp-page="/LoginPage"
                        class="login-monkey-link"
                        title="Login">
 
                         <img src="~/images/Animated Monkey King Jump Sequence-2.gif"
+                             asp-append-version="true"
                              alt="Login"
                              class="login-monkey" />
 
@@ -452,10 +376,11 @@
                     </a>
                 }
 
-                @* Cart always visible *@
+                <!-- CART -->
                 <a asp-page="/Cart"
                    class="icon-action cart-action"
-                   title="Shopping Cart">
+                   title="Shopping Cart"
+                   aria-label="Shopping Cart">
 
                     <i data-lucide="shopping-cart"></i>
 
@@ -463,28 +388,23 @@
 
             </div>
 
-
-
-
-        <!-- mobile navigation -->
+        </div>
+        <!-- FIXED: header-inner is now properly closed -->
+        <!-- MOBILE NAVIGATION -->
         <nav class="mobile-navigation">
 
             <a asp-page="/Index">Home</a>
-
             <a asp-page="/Categories">Categories</a>
+            <a asp-page="/Products">Products</a>
+            <a asp-page="/Brands">Brands</a>
+            <a asp-page="/About">About</a>
+            <a asp-page="/Contact">Contact</a>
 
-            <a asp-page="/Products">
-                Products
-            </a>
-
-            <a asp-page="/Brands" class="nav-link">
-                Brands
-            </a>
-
-                @if (isCustomer)
-                {
-                    <a asp-page="/MyOrders">Orders</a>
-                }
+            @if (isCustomer)
+            {
+                <a asp-page="/MyOrders">Orders</a>
+                <a asp-page="/MySupport">My Support</a>
+            }
 
             @if (isAdmin)
             {
@@ -495,22 +415,16 @@
 
     </header>
 
+    <!-- PAGE CONTENT -->
     <main>
         @RenderBody()
     </main>
 
-
-
-    <!-- Footer -->
-
+    <!-- FOOTER -->
     <footer class="store-footer noya-heritage-footer" id="contact">
 
-        <!-- Subtle Bengali corner decorations -->
-        <div class="footer-corner footer-corner-left"
-             aria-hidden="true"></div>
-
-        <div class="footer-corner footer-corner-right"
-             aria-hidden="true"></div>
+        <div class="footer-corner footer-corner-left" aria-hidden="true"></div>
+        <div class="footer-corner footer-corner-right" aria-hidden="true"></div>
 
         <!-- Animated Kite -->
         <div class="noya-kite" aria-hidden="true">
@@ -522,19 +436,19 @@
                     <linearGradient id="kiteGradient"
                                     x1="0" y1="0"
                                     x2="1" y2="1">
+
                         <stop offset="0%" stop-color="#E94B43" />
                         <stop offset="48%" stop-color="#F4A340" />
                         <stop offset="100%" stop-color="#269B69" />
+
                     </linearGradient>
                 </defs>
 
-                <!-- Kite body -->
                 <path d="M60 5 L112 55 L60 105 L8 55 Z"
                       fill="url(#kiteGradient)"
                       stroke="#263D32"
                       stroke-width="1.5" />
 
-                <!-- Kite sections -->
                 <path d="M60 5 L60 105"
                       stroke="#FFFFFF"
                       stroke-width="1.5"
@@ -553,7 +467,6 @@
                       fill="#269B69"
                       opacity=".65" />
 
-                <!-- Kite tail -->
                 <path class="kite-tail"
                       d="M60 105 C43 128 83 139 60 160 C50 169 48 175 45 185"
                       fill="none"
@@ -562,7 +475,6 @@
                       stroke-linecap="round"
                       stroke-dasharray="3 4" />
 
-                <!-- Tail ribbons -->
                 <path d="M54 126 L43 137 L55 139 Z"
                       fill="#E94B43" />
 
@@ -573,15 +485,16 @@
 
         </div>
 
-        <!-- Footer Content -->
+        <!-- FOOTER CONTENT -->
         <div class="footer-inner">
 
-            <!-- Brand -->
+            <!-- BRAND -->
             <div class="footer-brand">
 
                 <a asp-page="/Index" class="footer-logo">
 
                     <img src="~/images/logo/NOYA Fresh & Modern Logo (1).png"
+                         asp-append-version="true"
                          alt="NOYA - Fresh and Modern"
                          class="noya-logo" />
 
@@ -594,7 +507,7 @@
 
             </div>
 
-            <!-- Quick Links -->
+            <!-- QUICK LINKS -->
             <div class="footer-column">
 
                 <h4>Quick Links</h4>
@@ -606,7 +519,7 @@
 
             </div>
 
-            <!-- My Account -->
+            <!-- MY ACCOUNT -->
             <div class="footer-column">
 
                 <h4>My Account</h4>
@@ -626,19 +539,20 @@
 
             </div>
 
-            <!-- Information -->
+            <!-- INFORMATION -->
             <div class="footer-column">
 
                 <h4>Information</h4>
 
                 <a asp-page="/Privacy">Privacy Policy</a>
-                <a asp-page="/Index" asp-fragment="about">About Us</a>
+                <a asp-page="/About">About Us</a>
                 <a asp-page="/Contact">Contact Us</a>
+
             </div>
 
         </div>
 
-        <!-- Bottom Bar -->
+        <!-- FOOTER BOTTOM -->
         <div class="footer-bottom">
 
             <p>
@@ -654,21 +568,19 @@
 
     </footer>
 
-
-    @await RenderSectionAsync("Styles", required: false)
+    <!-- PAGE SCRIPTS -->
     @await RenderSectionAsync("Scripts", required: false)
 
+    <!-- LUCIDE ICONS -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
             document.addEventListener("DOMContentLoaded", function () {
                 if (window.lucide) {
-                    lucide.createIcons();
+                    window.lucide.createIcons();
                 }
             });
     </script>
-    
-
 
 </body>
 </html>

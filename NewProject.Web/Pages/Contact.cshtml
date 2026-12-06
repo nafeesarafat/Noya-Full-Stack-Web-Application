@@ -6,107 +6,160 @@
     Layout = "_StoreLayout";
 }
 
-<section class="container py-5">
-
-    <div class="text-center mb-5">
-        <span class="text-muted">WE ARE HERE TO HELP</span>
-        <h1 class="fw-bold">Contact NOYA</h1>
-        <p class="text-muted">
-            Have a question? Send us a message.
-        </p>
+<section class="contact-page">
+    <div class="contact-hero">
+        <div class="contact-container">
+            <span class="contact-eyebrow">WE ARE HERE TO HELP</span>
+            <h1>Let's start a conversation.</h1>
+            <p>
+                Have a question, need assistance, or want to share feedback?
+                We'd love to hear from you.
+            </p>
+        </div>
     </div>
 
-    <div class="row justify-content-center">
+    <div class="contact-container contact-main">
+        <div class="contact-grid">
 
-        <div class="col-lg-7">
+            <div class="contact-info">
+                <span class="contact-section-label">GET IN TOUCH</span>
+                <h2>We're always happy to help.</h2>
+                <p class="contact-info-description">
+                    Reach out to our team. Send us your questions and
+                    we'll get back to you as soon as possible.
+                </p>
 
-            @if (TempData["ContactSuccess"] != null)
-            {
-                <div class="alert alert-success">
-                    @TempData["ContactSuccess"]
-                </div>
-            }
+                <div class="contact-info-list">
 
-            @if (Model.ErrorMessage != null)
-            {
-                <div class="alert alert-danger">
-                    @Model.ErrorMessage
-                </div>
-            }
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email Us</h3>
+                            <p>Send us your questions anytime.</p>
+                            <a href="mailto:support@noya.com">
+                                support@noya.com
+                            </a>
+                        </div>
+                    </div>
 
-            <form method="post"
-                  class="border rounded-4 p-4 shadow-sm">
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <div>
+                            <h3>Customer Support</h3>
+                            <p>Need help with an order?</p>
+                            <a asp-page="/MySupport">Visit My Support</a>
+                        </div>
+                    </div>
 
-                <div asp-validation-summary="ModelOnly"
-                     class="text-danger mb-3"></div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Response Time</h3>
+                            <p>Our team aims to respond within 24–48 hours.</p>
+                        </div>
+                    </div>
 
-                <div class="mb-3">
-                    <label asp-for="Input.Name"
-                           class="form-label">
-                        Full Name
-                    </label>
-
-                    <input asp-for="Input.Name"
-                           class="form-control"
-                           maxlength="150" />
-
-                    <span asp-validation-for="Input.Name"
-                          class="text-danger"></span>
-                </div>
-
-                <div class="mb-3">
-                    <label asp-for="Input.Email"
-                           class="form-label">
-                        Email Address
-                    </label>
-
-                    <input asp-for="Input.Email"
-                           class="form-control"
-                           type="email" />
-
-                    <span asp-validation-for="Input.Email"
-                          class="text-danger"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="Input.Subject"
-                           class="form-label">
-                        Subject
-                    </label>
+                <div class="contact-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>
+                        For order-related questions, please include your
+                        order number in the message.
+                    </p>
+                </div>
+            </div>
 
-                    <input asp-for="Input.Subject"
-                           class="form-control" />
+            <div class="contact-form-card">
 
-                    <span asp-validation-for="Input.Subject"
-                          class="text-danger"></span>
+                <div class="contact-form-heading">
+                    <span class="contact-section-label">SEND A MESSAGE</span>
+                    <h2>How can we help you?</h2>
+                    <p>Fill out the form below and we'll be in touch.</p>
                 </div>
 
-                <div class="mb-4">
-                    <label asp-for="Input.Message"
-                           class="form-label">
-                        Message
-                    </label>
+                @if (TempData["ContactSuccess"] != null)
+                {
+                    <div class="contact-alert contact-alert-success">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>@TempData["ContactSuccess"]</span>
+                    </div>
+                }
 
-                    <textarea asp-for="Input.Message"
-                              class="form-control"
-                              rows="6"
-                              maxlength="4000"></textarea>
+                @if (Model.ErrorMessage != null)
+                {
+                    <div class="contact-alert contact-alert-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>@Model.ErrorMessage</span>
+                    </div>
+                }
 
-                    <span asp-validation-for="Input.Message"
-                          class="text-danger"></span>
-                </div>
+                <form method="post" class="contact-form">
 
-                <button type="submit"
-                        class="btn btn-dark w-100">
-                    Submit Message
-                </button>
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
 
-            </form>
+                    <div class="contact-form-group">
+                        <label asp-for="Input.Name">Full Name</label>
+                        <input asp-for="Input.Name"
+                               class="contact-input"
+                               placeholder="Enter your full name"
+                               maxlength="150" />
+                        <span asp-validation-for="Input.Name"
+                              class="contact-validation"></span>
+                    </div>
+
+                    <div class="contact-form-group">
+                        <label asp-for="Input.Email">Email Address</label>
+                        <input asp-for="Input.Email"
+                               class="contact-input"
+                               type="email"
+                               placeholder="you@example.com" />
+                        <span asp-validation-for="Input.Email"
+                              class="contact-validation"></span>
+                    </div>
+
+                    <div class="contact-form-group">
+                        <label asp-for="Input.Subject">Subject</label>
+                        <input asp-for="Input.Subject"
+                               class="contact-input"
+                               placeholder="What is this about?" />
+                        <span asp-validation-for="Input.Subject"
+                              class="contact-validation"></span>
+                    </div>
+
+                    <div class="contact-form-group">
+                        <label asp-for="Input.Message">Your Message</label>
+                        <textarea asp-for="Input.Message"
+                                  class="contact-input contact-textarea"
+                                  rows="6"
+                                  maxlength="4000"
+                                  placeholder="Write your message here..."></textarea>
+                        <span asp-validation-for="Input.Message"
+                              class="contact-validation"></span>
+                    </div>
+
+                    <button type="submit" class="contact-submit-btn">
+                        Send Message
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <p class="contact-privacy-note">
+                        <i class="fa-solid fa-lock"></i>
+                        Your information will only be used to respond to your inquiry.
+                    </p>
+
+                </form>
+            </div>
 
         </div>
-
     </div>
-
 </section>
 
 @section Scripts {
