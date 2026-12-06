@@ -1,0 +1,345 @@
+﻿@page "/admin/inventory"
+@model NewProject.UI.Pages.Admin.InventoryModel
+
+@{
+    ViewData["Title"] = "Inventory Management";
+    Layout = "_AdminLayout";
+}
+
+<div class="sn-admin-app">
+
+    <partial name="Admin/_AdminSidebar" />
+
+    <div class="sn-main-wrapper">
+
+        <main class="sn-main-content">
+
+            <div class="management-heading">
+                <div>
+                    <span class="management-eyebrow">NOYA MANAGEMENT</span>
+                    <h1>Inventory Management</h1>
+                    <p>Monitor stock, adjust quantities and review stock history.</p>
+                </div>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null || Model.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @(TempData["ErrorMessage"] ?? Model.ErrorMessage)
+                </div>
+            }
+
+            <div class="management-stat-grid">
+
+                <div class="management-stat">
+                    <span>Total Products</span>
+                    <strong>@Model.Overview.TotalProducts</strong>
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <div class="management-stat">
+                    <span>In Stock</span>
+                    <strong>@Model.Overview.InStock</strong>
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div class="management-stat">
+                    <span>Low Stock</span>
+                    <strong>@Model.Overview.LowStock</strong>
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div class="management-stat">
+                    <span>Out of Stock</span>
+                    <strong>@Model.Overview.OutOfStock</strong>
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <div class="management-stat">
+                    <span>Stock Cost Value</span>
+                    <strong>৳@Model.Overview.StockValue.ToString("N2")</strong>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+            </div>
+
+            <section class="management-panel">
+
+                <div class="management-panel-header">
+                    <div>
+                        <h2>Product Stock</h2>
+                        <p>Manage product stock quantities.</p>
+                    </div>
+                </div>
+
+                <form method="get" class="management-filter">
+
+                    <input name="Search"
+                           value="@Model.Search"
+                           placeholder="Search product or SKU..." />
+
+                    <select name="Filter">
+                        <option value="">All Products</option>
+                        <option value="in" selected="@(Model.Filter == "in")">
+                            In Stock
+                        </option>
+                        <option value="low" selected="@(Model.Filter == "low")">
+                            Low Stock
+                        </option>
+                        <option value="out" selected="@(Model.Filter == "out")">
+                            Out of Stock
+                        </option>
+                    </select>
+
+                    <button type="submit" class="management-primary-btn">
+                        Search
+                    </button>
+
+                    <a href="/admin/inventory"
+                       class="management-secondary-btn">
+                        Reset
+                    </a>
+
+                </form>
+
+                <div class="management-table-wrapper">
+
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Category</th>
+                                <th>Cost Price</th>
+                                <th>Available Stock</th>
+                                <th>Minimum Stock</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @if (Model.Result.Products.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="8" class="text-center py-5">
+                                        No inventory products found.
+                                    </td>
+                                </tr>
+                            }
+
+                            @foreach (var product in Model.Result.Products)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>@product.Name</strong>
+                                        <small class="d-block text-muted">
+                                            @product.Brand
+                                        </small>
+                                    </td>
+
+                                    <td>@product.SKU</td>
+
+                                    <td>@product.Category</td>
+
+                                    <td>৳@product.CostPrice.ToString("N2")</td>
+
+                                    <td>
+                                        <strong>@product.StockQuantity</strong>
+                                    </td>
+
+                                    <td>@product.MinimumStockLevel</td>
+
+                                    <td>
+                                        <span class="management-status
+                                            @(product.StockStatus == "In Stock"
+        ? "status-delivered"
+        : product.StockStatus == "Low Stock"
+            ? "status-pending"
+            : "status-cancelled")">
+                                            @product.StockStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="management-primary-btn"
+                                                onclick="openStockModal(
+                                            @product.Id,
+                                            '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(product.Name))')">
+                                            Adjust Stock
+                                        </button>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="management-panel mt-4">
+
+                <div class="management-panel-header">
+                    <div>
+                        <h2>Recent Stock History</h2>
+                        <p>Latest inventory movements.</p>
+                    </div>
+                </div>
+
+                <div class="management-table-wrapper">
+
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Movement</th>
+                                <th>Previous</th>
+                                <th>Change</th>
+                                <th>New Stock</th>
+                                <th>Reason</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model.History.History)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@item.ProductName</strong>
+                                        <small class="d-block text-muted">
+                                            @item.SKU
+                                        </small>
+                                    </td>
+
+                                    <td>@item.MovementType</td>
+
+                                    <td>@item.PreviousQuantity</td>
+
+                                    <td>
+                                        <strong class="@(item.ChangeQuantity > 0
+                                                ? "text-success" : "text-danger")">
+                                            @(item.ChangeQuantity > 0 ? "+" : "")
+                                            @item.ChangeQuantity
+                                        </strong>
+                                    </td>
+
+                                    <td>@item.NewQuantity</td>
+
+                                    <td>@item.Reason</td>
+
+                                    <td>
+                                        @item.CreatedAtUtc.ToLocalTime()
+                                        .ToString("dd MMM yyyy HH:mm")
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- STOCK ADJUSTMENT MODAL -->
+
+<div class="management-modal" id="stockModal">
+
+    <div class="management-modal-card">
+
+        <h2>Adjust Inventory</h2>
+
+        <p id="selectedProductName"></p>
+
+        <form method="post" asp-page-handler="Adjust">
+
+            <input type="hidden" name="ProductId" id="stockProductId" />
+
+            <label>Quantity Change</label>
+
+            <input type="number"
+                   name="ChangeQuantity"
+                   required
+                   min="-100000"
+                   max="100000"
+                   placeholder="Example: 10 or -5" />
+
+            <small>Positive adds stock. Negative removes stock.</small>
+
+            <label>Movement Type</label>
+
+            <select name="MovementType">
+                <option value="Adjustment">Adjustment</option>
+                <option value="Purchase">Purchase</option>
+                <option value="Damage">Damage</option>
+                <option value="Correction">Correction</option>
+            </select>
+
+            <label>Reason</label>
+
+            <textarea name="Reason"
+                      required
+                      maxlength="500"
+                      placeholder="Enter the reason for this adjustment"></textarea>
+
+            <div class="management-modal-actions">
+
+                <button type="button"
+                        class="management-secondary-btn"
+                        onclick="closeStockModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="management-primary-btn">
+                    Save Adjustment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        function openStockModal(id, name) {
+            document.getElementById("stockProductId").value = id;
+            document.getElementById("selectedProductName").textContent = name;
+
+            document.getElementById("stockModal")
+                .classList.add("show");
+        }
+
+        function closeStockModal() {
+            document.getElementById("stockModal")
+                .classList.remove("show");
+        }
+    </script>
+}

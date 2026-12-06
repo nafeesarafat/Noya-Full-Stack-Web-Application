@@ -1,43 +1,48 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using NewProject.UI.Models;
+using System.Text.Json;
 using NewProject.UI.Services;
 
-namespace NewProject.UI.Pages;
+namespace NewProject.UI.Pages.Admin;
 
 public class OrderDetailsModel : PageModel
 {
-    private readonly ShoppingApiClient _api;
+    private readonly AdminManagementApiClient _api;
 
-    public OrderDetailsModel(ShoppingApiClient api)
+    public OrderDetailsModel(AdminManagementApiClient api)
     {
         _api = api;
     }
 
-    public OrderDto? Order { get; set; }
+    public JsonElement Order { get; set; }
 
     public async Task<IActionResult> OnGetAsync(
         int id,
         CancellationToken ct)
     {
-        string? token =
-            HttpContext.Session.GetString("AuthToken");
-
-        if (string.IsNullOrWhiteSpace(token))
+        if (!IsAdmin())
             return RedirectToPage("/LoginPage");
 
         try
         {
-            Order = await _api.GetOrderAsync(
-                id, token, ct);
-
-            return Order == null
-                ? NotFound()
-                : Page();
+            Order = await _api.GetAsync<JsonElement>(
+                $"api/admin/orders/{id}",
+                Token(), ct);
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
-            return NotFound();
+            TempData["ErrorMessage"] = ex.Message;
+            return Redirect("/admin/orders");
         }
+
+        return Page();
     }
+
+    private string Token() =>
+        HttpContext.Session.GetString("AuthToken") ?? "";
+
+    private bool IsAdmin() =>
+        !string.IsNullOrWhiteSpace(Token()) &&
+        HttpContext.Session.GetString("UserRole") == "Admin";
 }

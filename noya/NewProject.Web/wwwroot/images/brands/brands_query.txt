@@ -1,0 +1,15 @@
+UPDATE Brands SET LogoUrl = '/images/brands/adidas.png' WHERE Id = 11;
+UPDATE Brands SET LogoUrl = '/images/brands/apple.png' WHERE Id = 4;
+UPDATE Brands SET LogoUrl = '/images/brands/dell.png' WHERE Id = 8;
+UPDATE Brands SET LogoUrl = '/images/brands/gucci.png' WHERE Id = 13;
+UPDATE Brands SET LogoUrl = '/images/brands/hp.png' WHERE Id = 7;
+UPDATE Brands SET LogoUrl = '/images/brands/lenovo.png' WHERE Id = 9;
+UPDATE Brands SET LogoUrl = '/images/brands/logitech.png' WHERE Id = 17;
+UPDATE Brands SET LogoUrl = '/images/brands/nike.png' WHERE Id = 10;
+UPDATE Brands SET LogoUrl = '/images/brands/panasonic.png' WHERE Id = 16;
+UPDATE Brands SET LogoUrl = '/images/brands/philips.png' WHERE Id = 15;
+UPDATE Brands SET LogoUrl = '/images/brands/puma.png' WHERE Id = 12;
+UPDATE Brands SET LogoUrl = '/images/brands/samsung.png' WHERE Id = 3;
+UPDATE Brands SET LogoUrl = '/images/brands/sony.png' WHERE Id = 6;
+UPDATE Brands SET LogoUrl = '/images/brands/xiaomi.png' WHERE Id = 5;
+UPDATE Brands SET LogoUrl = '/images/brands/zara.png' WHERE Id = 14;

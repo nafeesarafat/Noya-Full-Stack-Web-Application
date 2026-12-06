@@ -1,0 +1,143 @@
+﻿@page "/admin/orders/details/{id:int}"
+@model NewProject.UI.Pages.Admin.OrderDetailsModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Order Details";
+    Layout = "_AdminLayout";
+
+    var order = Model.Order;
+}
+
+<div class="sn-admin-app">
+
+    <partial name="Admin/_AdminSidebar" />
+
+    <div class="sn-main-wrapper">
+
+        <main class="sn-main-content">
+
+            <a href="/admin/orders"
+               class="management-back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Orders
+            </a>
+
+            <div class="management-heading mt-3">
+                <div>
+                    <span class="management-eyebrow">ORDER INFORMATION</span>
+                    <h1>@order.GetProperty("orderNumber").GetString()</h1>
+                    <p>Complete order and shipping information.</p>
+                </div>
+            </div>
+
+            <div class="management-panel">
+
+                <h2>Customer Details</h2>
+
+                <p>
+                    <strong>Name:</strong>
+                    @order.GetProperty("customerName").GetString()
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    @order.GetProperty("customerEmail").GetString()
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    @(order.GetProperty("customerPhone").ValueKind == JsonValueKind.Null
+                        ? "Not provided"
+                        : order.GetProperty("customerPhone").GetString())
+                </p>
+
+                <p>
+                    <strong>Shipping Address:</strong>
+                    @order.GetProperty("shippingAddress").GetString()
+                </p>
+
+            </div>
+
+            <div class="management-panel mt-4">
+
+                <h2>Order Items</h2>
+
+                <div class="management-table-wrapper">
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Unit Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in order.GetProperty("items").EnumerateArray())
+                            {
+                                <tr>
+                                    <td>@item.GetProperty("productName").GetString()</td>
+                                    <td>৳@item.GetProperty("unitPrice").GetDecimal().ToString("N2")</td>
+                                    <td>@item.GetProperty("quantity").GetInt32()</td>
+                                    <td>৳@item.GetProperty("subtotal").GetDecimal().ToString("N2")</td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <div class="order-total">
+                    Total:
+                    ৳@order.GetProperty("totalAmount").GetDecimal().ToString("N2")
+                </div>
+
+            </div>
+
+            <div class="management-panel mt-4">
+
+                <h2>Shipment Information</h2>
+
+                @if (order.GetProperty("shipment").ValueKind == JsonValueKind.Null)
+                {
+                    <p>No shipment created yet.</p>
+                }
+                else
+                {
+                    var shipment = order.GetProperty("shipment");
+
+                    <p>
+                        <strong>Tracking:</strong>
+                        @shipment.GetProperty("trackingNumber").GetString()
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        @shipment.GetProperty("status").GetString()
+                    </p>
+                }
+
+                <h3 class="mt-4">Tracking History</h3>
+
+                @foreach (var item in order.GetProperty("trackingHistory").EnumerateArray())
+                {
+                    <div class="tracking-event">
+                        <strong>@item.GetProperty("status").GetString()</strong>
+                        <p>@item.GetProperty("description").GetString()</p>
+                        <small>
+                            @item.GetProperty("createdAtUtc").GetDateTime().ToLocalTime()
+                        </small>
+                    </div>
+                }
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>

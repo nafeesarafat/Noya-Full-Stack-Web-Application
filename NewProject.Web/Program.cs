@@ -51,6 +51,12 @@ builder.Services.AddHttpClient<ShoppingApiClient>(client =>
         builder.Configuration["ApiSettings:BaseUrl"]!);
 });
 
+
+builder.Services.AddHttpClient<AdminManagementApiClient>(client =>
+{
+    client.BaseAddress = new Uri(apiBaseUrl);
+});
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())

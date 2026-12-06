@@ -1,0 +1,760 @@
+﻿@page
+@model NewProject.UI.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "_StoreLayout";
+
+    var popularBrands = new[]
+
+    {
+        new { Name = "Samsung", Icon = "samsung", Color = "1428A0" },
+        new { Name = "Apple", Icon = "apple", Color = "000000" },
+        new { Name = "Xiaomi", Icon = "xiaomi", Color = "FF6900" },
+        new { Name = "Sony", Icon = "sony", Color = "000000" },
+        new { Name = "HP", Icon = "hp", Color = "0096D6" },
+        new { Name = "Dell", Icon = "dell", Color = "007DB8" },
+        new { Name = "Lenovo", Icon = "lenovo", Color = "E2231A" },
+        new { Name = "Nike", Icon = "nike", Color = "111111" },
+        new { Name = "Adidas", Icon = "adidas", Color = "000000" },
+        new { Name = "Puma", Icon = "puma", Color = "000000" },
+        new { Name = "Zara", Icon = "zara", Color = "111111" },
+        new { Name = "Panasonic", Icon = "panasonic", Color = "0041C0" }
+    };
+}
+
+<div class="store-container">
+
+    <!-- HERO BANNER -->
+    <section class="hero-banner">
+
+        <div class="hero-copy">
+            <span class="hero-badge">
+                <i data-lucide="sparkles"></i>
+                Special Offer
+            </span>
+
+            <h1>
+                Upgrade Your
+                <span style="color: red;">Lifestyle</span>
+            </h1>
+
+            <p>
+                Shop the latest trends with unbeatable prices.
+                Discover your favorite products at NOYA.
+            </p>
+
+            <a href="#products" class="primary-button">
+                Shop Now
+                <i data-lucide="arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="hero-visual">
+            <img src="~/images/Sleek Tech Gear Flat Lay.png"
+                 alt="Featured electronics"
+                 asp-append-version="true" />
+        </div>
+
+        <div class="hero-dots">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORY SECTION -->
+    <section class="category-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Shop by Category</h2>
+                <p>Explore products by your favorite categories.</p>
+            </div>
+
+            <a asp-page="/Categories" class="view-all-link">
+                View All
+                <i data-lucide="arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="category-grid">
+
+            @if (Model.Categories.Count > 0)
+            {
+                @foreach (var category in Model.Categories)
+                {
+                    <a asp-page="/Products"
+                       asp-route-CategoryId="@category.Id"
+
+                       class="category-card">
+
+                        <div class="category-image">
+                            <img src="@Model.GetCategoryImage(category.Name)"
+                                 alt="@category.Name"
+                                 loading="lazy" />
+                        </div>
+
+                        <span>@category.Name</span>
+
+                    </a>
+                }
+            }
+            else
+            {
+                <a asp-page="/Categories" class="category-card">
+                    <div class="category-image">
+                        <i data-lucide="grid-2x2"></i>
+                    </div>
+
+                    <span>Explore Categories</span>
+                </a>
+            }
+
+        </div>
+
+    </section>
+
+
+    <!-- FIRST PROMOTIONAL BANNER -->
+    <section class="promo-grid">
+
+        <div class="promo-card promo-purple">
+
+            <img src="~/images/Promotions/BAZAR-Bee Neon Tech Showcase.png""
+                 alt="Seasonal Collection"
+                 class="promo-image"
+                 asp-append-version="true" />
+
+            <div class="promo-copy">
+
+                <span class="promo-label">
+                    Seasonal Collection
+                </span>
+
+                <h2>
+                    Big Savings
+                    <br />
+                    This Season
+                </h2>
+
+                <p>Discover amazing products at great prices.</p>
+
+                <a href="#products" class="primary-button small-button">
+                    Shop Deals
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- GAMING PRODUCTS SECTION -->
+    
+@if (Model.GamingProducts.Count > 0)
+{
+    <section class="gaming-section">
+
+        <!-- Background Video -->
+
+        <video class="gaming-background-video"
+               autoplay
+               muted
+               loop
+               playsinline
+               preload="metadata">
+
+            <source src="~/images/videos/Kling AI- Next-Gen AI Video & Image Generator_2.mp4"
+                    type="video/mp4" />
+
+        </video>
+
+        <!-- Gaming Content -->
+        <div class="gaming-content">
+
+            <!-- Simple Heading -->
+            <div class="gaming-header">
+                <h2>GAMING PRODUCTS</h2>
+            </div>
+
+            <!-- Horizontal Product Slider -->
+            <div class="gaming-products-track"
+                 data-gaming-track>
+
+                @foreach (var product in Model.GamingProducts)
+                {
+                    <article class="gaming-product-card">
+
+                        <div class="gaming-product-image">
+
+                            @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                            {
+                                <img src="@Model.GetImageUrl(product.ImageUrl)"
+                                     alt="@product.Name"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'; this.nextElementSibling.hidden=false;" />
+                            }
+
+                            <div class="gaming-no-image" hidden>
+                                <i data-lucide="image"></i>
+                                <span>Image unavailable</span>
+                            </div>
+
+                        </div>
+
+                        <div class="gaming-product-info">
+
+                            <h3 title="@product.Name">
+                                @product.Name
+                            </h3>
+
+                            <p>
+                                @product.Description
+                            </p>
+
+                            <div class="gaming-product-bottom">
+
+                                <strong>
+                                    ৳ @product.Price.ToString("N0")
+                                </strong>
+
+                                <span>
+                                    @(product.StockQuantity > 0
+                                        ? "In Stock"
+                                        : "Out of Stock")
+                                </span>
+
+                            </div>
+
+                            <a asp-page="/ProductDetails"
+                               asp-route-id="@product.Id"
+                               class="gaming-details-button">
+
+                                View Product
+
+                            </a>
+
+                            <form method="post"
+                                  asp-page-handler="AddToCart"
+                                  asp-route-productId="@product.Id">
+
+                                <button type="submit"
+                                        class="gaming-cart-button"
+                                        disabled="@(product.StockQuantity <= 0)">
+
+                                    <i data-lucide="shopping-cart"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+}
+
+
+
+
+
+    <!-- POPULAR BRANDS SECTION -->
+    <section class="brands-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Popular Brands</h2>
+                <p>Shop from your favorite brands.</p>
+            </div>
+
+            <a asp-page="/Brands" class="view-all-link">
+                View All Brands
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="brands-grid">
+
+            @foreach (var brand in popularBrands)
+            {
+                <div class="brand-card">
+
+                    <div class="brand-logo">
+
+                        <img src="@($"https://cdn.simpleicons.org/{brand.Icon}/{brand.Color}")"
+                             alt="@($"{brand.Name} logo")"
+                             loading="lazy"
+                             onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+
+                        <span class="brand-logo-fallback" hidden>
+                            @brand.Name
+                        </span>
+
+                    </div>
+
+                    <span class="brand-name">
+                        @brand.Name
+                    </span>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BRAND SHOWCASE VIDEO SECTION -->
+    <section class="brand-video-section">
+
+        <div class="brand-video-wrapper">
+
+            <video class="brand-showcase-video"
+                   autoplay
+                   muted
+                   loop
+                   playsinline
+                   preload="metadata">
+
+                <source src="~/images/videos/Nike. Just Do It. Nike.com.mp4"
+                        type="video/mp4" />
+
+            </video>
+
+            <!-- LEFT SIDE TEXT CONTENT -->
+            <div class="brand-video-content">
+
+                <span class="brand-video-label">
+                    DISCOVER THE NOYA EXPERIENCE
+                </span>
+
+                <h2>
+                    Technology Meets
+                    <span>Everyday Lifestyle.</span>
+                </h2>
+
+                <p>
+                    Discover the products you love, explore leading brands,
+                    and experience a smarter way to shop with NOYA.
+                </p>
+
+                <a href="/Products" class="brand-video-btn">
+                    Explore Collection
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>
+                    @if (!string.IsNullOrWhiteSpace(Model.Search))
+                    {
+                        <text>Search Results</text>
+                    }
+                    else if (Model.CategoryId.HasValue)
+                    {
+                        <text>Category Products</text>
+                    }
+                    else
+                    {
+                        <text>Trending Products</text>
+                    }
+                </h2>
+
+                <p>Find something you'll love.</p>
+            </div>
+
+            <a asp-page="/Index" class="view-all-link">
+                View All Products
+                <i data-lucide="arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="store-alert">
+                @Model.ErrorMessage
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] is string success)
+        {
+            <div class="shopping-success">
+                @success
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] is string error)
+        {
+            <div class="shopping-alert">
+                @error
+            </div>
+        }
+
+
+        @if (Model.Products.Count > 0)
+        {
+            <div class="product-grid">
+
+                @foreach (var product in Model.Products)
+                {
+                    <article class="product-card">
+
+                        <div class="product-image">
+
+                            <button type="button"
+                                    class="wishlist-button"
+                                    aria-label="Wishlist">
+                                <i data-lucide="heart"></i>
+                            </button>
+
+                            @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                            {
+                                <img src="@Model.GetImageUrl(product.ImageUrl)"
+                                     alt="@product.Name"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'; this.nextElementSibling.hidden=false;" />
+                            }
+
+                            <div class="product-no-image" hidden>
+                                <i data-lucide="image"></i>
+                                <span>Image unavailable</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-information">
+
+                            <span class="product-category">
+                                @(string.IsNullOrWhiteSpace(product.CategoryName)
+                                    ? "General"
+                                    : product.CategoryName)
+                            </span>
+
+                            <h3 class="product-name" title="@product.Name">
+                                @product.Name
+                            </h3>
+
+                            <p class="product-description">
+                                @(string.IsNullOrWhiteSpace(product.Description)
+                                    ? "Discover this product and its features."
+                                    : product.Description)
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ৳ @product.Price.ToString("N2") 
+                                </span>
+
+                                <span class="product-stock @(product.StockQuantity <= 0 ? "out-of-stock" : "")">
+                                    @(product.StockQuantity > 0
+                                        ? "In Stock"
+                                        : "Out of Stock")
+                                </span>
+
+                            </div>
+
+                            <a asp-page="/ProductDetails"
+                               asp-route-id="@product.Id"
+                               class="product-details-link">
+                                View Details
+                            </a>
+
+                            <form method="post"
+                                  asp-page-handler="AddToCart"
+                                  asp-route-productId="@product.Id">
+
+                                <button type="submit"
+                                        class="add-cart-button"
+                                        disabled="@(product.StockQuantity <= 0)">
+
+                                    <i data-lucide="shopping-cart"></i>
+                                    Add to Cart
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else if (string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="empty-products">
+
+                <i data-lucide="package-open"></i>
+
+                <h3>No products available</h3>
+
+                <p>
+                    We are adding new products.
+                    Please check back soon.
+                </p>
+
+                <a asp-page="/Index" class="primary-button">
+                    Browse All Products
+                </a>
+
+            </div>
+        }
+
+    </section>
+
+
+    <!-- SECOND PROMOTIONAL BANNER -->
+    <section class="promo-grid">
+
+        <div class="promo-card promo-neutral">
+
+            <img src="~/images/Promotions/Modern Tech And Lifestyle Collection.png"
+                 alt="New Collection"
+                 class="promo-image"
+                 asp-append-version="true" />
+
+            <div class="promo-copy">
+
+                <span class="promo-label">
+                    New Collection
+                </span>
+
+                <h2>
+                    Explore
+                    <br />
+                    The Best
+                </h2>
+
+                <p>Quality products. Better experience.</p>
+
+                <a href="#products" class="primary-button small-button">
+                    Shop Now
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+  @*Gaming previous*@  
+      
+     
+    
+    <!-- NOYA FULL WIDTH Soccer HERO -->
+    <section class="noya-campaign-hero">
+
+        <!-- Animated GIF Background -->
+        <img class="noya-campaign-bg"
+             src="@Url.Content("~/images/Promotions/Icy Soccer Kick Sequence.gif")"
+             alt="NOYA Campaign" />
+
+        <!-- Image Overlay -->
+        <div class="noya-campaign-overlay"></div>
+
+        <!-- Campaign Content -->
+        <div class="noya-campaign-content">
+
+            <h2 class="noya-campaign-heading">
+                MAKE
+                <br />
+                EVERY DAY
+                <br />
+                <span>EPIC.</span>
+            </h2>
+
+            <p class="noya-campaign-description">
+                Discover technology, lifestyle and everything
+                that moves you forward. Find your next favourite
+                with NOYA.
+            </p>
+
+            <a href="#products" class="noya-campaign-button">
+                EXPLORE COLLECTION
+                <span>↗</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+@*  <!-- Noya Story Section -->
+   
+<section class="noya-story">
+    <div class="noya-story-container">
+
+        <div class="noya-story-text">
+
+            <span class="noya-welcome">
+    <span class="welcome-letter" data-letter="W" style="--i:0">W</span>
+    <span class="welcome-letter" data-letter="E" style="--i:1">E</span>
+    <span class="welcome-letter" data-letter="L" style="--i:2">L</span>
+    <span class="welcome-letter" data-letter="C" style="--i:3">C</span>
+    <span class="welcome-letter" data-letter="O" style="--i:4">O</span>
+    <span class="welcome-letter" data-letter="M" style="--i:5">M</span>
+    <span class="welcome-letter" data-letter="E" style="--i:6">E</span>
+    <span class="welcome-to"> TO</span>
+</span>
+
+            <span class="noya-logo-word" aria-label="NOYA">
+                <span class="noya-letter">N</span>
+                <span class="noya-letter">O</span>
+                <span class="noya-letter">Y</span>
+                <span class="noya-letter">A</span>
+            </span>
+
+        </div>
+
+    </div>
+</section> *@
+
+
+
+
+</div>
+
+
+@section Scripts {
+
+    <script src="~/js/gaming-slider.js"
+            asp-append-version="true"></script>
+
+
+
+@* <!-- Noya story script part-->
+    
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const logo = document.querySelector(".noya-logo-word");
+
+    if (!logo) return;
+
+    const letters = Array.from(
+        logo.querySelectorAll(".noya-letter")
+    );
+
+    let previousScroll = window.scrollY;
+    let animationFrame = null;
+    let isActive = false;
+
+    // Activate or reverse the animation
+
+    function setAnimation(active) {
+
+        if (isActive === active) return;
+
+        isActive = active;
+
+        letters.forEach((letter, index) => {
+
+            let delay;
+
+            if (active) {
+                // Down: N -> O -> Y -> A
+                delay = index * 130;
+            }
+            else {
+                // Up: A -> Y -> O -> N
+                delay = (letters.length - 1 - index) * 130;
+            }
+
+            letter.style.transitionDelay = delay + "ms";
+
+        });
+
+        logo.classList.toggle("is-active", active);
+    }
+
+    // Detect scroll direction
+
+    function handleScroll() {
+
+        const currentScroll = window.scrollY;
+
+        const scrollingDown = currentScroll > previousScroll;
+
+        const rect = logo.getBoundingClientRect();
+
+        const triggerPoint = window.innerHeight * 0.72;
+
+        if (scrollingDown && rect.top <= triggerPoint) {
+
+            setAnimation(true);
+
+        }
+        else if (!scrollingDown && rect.top > triggerPoint) {
+
+            setAnimation(false);
+
+        }
+
+        previousScroll = currentScroll;
+    }
+
+    // Smooth and efficient scroll handling
+
+    window.addEventListener("scroll", function () {
+
+        if (animationFrame !== null) return;
+
+        animationFrame = requestAnimationFrame(() => {
+
+            handleScroll();
+
+            animationFrame = null;
+
+        });
+
+    }, { passive: true });
+
+    // Initial state
+
+    if (logo.getBoundingClientRect().top <= window.innerHeight * 0.72) {
+        setAnimation(true);
+    }
+
+});
+</script> *@
+
+
+
+
+}

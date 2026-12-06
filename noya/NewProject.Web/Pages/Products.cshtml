@@ -1,0 +1,196 @@
+﻿@page "/Products"
+@model NewProject.UI.Pages.ProductsModel
+
+@{
+    ViewData["Title"] = "All Products";
+    Layout = "_StoreLayout";
+}
+
+<div class="store-container">
+
+    <!-- HEADING -->
+    <section class="products-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>All Products</h2>
+                <p>Explore our complete product collection.</p>
+            </div>
+            <a asp-page="/Products" class="view-all-link">
+                View All Products
+            </a>
+
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <form method="get" class="product-filters">
+
+            <input type="search"
+                   name="Search"
+                   value="@Model.Search"
+                   placeholder="Search products..." />
+
+            <select name="CategoryId">
+                <option value="">All Categories</option>
+
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id"
+                            selected="@(Model.CategoryId == category.Id)">
+                        @category.Name
+                    </option>
+                }
+            </select>
+
+            <select name="BrandId">
+                <option value="">All Brands</option>
+
+                @foreach (var brand in Model.Brands)
+                {
+                    <option value="@brand.Id"
+                            selected="@(Model.BrandId == brand.Id)">
+                        @brand.Name
+                    </option>
+                }
+            </select>
+
+            <button type="submit" class="primary-button">
+                Apply Filters
+            </button>
+
+            <a asp-page="/Products" class="view-all-link">
+                Clear
+            </a>
+
+        </form>
+
+        <!-- MESSAGES -->
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="store-alert">
+                @Model.ErrorMessage
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] is string success)
+        {
+            <div class="shopping-success">
+                @success
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] is string error)
+        {
+            <div class="shopping-alert">
+                @error
+            </div>
+        }
+
+        <!-- PRODUCT LIST -->
+        @if (Model.Products.Count > 0)
+        {
+            <div class="product-grid">
+
+                @foreach (var product in Model.Products)
+                {
+                    <article class="product-card">
+
+                        <div class="product-image">
+
+                            @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                            {
+                                <img src="@Model.GetImageUrl(product.ImageUrl)"
+                                     alt="@product.Name"
+                                     loading="lazy" />
+                            }
+
+                        </div>
+
+                        <div class="product-information">
+
+                            <span class="product-category">
+                                @(product.CategoryName ?? "General")
+                            </span>
+
+                            <h3 title="@product.Name">
+                                @product.Name
+                            </h3>
+
+                            <p class="product-description">
+                                @(string.IsNullOrWhiteSpace(product.Description)
+                                    ? "Discover this product and its features."
+                                    : product.Description)
+                            </p>
+
+                            <div class="product-bottom">
+
+                                <span class="product-price">
+                                    ৳ @product.Price.ToString("N2")
+                                </span>
+
+                                <span class="product-stock">
+                                    @(product.StockQuantity > 0
+                                        ? "In Stock"
+                                        : "Out of Stock")
+                                </span>
+
+                            </div>
+
+                            <a asp-page="/ProductDetails"
+                               asp-route-id="@product.Id"
+                               class="product-details-link">
+                                View Details
+                            </a>
+
+                            <form method="post"
+                                  asp-page-handler="AddToCart"
+                                  asp-route-productId="@product.Id">
+
+                                <input type="hidden"
+                                       name="Search"
+                                       value="@Model.Search" />
+
+                                <input type="hidden"
+                                       name="CategoryId"
+                                       value="@Model.CategoryId" />
+
+                                <input type="hidden"
+                                       name="BrandId"
+                                       value="@Model.BrandId" />
+
+                                <button type="submit"
+                                        class="add-cart-button"
+                                        disabled="@(product.StockQuantity <= 0)">
+
+                                    Add to Cart
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else if (string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="empty-products">
+
+                <h3>No products found</h3>
+
+                <p>Try another search or category.</p>
+
+                <a asp-page="/Products" class="primary-button">
+                    View All Products
+                </a>
+
+            </div>
+        }
+
+    </section>
+
+</div>

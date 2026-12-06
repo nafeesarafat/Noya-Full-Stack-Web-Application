@@ -135,6 +135,30 @@ public class ProductApiClient
                 cancellationToken: ct);
     }
 
+    // UPDATE PRODUCT
+    public async Task<ProductDto?> UpdateAsync(
+        int id,
+        ProductInsertRequestDto request,
+        string token,
+        CancellationToken ct = default)
+    {
+        using var httpRequest = Create(
+            HttpMethod.Put,
+            $"api/admin/products/{id}",
+            token);
+
+        httpRequest.Content = JsonContent.Create(request);
+
+        using var response = await _http.SendAsync(
+            httpRequest, ct);
+
+        await EnsureSuccess(response, ct);
+
+        return await response.Content
+            .ReadFromJsonAsync<ProductDto>(
+                cancellationToken: ct);
+    }
+
     // add jwt to request
     private static HttpRequestMessage Create(
         HttpMethod method,

@@ -1,0 +1,389 @@
+/* HERO BANNER */
+
+.hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    padding: 45px 5%;
+    margin: 0;
+    overflow: hidden;
+    isolation: isolate;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 25px;
+    background: #111;
+}
+
+/* FULL IMAGE - TOUCH ALL FOUR EDGES */
+
+.hero-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+    .hero-visual img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        max-width: none;
+        object-fit: cover;
+        object-position: center;
+    }
+
+/* DARK OVERLAY */
+
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient( 90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.08) 100% );
+    pointer-events: none;
+}
+
+/* TEXT ABOVE IMAGE */
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+    max-width: 520px;
+    color: #fff;
+}
+
+    .hero-copy h1 {
+        margin: 0;
+        max-width: 500px;
+        color: #fff !important;
+        font-size: clamp(38px, 4vw, 55px);
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1.08;
+    }
+
+        .hero-copy h1 span {
+            display: block;
+        }
+
+    .hero-copy p {
+        max-width: 430px;
+        margin: 16px 0 24px;
+        color: #fff !important;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+/* BADGE */
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #111;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+    .hero-badge svg {
+        width: 14px;
+        height: 14px;
+        color: #7048ff;
+    }
+
+/* SLIDER DOTS */
+
+.hero-dots {
+    position: absolute;
+    z-index: 3;
+    left: 27px;
+    bottom: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+    .hero-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+        .hero-dots span.active {
+            background: #fff;
+        }
+
+
+/* PROMOTIONAL BANNERS */
+
+/* Both banners use the same container width */
+.promo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    margin: 24px 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Banner card */
+.promo-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 220px;
+    padding: 24px 32px;
+    overflow: hidden;
+    border-radius: 22px;
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+/* Banner backgrounds */
+.promo-purple,
+.promo-neutral {
+    background: transparent;
+}
+
+/* Banner image */
+.promo-card > .promo-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    border-radius: inherit;
+}
+
+/* Text above image */
+.promo-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 45%;
+}
+
+/* Label */
+.promo-label {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 8px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #111;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Heading */
+.promo-copy h2 {
+    margin: 0;
+    font-size: 27px;
+    line-height: 1.13;
+    letter-spacing: -0.7px;
+}
+
+/* Description */
+.promo-copy p {
+    margin: 8px 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Button */
+.small-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 17px;
+    font-size: 12px;
+}
+
+/* First banner text */
+.promo-purple .promo-copy {
+    color: #fff;
+}
+
+.promo-purple .promo-label {
+    color: #111;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .promo-card {
+        min-height: 190px;
+        padding: 20px;
+    }
+
+    .promo-copy {
+        max-width: 55%;
+    }
+
+        .promo-copy h2 {
+            font-size: 23px;
+        }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .promo-grid {
+        margin: 18px 0;
+    }
+
+    .promo-card {
+        min-height: 160px;
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+        .promo-card > .promo-image {
+            border-radius: inherit;
+        }
+
+    .promo-copy {
+        max-width: 60%;
+    }
+
+        .promo-copy h2 {
+            font-size: 19px;
+        }
+
+        .promo-copy p {
+            font-size: 11px;
+        }
+
+    .promo-label {
+        font-size: 10px;
+        padding: 5px 9px;
+    }
+}
+
+
+/* POPULAR BRANDS SECTION */
+
+.brands-section {
+    width: 100%;
+    margin: 28px 0 35px;
+}
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.brand-card {
+    min-width: 0;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 4px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+    .brand-card:hover {
+        border-color: #d6caff;
+        transform: translateY(-4px);
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.06);
+    }
+
+.brand-logo {
+    width: 100%;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .brand-logo img {
+        display: block;
+        max-width: 48px;
+        max-height: 27px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+
+.brand-logo-fallback {
+    font-size: 13px;
+    font-weight: 800;
+    color: #171717;
+    text-align: center;
+}
+
+.brand-name {
+    display: block;
+    width: 100%;
+    color: #444444;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .brands-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .brands-section {
+        margin: 22px 0 28px;
+    }
+
+    .brands-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .brand-card {
+        min-height: 78px;
+        border-radius: 12px;
+    }
+
+    .brand-logo img {
+        max-width: 45px;
+        max-height: 25px;
+    }
+
+    .brand-name {
+        font-size: 10px;
+    }
+}

@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
 using NewProject.Api.DTOs;
 using NewProject.Api.Models;
+using NewProject.Api.Models.AdminManagement;
 using NewProject.Api.Services;
 using System.Security.Claims;
 
@@ -239,6 +240,26 @@ public class CartController : ControllerBase
             });
 
             product.StockQuantity -= cartItem.Quantity;
+
+
+            _db.StockMovements.Add(new StockMovement
+            {
+                ProductId = product.Id,
+                PreviousQuantity =
+        product.StockQuantity + cartItem.Quantity,
+
+                ChangeQuantity = -cartItem.Quantity,
+
+                NewQuantity = product.StockQuantity,
+
+                MovementType = "Sale",
+
+                Reason = $"Stock deducted for order {order.OrderNumber}",
+
+                CreatedByUserId = CustomerId,
+
+                CreatedAtUtc = DateTime.UtcNow
+            });
         }
 
         order.TotalAmount = total;

@@ -67,9 +67,17 @@ public class ProductFormModel : PageModel
             Input = new ProductFormInput
             {
                 Name = product.Name,
-                Description = product.Description,
+                Description = product.Description ?? "",
+                SKU = product.SKU,
+                Slug = product.Slug,
                 Price = product.Price,
+                CompareAtPrice = product.CompareAtPrice,
+                CostPrice = product.CostPrice ?? 0,
+                Weight = product.Weight,
+                WarrantyMonths = product.WarrantyMonths,
                 StockQuantity = product.StockQuantity,
+                MinimumStockLevel = product.MinimumStockLevel,
+                IsNewArrival = product.IsNewArrival,
 
                 // Existing category and brand selection
                 CategoryId = product.CategoryId,

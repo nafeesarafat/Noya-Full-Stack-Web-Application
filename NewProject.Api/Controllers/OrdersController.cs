@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
 using NewProject.Api.DTOs;
+using NewProject.Api.Models.AdminManagement;
 
 namespace NewProject.Api.Controllers;
 
@@ -58,6 +59,122 @@ public class OrdersController : ControllerBase
             });
 
         return Ok(ToDto(order));
+    }
+
+
+    // Order Refund
+
+    [HttpPost("{id:int}/refund")]
+    public async Task<IActionResult> RequestRefund(
+    int id,
+    CustomerRefundRequest request,
+    CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(request.Reason))
+            return BadRequest(new
+            {
+                message = "Refund reason is required."
+            });
+
+        if (request.Reason.Length > 1000)
+            return BadRequest(new
+            {
+                message = "Refund reason is too long."
+            });
+
+        var order = await _db.Orders
+            .FirstOrDefaultAsync(x =>
+                x.Id == id &&
+                x.UserId == CustomerId, ct);
+
+        if (order == null)
+            return NotFound(new
+            {
+                message = "Order not found."
+            });
+
+        if (order.Status != "Delivered")
+            return BadRequest(new
+            {
+                message = "Only delivered orders can be submitted for refund."
+            });
+
+        var existing = await _db.RefundRequests
+            .AnyAsync(x =>
+                x.OrderId == id &&
+                (x.Status == "Pending" ||
+                 x.Status == "Approved"), ct);
+
+        if (existing)
+            return Conflict(new
+            {
+                message = "An active refund request already exists."
+            });
+
+        _db.RefundRequests.Add(new RefundRequest
+        {
+            OrderId = order.Id,
+            UserId = CustomerId,
+            Amount = order.TotalAmount,
+            Reason = request.Reason.Trim(),
+            Status = "Pending"
+        });
+
+        await _db.SaveChangesAsync(ct);
+
+        return Ok(new
+        {
+            message = "Refund request submitted successfully."
+        });
+    }
+
+    public class CustomerRefundRequest
+    {
+        public string Reason { get; set; } = "";
+    }
+
+
+    //Customer tracking api
+
+    [HttpGet("{id:int}/tracking")]
+    public async Task<IActionResult> GetTracking(
+    int id,
+    CancellationToken ct)
+    {
+        var order = await _db.Orders
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x =>
+                x.Id == id &&
+                x.UserId == CustomerId, ct);
+
+        if (order == null)
+            return NotFound();
+
+        var shipment = await _db.Shipments
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.OrderId == id, ct);
+
+        if (shipment == null)
+            return NotFound(new
+            {
+                message = "Shipment has not been created."
+            });
+
+        var events = await _db.ShipmentEvents
+            .AsNoTracking()
+            .Where(x => x.ShipmentId == shipment.Id)
+            .OrderByDescending(x => x.CreatedAtUtc)
+            .ToListAsync(ct);
+
+        return Ok(new
+        {
+            shipment.TrackingNumber,
+            shipment.Status,
+            shipment.ShippedAtUtc,
+            shipment.EstimatedDeliveryUtc,
+            shipment.DeliveredAtUtc,
+            History = events
+        });
     }
 
     private static OrderDto ToDto(

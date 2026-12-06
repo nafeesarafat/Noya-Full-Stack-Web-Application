@@ -30,6 +30,10 @@
         currentPath.Equals("/AddProduct",
             StringComparison.OrdinalIgnoreCase);
 
+    var isProductFormPage =
+        currentPath.StartsWith("/products/form",
+            StringComparison.OrdinalIgnoreCase);
+
     List<(string Name, string Url)> wallpapers = [];
 
     if (System.IO.Directory.Exists(wallpaperFolder))
@@ -90,7 +94,7 @@
 
             <span class="sn-nav-heading">MANAGEMENT</span>
 
-            <button class="sn-nav-link sn-nav-toggle"
+            <button class="sn-nav-link sn-nav-toggle @(isAddProductPage || isProductFormPage ? "sn-nav-active" : "")"
                     type="button"
                     aria-expanded="true"
                     data-nav-toggle="catalogue">
@@ -113,7 +117,7 @@
 
                 </a>
 
-                <a href="/dashboard#products" class="sn-sub-link">
+                <a href="/dashboard#products" class="sn-sub-link @(isProductFormPage ? "sn-sub-link-active" : "")">
                     Products
                 </a>
 
@@ -127,6 +131,9 @@
 
             </div>
 
+
+            
+            <!-- ORDERS MANAGEMENT -->
 
             <button class="sn-nav-link sn-nav-toggle"
                     type="button"
@@ -142,15 +149,57 @@
             <div class="sn-submenu"
                  data-nav-menu="orders">
 
-                <a href="#recent-orders" class="sn-sub-link">
-                    Recent Orders
+                <a href="/admin/orders" class="sn-sub-link">
+                    All Orders
                 </a>
 
-                <a href="#order-statistics" class="sn-sub-link">
-                    Order Statistics
+                <a href="/admin/orders?Status=Pending"
+                   class="sn-sub-link">
+                    Pending Orders
+                </a>
+
+                <a href="/admin/orders?Status=Confirmed"
+                   class="sn-sub-link">
+                    Confirmed Orders
+                </a>
+
+                <a href="/admin/orders?Status=Processing"
+                   class="sn-sub-link">
+                    Processing Orders
+                </a>
+
+                <a href="/admin/orders?Status=Shipped"
+                   class="sn-sub-link">
+                    Shipped Orders
+                </a>
+
+                <a href="/admin/orders?Status=Delivered"
+                   class="sn-sub-link">
+                    Delivered Orders
+                </a>
+
+                <a href="/admin/orders?Status=Cancelled"
+                   class="sn-sub-link">
+                    Cancelled Orders
+                </a>
+
+                <a href="/admin/orders?Status=Returned"
+                   class="sn-sub-link">
+                    Returned Orders
                 </a>
 
             </div>
+
+
+            <!-- INVENTORY MANAGEMENT -->
+
+            <a href="/admin/inventory" class="sn-nav-link">
+                <i class="fa-solid fa-warehouse"></i>
+                <span>Inventory</span>
+            </a>
+
+
+            <!-- CUSTOMER MANAGEMENT -->
 
             <button class="sn-nav-link sn-nav-toggle"
                     type="button"
@@ -166,8 +215,19 @@
             <div class="sn-submenu"
                  data-nav-menu="customers">
 
-                <a href="#customer-statistics" class="sn-sub-link">
-                    Customer Statistics
+                <a href="/admin/customers?Tab=customers"
+                   class="sn-sub-link">
+                    All Customers
+                </a>
+
+                <a href="/admin/customers?Tab=groups"
+                   class="sn-sub-link">
+                    Customer Groups
+                </a>
+
+                <a href="/admin/customers?Tab=reviews"
+                   class="sn-sub-link">
+                    Customer Reviews
                 </a>
 
             </div>

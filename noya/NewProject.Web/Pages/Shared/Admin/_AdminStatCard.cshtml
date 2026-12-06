@@ -1,0 +1,30 @@
+﻿@model (string Title, string Value, string Icon, string Description, string Color)
+
+<article class="sn-stat-card">
+
+    <div class="sn-stat-top">
+
+        <div class="sn-stat-icon @Model.Color">
+            <i class="@Model.Icon"></i>
+        </div>
+
+        <button class="sn-more-button" type="button"
+                aria-label="More options">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+    </div>
+
+    <div class="sn-stat-title">
+        @Model.Title
+    </div>
+
+    <div class="sn-stat-value">
+        @Model.Value
+    </div>
+
+    <div class="sn-stat-description">
+        @Model.Description
+    </div>
+
+</article>

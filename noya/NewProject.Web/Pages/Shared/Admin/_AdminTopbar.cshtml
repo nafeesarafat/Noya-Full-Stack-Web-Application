@@ -1,0 +1,56 @@
+﻿@model NewProject.UI.Pages.DashboardModel
+
+<header class="sn-topbar">
+
+    <div class="sn-topbar-glass">
+
+        <div class="sn-topbar-title">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome back, @Model.FullName. Here's what's happening with your store today.</p>
+        </div>
+
+        <div class="sn-topbar-actions">
+
+            <form method="get"
+                  asp-page="/Products"
+                  class="sn-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                       name="Search"
+                       placeholder="Search products..." />
+
+            </form>
+
+            <a asp-page="/Index" class="sn-store-link">
+                <i class="fa-solid fa-store"></i>
+                <span>Visit Store</span>
+            </a>
+
+            <button type="button"
+                    class="sn-icon-button"
+                    aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+
+            <div class="sn-user-menu">
+
+                <div class="sn-avatar">
+                    @(string.IsNullOrWhiteSpace(Model.FullName)
+                        ? "A"
+                        : Model.FullName.Substring(0, 1).ToUpperInvariant())
+                </div>
+
+                <div class="sn-user-info">
+                    <strong>@Model.FullName</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>

@@ -1,0 +1,96 @@
+﻿
+/* =========================================
+   NOYA DYNAMIC WALLPAPER SELECTOR
+========================================= */
+
+.sn-theme-details {
+    width: 100%;
+}
+
+    .sn-theme-details > summary {
+        list-style: none;
+        cursor: pointer;
+    }
+
+        .sn-theme-details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+    .sn-theme-details[open] .sn-chevron {
+        transform: rotate(180deg);
+    }
+
+.sn-theme-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 12px 8px;
+}
+
+.sn-theme-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--sn-text);
+    min-width: 0;
+}
+
+    .sn-theme-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+.sn-theme-thumbnail {
+    width: 100%;
+    height: 58px;
+    display: block;
+    border-radius: 7px;
+    border: 2px solid transparent;
+    object-fit: cover;
+    object-position: center;
+}
+
+.sn-theme-option input:checked + .sn-theme-thumbnail {
+    border: 2px solid var(--sn-primary);
+}
+
+.sn-theme-option > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Default preview */
+
+.theme-default {
+    background: #f5f5fa;
+}
+
+/* =========================================
+   RIGHT SIDE BACKGROUND
+========================================= */
+
+.sn-admin-app .sn-main-wrapper {
+    background-color: #f5f5fa;
+    background-image: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Sidebar remains white */
+
+.sn-admin-app .sn-sidebar {
+    background: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .sn-admin-app .sn-main-wrapper {
+        background-attachment: scroll;
+    }
+}

@@ -1,211 +1,456 @@
-﻿@page
-@model NewProject.UI.Pages.OrdersModel
+﻿@page "/admin/orders"
+@model NewProject.UI.Pages.Admin.OrdersModel
 
 @{
-    ViewData["Title"] = "My Orders";
-    Layout = "_StoreLayout";
+    ViewData["Title"] = "Orders Management";
+    Layout = "_AdminLayout";
 }
 
-<div class="shopping-shell">
+<div class="sn-admin-app">
 
-    <div class="shopping-breadcrumb">
-        <a asp-page="/Index">Home</a>
-        <span>/</span>
-        <span>My Orders</span>
-    </div>
+    <partial name="Admin/_AdminSidebar" />
 
-    <div class="shopping-title-row">
+    <div class="sn-main-wrapper">
 
-        <div>
-            <span class="shopping-eyebrow">YOUR PURCHASES</span>
-            <h1>My Orders</h1>
-            <p>Keep track of your purchases and order history.</p>
-        </div>
+        <main class="sn-main-content">
 
-        <a asp-page="/Index" class="continue-shopping">
-            <i data-lucide="shopping-bag"></i>
-            Continue Shopping
-        </a>
-
-    </div>
-
-
-    @if (TempData["OrderNumber"] != null)
-    {
-        <div class="shopping-notice success-notice">
-
-            <i data-lucide="check-circle"></i>
-
-            <div>
-                <strong>Order placed successfully!</strong>
-                <p>Your order number is @TempData["OrderNumber"]</p>
-            </div>
-
-        </div>
-
-        @if (TempData["InvoiceEmailSent"]?.ToString() == "False")
-        {
-            <div class="shopping-notice warning-notice">
-                <i data-lucide="mail-warning"></i>
+            <div class="management-heading">
                 <div>
-                    <strong>Invoice email was not sent.</strong>
-                    <p>@TempData["InvoiceMessage"] Please check the server email configuration.</p>
+                    <span class="management-eyebrow">NOYA MANAGEMENT</span>
+                    <h1>Orders Management</h1>
+                    <p>Monitor, process and manage customer orders.</p>
                 </div>
             </div>
-        }
-    }
 
-
-    @if (Model.Orders.Any())
-    {
-        <div class="orders-overview">
-
-            <div class="orders-overview-card">
-                <div class="overview-icon purple-icon">
-                    <i data-lucide="package"></i>
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
                 </div>
-                <div>
+            }
+
+            @if (TempData["ErrorMessage"] != null || Model.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @(TempData["ErrorMessage"] ?? Model.ErrorMessage)
+                </div>
+            }
+
+            <div class="management-stat-grid">
+
+                <div class="management-stat">
                     <span>Total Orders</span>
-                    <strong>@Model.Orders.Count</strong>
-                </div>
-            </div>
-
-            <div class="orders-overview-card">
-                <div class="overview-icon green-icon">
-                    <i data-lucide="wallet"></i>
-                </div>
-                <div>
-                    <span>Total Spent</span>
-                    <strong>
-                        ৳ @Model.Orders.Sum(x => x.TotalAmount).ToString("N2")
-                    </strong>
-                </div>
-            </div>
-
-        </div>
-
-
-        <section class="orders-section">
-
-            <div class="orders-section-heading">
-                <div>
-                    <h2>Order History</h2>
-                    <p>All your recent purchases in one place.</p>
+                    <strong>@Model.Statistics.Total</strong>
+                    <i class="fa-solid fa-cart-shopping"></i>
                 </div>
 
-                <span class="orders-total-count">
-                    @Model.Orders.Count Orders
-                </span>
-            </div>
+                <div class="management-stat">
+                    <span>Pending</span>
+                    <strong>@Model.Statistics.Pending</strong>
+                    <i class="fa-regular fa-clock"></i>
+                </div>
 
+                <div class="management-stat">
+                    <span>Processing</span>
+                    <strong>@Model.Statistics.Processing</strong>
+                    <i class="fa-solid fa-gears"></i>
+                </div>
 
-            <div class="orders-list-modern">
+                <div class="management-stat">
+                    <span>Shipped</span>
+                    <strong>@Model.Statistics.Shipped</strong>
+                    <i class="fa-solid fa-truck"></i>
+                </div>
 
-                @foreach (var order in Model.Orders)
-                {
-                    <article class="order-modern-card">
+                <div class="management-stat">
+                    <span>Delivered</span>
+                    <strong>@Model.Statistics.Delivered</strong>
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
 
-                        <div class="order-modern-top">
-
-                            <div class="order-number-block">
-
-                                <div class="order-icon">
-                                    <i data-lucide="package-check"></i>
-                                </div>
-
-                                <div>
-                                    <span>ORDER NUMBER</span>
-                                    <h3>@order.OrderNumber</h3>
-                                </div>
-
-                            </div>
-
-                            <span class="order-status-badge">
-                                <span class="status-dot"></span>
-                                @order.Status
-                            </span>
-
-                        </div>
-
-
-                        <div class="order-modern-details">
-
-                            <div class="order-detail-item">
-                                <span>Order Date</span>
-                                <strong>
-                                    @order.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")
-                                </strong>
-                            </div>
-
-                            <div class="order-detail-item">
-                                <span>Items</span>
-                                <strong>@order.Items.Sum(x => x.Quantity) Products</strong>
-                            </div>
-
-                            <div class="order-detail-item">
-                                <span>Payment</span>
-                                <strong>@order.PaymentMethod</strong>
-                            </div>
-
-                            <div class="order-detail-item">
-                                <span>Total Amount</span>
-                                <strong class="order-amount">
-                                    ৳ @order.TotalAmount.ToString("N2")
-                                </strong>
-                            </div>
-
-                        </div>
-
-
-                        <div class="order-modern-footer">
-
-                            <span>
-                                <i data-lucide="map-pin"></i>
-                                @order.ShippingAddress
-                            </span>
-
-                            <a asp-page="/OrderDetails"
-                               asp-route-id="@order.Id"
-                               class="order-view-button">
-
-                                View Order Details
-                                <i data-lucide="arrow-right"></i>
-
-                            </a>
-
-                        </div>
-
-                    </article>
-                }
+                <div class="management-stat">
+                    <span>Revenue</span>
+                    <strong>৳@Model.Statistics.Revenue.ToString("N2")</strong>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
 
             </div>
 
-        </section>
-    }
-    else
-    {
-        <div class="shopping-empty-modern">
+            <section class="management-panel">
 
-            <div class="empty-cart-icon">
-                <i data-lucide="package-search"></i>
-            </div>
+                <div class="management-panel-header">
+                    <div>
+                        <h2>All Orders</h2>
+                        <p>Search and filter your store orders.</p>
+                    </div>
+                </div>
 
-            <h2>No orders found</h2>
+                <form method="get" class="management-filter">
 
-            <p>
-                You haven't placed any orders yet.
-                Your order history will appear here after your first purchase.
-            </p>
+                    <input name="Search"
+                           value="@Model.Search"
+                           placeholder="Search order or customer..." />
 
-            <a asp-page="/Index"
-               class="shopping-primary-button empty-shop-button">
+                    <select name="Status">
+                        <option value="">All Statuses</option>
+                        @foreach (var status in new[]
+                        {
+                            "Pending", "Confirmed", "Processing",
+                            "Shipped", "Delivered", "Cancelled", "Returned"
+                        })
+                        {
+                            <option value="@status"
+                                    selected="@(Model.Status == status)">
+                                @status
+                            </option>
+                        }
+                    </select>
 
-                Start Shopping
-                <i data-lucide="arrow-right"></i>
+                    <button type="submit" class="management-primary-btn">
+                        <i class="fa-solid fa-filter"></i> Filter
+                    </button>
 
-            </a>
+                    <a href="/admin/orders"
+                       class="management-secondary-btn">
+                        Reset
+                    </a>
 
-        </div>
-    }
+                </form>
+
+                <div class="management-table-wrapper">
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @if (Model.Result.Orders.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        No orders found.
+                                    </td>
+                                </tr>
+                            }
+
+                            @foreach (var order in Model.Result.Orders)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>@order.OrderNumber</strong>
+                                        <small class="d-block text-muted">
+                                            #@order.Id
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        <strong>@order.CustomerName</strong>
+                                        <small class="d-block text-muted">
+                                            @order.CustomerEmail
+                                        </small>
+                                    </td>
+
+                                    <td>@order.ItemCount items</td>
+
+                                    <td>
+                                        <strong>৳@order.TotalAmount.ToString("N2")</strong>
+                                    </td>
+
+                                    <td>
+                                        @order.CreatedAtUtc.ToLocalTime()
+                                        .ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        <span class="management-status status-@order.Status.ToLowerInvariant()">
+                                            @order.Status
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="management-action-group">
+
+                                            <a asp-page="/Admin/OrderDetails"
+                                               asp-route-id="@order.Id"
+                                               class="management-icon-btn"
+                                               title="View order">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </a>
+
+                                            @if (order.Status != "Delivered" &&
+                                                 order.Status != "Cancelled" &&
+                                                 order.Status != "Returned")
+                                            {
+                                                <button type="button"
+                                                        class="management-icon-btn"
+                                                        title="Update status"
+                                                        onclick="openOrderModal(@order.Id, '@order.Status')">
+                                                    <i class="fa-solid fa-pen"></i>
+                                                </button>
+                                            }
+
+                                            @if (order.Status == "Confirmed" ||
+                                                 order.Status == "Processing")
+                                            {
+                                                <button type="button"
+                                                        class="management-icon-btn"
+                                                        title="Create shipment"
+                                                        onclick="openShipmentModal(@order.Id)">
+                                                    <i class="fa-solid fa-truck-fast"></i>
+                                                </button>
+                                            }
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+            <section class="management-panel mt-4">
+
+                <div class="management-panel-header">
+                    <div>
+                        <h2>Pending Refund Requests</h2>
+                        <p>Review refund applications.</p>
+                    </div>
+                </div>
+
+                <div class="management-table-wrapper">
+
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Reason</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @if (Model.Refunds.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+                                        No pending refund requests.
+                                    </td>
+                                </tr>
+                            }
+
+                            @foreach (var refund in Model.Refunds)
+                            {
+                                <tr>
+                                    <td>@refund.OrderNumber</td>
+                                    <td>@refund.CustomerName</td>
+                                    <td>৳@refund.Amount.ToString("N2")</td>
+                                    <td>@refund.Reason</td>
+                                    <td>@refund.RequestedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <button type="button"
+                                                class="management-primary-btn"
+                                                onclick="openRefundModal(@refund.Id)">
+                                            Review
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
 
 </div>
+
+<!-- ORDER STATUS MODAL -->
+
+<div class="management-modal" id="orderModal">
+    <div class="management-modal-card">
+
+        <h2>Update Order Status</h2>
+
+        <form method="post" asp-page-handler="UpdateStatus">
+
+            <input type="hidden" name="OrderId" id="orderId" />
+
+            <label>New Status</label>
+
+            <select name="NewStatus" id="newStatus" required>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Returned">Returned</option>
+            </select>
+
+            <div class="management-modal-actions">
+                <button type="button"
+                        class="management-secondary-btn"
+                        onclick="closeModals()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="management-primary-btn">
+                    Update Status
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- SHIPMENT MODAL -->
+
+<div class="management-modal" id="shipmentModal">
+    <div class="management-modal-card">
+
+        <h2>Create Shipment</h2>
+
+        <form method="post" asp-page-handler="CreateShipment">
+
+            <input type="hidden"
+                   name="OrderId"
+                   id="shipmentOrderId" />
+
+            <label>Shipping Method</label>
+
+            <select name="ShippingMethodId" required>
+                <option value="">Select method</option>
+
+                @foreach (var method in Model.ShippingMethods)
+                {
+                    <option value="@method.Id">
+                        @method.Name - ৳@method.BaseCharge
+                    </option>
+                }
+
+            </select>
+
+            <label>Notes</label>
+
+            <textarea name="ShipmentNotes"
+                      placeholder="Optional shipment notes"></textarea>
+
+            <div class="management-modal-actions">
+
+                <button type="button"
+                        class="management-secondary-btn"
+                        onclick="closeModals()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="management-primary-btn">
+                    Create Shipment
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- REFUND MODAL -->
+
+<div class="management-modal" id="refundModal">
+    <div class="management-modal-card">
+
+        <h2>Review Refund</h2>
+
+        <form method="post" asp-page-handler="ReviewRefund">
+
+            <input type="hidden"
+                   name="RefundId"
+                   id="refundId" />
+
+            <label>Decision</label>
+
+            <select name="RefundStatus" required>
+                <option value="Approved">Approve</option>
+                <option value="Rejected">Reject</option>
+            </select>
+
+            <label>Admin Note</label>
+
+            <textarea name="AdminNote"></textarea>
+
+            <div class="management-modal-actions">
+
+                <button type="button"
+                        class="management-secondary-btn"
+                        onclick="closeModals()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="management-primary-btn">
+                    Submit Review
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function closeModals() {
+            document.querySelectorAll(".management-modal")
+                .forEach(x => x.classList.remove("show"));
+        }
+
+        function openOrderModal(id, currentStatus) {
+            document.getElementById("orderId").value = id;
+
+            const select = document.getElementById("newStatus");
+
+            Array.from(select.options).forEach(option => {
+                option.disabled = option.value === currentStatus;
+            });
+
+            document.getElementById("orderModal")
+                .classList.add("show");
+        }
+
+        function openShipmentModal(id) {
+            document.getElementById("shipmentOrderId").value = id;
+            document.getElementById("shipmentModal")
+                .classList.add("show");
+        }
+
+        function openRefundModal(id) {
+            document.getElementById("refundId").value = id;
+            document.getElementById("refundModal")
+                .classList.add("show");
+        }
+    </script>
+}

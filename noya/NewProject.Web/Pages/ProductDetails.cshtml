@@ -1,0 +1,92 @@
+﻿@page "/products/{id:int}"
+@model NewProject.UI.Pages.ProductDetailsModel
+
+@{
+    ViewData["Title"] = Model.Product?.Name ?? "Product Details";
+    Layout = "_StoreLayout";
+}
+
+<div class="store-container">
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="store-alert">
+            @Model.ErrorMessage
+        </div>
+    }
+    else if (Model.Product is not null)
+    {
+        var product = Model.Product;
+
+        <section class="product-details">
+
+            <div class="product-details-image">
+
+                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                {
+                    <img src="@Model.GetImageUrl(product.ImageUrl)"
+                         alt="@product.Name" />
+                }
+                else
+                {
+                    <div class="product-no-image">
+                        Image unavailable
+                    </div>
+                }
+
+            </div>
+
+            <div class="product-details-information">
+
+                <span class="product-category">
+                    @(product.CategoryName ?? "General")
+                </span>
+
+                <h1>@product.Name</h1>
+
+                <div class="product-details-price">
+                    ৳ @product.Price.ToString("N2")
+                </div>
+
+                <p class="product-details-stock">
+                    @(product.StockQuantity > 0
+                        ? $"In Stock ({product.StockQuantity} available)"
+                        : "Out of Stock")
+                </p>
+
+                <div class="product-details-description">
+
+                    <h2>Product Description</h2>
+
+                    <p>
+                        @(string.IsNullOrWhiteSpace(product.Description)
+                            ? "No description available for this product."
+                            : product.Description)
+                    </p>
+
+                </div>
+
+                <div class="product-details-meta">
+
+                    <p>
+                        <strong>Brand:</strong>
+                        @(product.BrandName ?? "Not specified")
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        @(product.CategoryName ?? "General")
+                    </p>
+
+                </div>
+
+                <a asp-page="/Index"
+                   class="secondary-button">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </section>
+    }
+</div>

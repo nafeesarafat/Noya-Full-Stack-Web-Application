@@ -72,3 +72,7 @@ public class ProductInsertRequestDto
     public string? ImageUrl { get; set; }
     public bool IsActive { get; set; } = true;
 }
+
+public class ProductFormInput : ProductInsertRequestDto
+{
+}

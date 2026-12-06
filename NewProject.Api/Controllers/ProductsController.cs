@@ -57,7 +57,7 @@ public class ProductsController : ControllerBase
             .AsNoTracking()
             .Include(p => p.Category)
             .Include(p => p.Brand)
-            .Where(p => p.IsActive && p.StockQuantity > 0);
+            .Where(p => p.IsActive);
 
         if (categoryId.HasValue)
         {
