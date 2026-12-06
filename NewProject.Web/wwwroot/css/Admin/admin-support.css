@@ -1,6 +1,6 @@
-﻿
+
 /* =========================================
-   NOYA - SUPPORT & FAQ MANAGEMENT
+   NOYA - SUPPORT MANAGEMENT
 ========================================= */
 
 .support-message-card {
@@ -121,56 +121,6 @@
     color: #555;
 }
 
-/* FAQ */
-
-.faq-management-form {
-    background: var(--sn-white);
-    border: 1px solid var(--sn-border);
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: var(--sn-shadow);
-}
-
-    .faq-management-form label {
-        display: block;
-        color: var(--sn-text);
-        font-size: 12px;
-        font-weight: 700;
-        margin-bottom: 7px;
-    }
-
-    .faq-management-form input,
-    .faq-management-form textarea {
-        width: 100%;
-        border: 1px solid var(--sn-border);
-        border-radius: 8px;
-        padding: 12px;
-        color: var(--sn-text);
-        background: var(--sn-white);
-        outline: none;
-    }
-
-        .faq-management-form input:focus,
-        .faq-management-form textarea:focus {
-            border-color: var(--sn-primary);
-            box-shadow: 0 0 0 3px rgba(105,101,245,.10);
-        }
-
-    .faq-management-form textarea {
-        min-height: 120px;
-        resize: vertical;
-    }
-
-.faq-active {
-    color: #16854a;
-    background: #e5f8ed;
-}
-
-.faq-inactive {
-    color: #cf3e43;
-    background: #ffebeb;
-}
-
 /* MOBILE */
 
 @media(max-width: 768px) {
@@ -187,7 +137,4 @@
         width: 100%;
     }
 
-    .faq-management-form {
-        padding: 16px;
-    }
 }

@@ -25,7 +25,6 @@ public class AppDbContext : DbContext
 
     // SUPPORT
     public DbSet<SupportMessage> SupportMessages => Set<SupportMessage>();
-    public DbSet<Faq> Faqs => Set<Faq>();
     public DbSet<Notification> Notifications => Set<Notification>();
 
     // USER MANAGEMENT
@@ -321,13 +320,6 @@ public class AppDbContext : DbContext
 
             entity.Property(x => x.Status)
                 .HasDefaultValue("New");
-        });
-
-        // FAQ
-        modelBuilder.Entity<Faq>(entity =>
-        {
-            entity.HasKey(x => x.Id);
-            entity.HasIndex(x => new { x.IsActive, x.DisplayOrder });
         });
 
         // NOTIFICATIONS

@@ -348,15 +348,6 @@ public class ShoppingApiClient
         await EnsureSuccess(response, ct);
     }
 
-    // GET PUBLIC FAQ
-    public async Task<List<FaqDto>> GetFaqsAsync(
-        CancellationToken ct = default)
-    {
-        return await _http.GetFromJsonAsync<List<FaqDto>>(
-            "api/faqs", ct) ?? [];
-    }
-
-
     // JWT REQUEST HELPER
     private static HttpRequestMessage Create(
         HttpMethod method,

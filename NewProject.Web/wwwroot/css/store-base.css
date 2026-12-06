@@ -53,6 +53,17 @@ img {
     padding: 8px 0 65px;
 }
 
+.homepage-container {
+    width: 100%;
+    padding-top: 0;
+}
+
+.homepage-container > :not(.hero-banner):not(.promo-grid) {
+    width: min(100% - 48px, 1420px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .section-heading {
     display: flex;
     align-items: center;

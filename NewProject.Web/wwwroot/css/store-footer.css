@@ -1,247 +1,260 @@
+﻿
+/* =========================================
+   NOYA — BOLT INSPIRED FOOTER
+========================================= */
 
-/*  =
-   NOYA - MODERN BENGALI HERITAGE FOOTER
-    = */
-
-.noya-heritage-footer {
+.store-footer.noya-heritage-footer {
+    --footer-bg: #0d180e;
+    --footer-lime: #d7ff00;
+    --footer-white: #f4f5ef;
+    --footer-muted: #a2a99a;
+    --footer-border: rgba(255, 255, 255, .12);
     position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 75px 5.5% 0;
     overflow: hidden;
-    isolation: isolate;
-    background: linear-gradient( 110deg, #fffdf9 0%, #ffffff 48%, #fffaf5 100% );
-    border: 1px solid #eee7dc;
-    border-radius: 22px;
-    box-shadow: 0 8px 28px rgba(30, 35, 30, .045);
+    background: var(--footer-bg);
+    color: var(--footer-white);
+    border-radius: 0;
+    font-family: inherit;
 }
 
-    /* Keep footer content above decorations */
+/* Remove decorative circles */
 
-    .noya-heritage-footer .footer-inner,
-    .noya-heritage-footer .footer-bottom {
-        position: relative;
-        z-index: 2;
-    }
-
-/*  =
-   BENGALI CORNER DECORATIONS
-    = */
-
-.footer-corner {
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-    width: 125px;
-    height: 125px;
-    opacity: .75;
+.noya-heritage-footer .footer-corner {
+    display: none;
 }
 
-/* Left corner - red and green folk pattern */
-
-.footer-corner-left {
-    top: 0;
-    left: 0;
-    background: radial-gradient( ellipse at top left, rgba(38, 155, 105, .18), transparent 65% ), radial-gradient( ellipse at 15% 15%, rgba(233, 75, 67, .15), transparent 55% );
-    border-top-left-radius: 22px;
-}
-
-/* Right corner - subtle botanical accent */
-
-.footer-corner-right {
-    right: 0;
-    bottom: 0;
-    background: radial-gradient( ellipse at bottom right, rgba(38, 155, 105, .16), transparent 65% ), radial-gradient( ellipse at 90% 90%, rgba(233, 75, 67, .13), transparent 55% );
-    border-bottom-right-radius: 22px;
-}
-
-/*  =
-   ANIMATED KITE
-    = */
-
-.noya-kite {
-    position: absolute;
-    top: 12px;
-    right: 32px;
-    width: 48px;
-    height: 76px;
-    z-index: 3;
-    pointer-events: none;
-    transform-origin: center center;
-    animation: noyaKiteFly 7s ease-in-out infinite;
-}
-
-    .noya-kite svg {
-        display: block;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-    }
-
-/* Kite movement */
-
-@keyframes noyaKiteFly {
-
-    0%, 100% {
-        transform: translate(0, 0) rotate(-7deg);
-    }
-
-    25% {
-        transform: translate(-9px, -7px) rotate(5deg);
-    }
-
-    50% {
-        transform: translate(-15px, 3px) rotate(-3deg);
-    }
-
-    75% {
-        transform: translate(-5px, -5px) rotate(7deg);
-    }
-}
-
-/* Kite tail movement */
-
-.kite-tail {
-    transform-origin: 60px 105px;
-    animation: noyaKiteTail 2.5s ease-in-out infinite;
-}
-
-@keyframes noyaKiteTail {
-
-    0%, 100% {
-        transform: rotate(-3deg);
-    }
-
-    50% {
-        transform: rotate(8deg);
-    }
-}
-
-/* FOOTER CONTENT */
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .noya-heritage-footer .footer-inner {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 0 68px;
     display: grid;
-    grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(130px, 1fr));
-    gap: 24px;
-    padding: 22px 28px 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 65px;
+    row-gap: 55px;
 }
 
-/* Brand */
+/* =========================================
+   BRAND
+========================================= */
 
 .noya-heritage-footer .footer-brand {
-    padding-left: 8px;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+    margin-bottom: 5px;
 }
 
-    .noya-heritage-footer .footer-brand p {
-        margin: 8px 0 0;
-        color: #686868;
-        line-height: 1.5;
-        font-size: 12px;
+.noya-heritage-footer .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 15px;
+    text-decoration: none;
+}
+
+    .noya-heritage-footer .footer-logo img {
+        display: block;
+        width: 145px;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        transition: opacity .25s ease;
     }
 
-/* Footer columns */
+    .noya-heritage-footer .footer-logo:hover img {
+        opacity: .75;
+    }
+
+.noya-heritage-footer .footer-brand p {
+    max-width: 330px;
+    margin: 0;
+    color: var(--footer-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* =========================================
+   COLUMNS
+========================================= */
 
 .noya-heritage-footer .footer-column {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    border-left: 1px solid #e9e4dc;
-    padding-left: 16px;
+    align-items: flex-start;
+    gap: 13px;
 }
 
     .noya-heritage-footer .footer-column h4 {
-        margin: 0 0 3px;
-        color: #202820;
-        font-size: 13px;
-        font-weight: 600;
+        margin: 0 0 12px;
+        padding: 0;
+        color: var(--footer-white);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -.2px;
     }
 
+        /* Remove previous green heading underline */
+
+        .noya-heritage-footer .footer-column h4::after {
+            display: none;
+        }
+
     .noya-heritage-footer .footer-column a {
-        color: #62665f;
-        font-size: 12px;
+        display: inline-block;
+        color: var(--footer-muted);
+        font-size: 14px;
+        line-height: 1.45;
+        font-weight: 400;
+        text-decoration: none;
         transition: color .2s ease, transform .2s ease;
     }
 
         .noya-heritage-footer .footer-column a:hover {
-            color: #269B69;
+            color: var(--footer-lime);
             transform: translateX(3px);
         }
 
-/* BOTTOM BAR */
+/* =========================================
+   BOTTOM BAR
+========================================= */
 
 .noya-heritage-footer .footer-bottom {
+    width: calc(100% + 11.7%);
+    margin-left: -5.85%;
+    min-height: 90px;
+    padding: 25px 5.5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    border-top: 1px solid #eae5dd;
-    background: rgba(248, 247, 241, .75);
-    padding: 9px 24px;
+    gap: 25px;
+    border-top: 1px solid var(--footer-border);
 }
-
-    .noya-heritage-footer .footer-bottom p,
-    .noya-heritage-footer .footer-bottom span {
-        color: #77766e;
-        font-size: 11px;
-    }
 
     .noya-heritage-footer .footer-bottom p {
         margin: 0;
-        font-size: 11px;
+        color: var(--footer-muted);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.6;
     }
 
-/* RESPONSIVE */
+    .noya-heritage-footer .footer-bottom span {
+        color: var(--footer-muted);
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: right;
+    }
 
-@media (max-width: 768px) {
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .store-footer.noya-heritage-footer {
+        padding: 60px 5% 0;
+    }
+
+    .noya-heritage-footer .footer-inner {
+        column-gap: 35px;
+        row-gap: 45px;
+    }
+
+    .noya-heritage-footer .footer-column h4 {
+        font-size: 14px;
+    }
+
+    .noya-heritage-footer .footer-column a {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .store-footer.noya-heritage-footer {
+        padding: 48px 24px 0;
+    }
 
     .noya-heritage-footer .footer-inner {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 25px;
+        row-gap: 38px;
+        padding-bottom: 45px;
     }
 
-    .noya-kite {
-        width: 47px;
-        height: 76px;
-        top: 8px;
-        right: 15px;
+    .noya-heritage-footer .footer-brand {
+        grid-column: 1 / -1;
+        margin-bottom: 5px;
     }
 
-    .noya-heritage-footer .footer-inner {
-        padding: 20px 22px 16px;
+    .noya-heritage-footer .footer-logo img {
+        width: 130px;
     }
 
-    .footer-corner {
-        width: 85px;
-        height: 85px;
+    .noya-heritage-footer .footer-brand p {
+        font-size: 13px;
     }
+
+    .noya-heritage-footer .footer-column {
+        gap: 12px;
+    }
+
+        .noya-heritage-footer .footer-column h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .noya-heritage-footer .footer-column a {
+            font-size: 12px;
+        }
+
+    .noya-heritage-footer .footer-bottom {
+        width: calc(100% + 48px);
+        margin-left: -24px;
+        min-height: auto;
+        padding: 22px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+        .noya-heritage-footer .footer-bottom p,
+        .noya-heritage-footer .footer-bottom span {
+            font-size: 11px;
+            text-align: left;
+        }
 }
 
-@media (max-width: 480px) {
+/* =========================================
+   EXTRA SMALL SCREENS
+========================================= */
 
-    .noya-heritage-footer .footer-inner {
-        gap: 20px 14px;
-    }
-
-    .noya-kite {
-        width: 38px;
-        height: 62px;
-        top: 8px;
-        right: 10px;
+@media (max-width: 360px) {
+    .store-footer.noya-heritage-footer {
+        padding-left: 18px;
+        padding-right: 18px;
     }
 
     .noya-heritage-footer .footer-inner {
-        padding: 18px 16px 14px;
+        column-gap: 16px;
     }
 
     .noya-heritage-footer .footer-bottom {
-        padding: 15px;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-}
-
-/* Respect reduced-motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .noya-kite,
-    .kite-tail {
-        animation: none;
+        width: calc(100% + 36px);
+        margin-left: -18px;
+        padding-left: 18px;
+        padding-right: 18px;
     }
 }
