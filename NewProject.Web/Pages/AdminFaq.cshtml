@@ -1,0 +1,250 @@
+﻿
+@page "/admin/faqs"
+@model NewProject.UI.Pages.AdminFaqModel
+
+@{
+    ViewData["Title"] = "FAQ Management";
+    Layout = "_AdminLayout";
+}
+
+<div class="sn-admin-app">
+
+    <partial name="Admin/_AdminSidebar" />
+
+    <div class="sn-main-wrapper">
+
+        <main class="sn-main-content">
+
+            <div class="management-heading">
+                <div>
+                    <span class="management-eyebrow">
+                        NOYA MANAGEMENT
+                    </span>
+
+                    <h1>FAQ Management</h1>
+
+                    <p>
+                        Create and manage customer questions.
+                    </p>
+                </div>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (Model.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <section class="management-panel p-4 mb-4">
+
+                <h3 class="mb-3">Add / Edit FAQ</h3>
+
+                <form method="post"
+                      asp-page-handler="Save">
+
+                    <input type="hidden"
+                           asp-for="Input.Id" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Question"
+                               class="form-label">
+                            Question
+                        </label>
+
+                        <input asp-for="Input.Question"
+                               class="form-control" />
+
+                        <span asp-validation-for="Input.Question"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Answer"
+                               class="form-label">
+                            Answer
+                        </label>
+
+                        <textarea asp-for="Input.Answer"
+                                  class="form-control"
+                                  rows="4"></textarea>
+
+                        <span asp-validation-for="Input.Answer"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Input.Category"
+                                   class="form-label">
+                                Category
+                            </label>
+
+                            <input asp-for="Input.Category"
+                                   class="form-control" />
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Input.DisplayOrder"
+                                   class="form-label">
+                                Display Order
+                            </label>
+
+                            <input asp-for="Input.DisplayOrder"
+                                   class="form-control"
+                                   type="number" />
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label d-block">
+                                Visibility
+                            </label>
+
+                            <div class="form-check">
+                                <input asp-for="Input.IsActive"
+                                       class="form-check-input" />
+
+                                <label asp-for="Input.IsActive"
+                                       class="form-check-label">
+                                    Active
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="management-primary-btn">
+                        Save FAQ
+                    </button>
+
+                    <a href="/admin/faqs"
+                       class="management-secondary-btn">
+                        Clear Form
+                    </a>
+
+                </form>
+
+            </section>
+
+            <section class="management-panel p-4">
+
+                <h3 class="mb-3">Existing FAQs</h3>
+
+                <div class="table-responsive">
+
+                    <table class="management-table">
+
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Category</th>
+                                <th>Order</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var faq in Model.Faqs)
+                            {
+                                <tr>
+
+                                    <td>@faq.Question</td>
+
+                                    <td>@faq.Category</td>
+
+                                    <td>@faq.DisplayOrder</td>
+
+                                    <td>
+                                        @(faq.IsActive
+                                            ? "Active"
+                                            : "Inactive")
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-dark"
+                                                onclick="editFaq(
+                                                    @faq.Id,
+                                                    @System.Text.Json.JsonSerializer.Serialize(faq.Question),
+                                                    @System.Text.Json.JsonSerializer.Serialize(faq.Answer),
+                                                    @System.Text.Json.JsonSerializer.Serialize(faq.Category),
+                                                    @faq.DisplayOrder,
+                                                    @faq.IsActive.ToString().ToLowerInvariant()
+                                                )">
+                                            Edit
+                                        </button>
+
+                                        <form method="post"
+                                              asp-page-handler="Delete"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Delete this FAQ?')">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@faq.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function editFaq(id, question, answer, category, order, active) {
+            document.getElementById("Input_Id").value = id;
+            document.getElementById("Input_Question").value = question;
+            document.getElementById("Input_Answer").value = answer;
+            document.getElementById("Input_Category").value = category;
+            document.getElementById("Input_DisplayOrder").value = order;
+            document.getElementById("Input_IsActive").checked = active;
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+}

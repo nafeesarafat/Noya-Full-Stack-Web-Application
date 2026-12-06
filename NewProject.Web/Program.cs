@@ -29,7 +29,6 @@ builder.Services.AddHttpClient<AdminDashboardApiClient>(
     });
 
 // SESSION
-builder.Services.AddDistributedMemoryCache();
 
 builder.Services.AddSession(options =>
 {
@@ -39,11 +38,18 @@ builder.Services.AddSession(options =>
 
     options.Cookie.IsEssential = true;
 
+    options.Cookie.SameSite = SameSiteMode.Lax;
+
+    // HTTPS required in production.
+    // Supports HTTP localhost during development.
     options.Cookie.SecurePolicy =
-        CookieSecurePolicy.Always;
+        builder.Environment.IsDevelopment()
+            ? CookieSecurePolicy.SameAsRequest
+            : CookieSecurePolicy.Always;
 
     options.IdleTimeout = TimeSpan.FromMinutes(60);
 });
+
 
 builder.Services.AddHttpClient<ShoppingApiClient>(client =>
 {

@@ -1,0 +1,203 @@
+﻿
+.support-ticket-list {
+    display: grid;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.support-ticket-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.035);
+}
+
+.support-ticket-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.support-ticket-number {
+    color: #777;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.support-ticket-header h2 {
+    color: #171717;
+    font-size: 20px;
+    margin: 7px 0;
+}
+
+.support-ticket-date {
+    color: #888;
+    font-size: 12px;
+}
+
+.support-ticket-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f1f1;
+    color: #555;
+    white-space: nowrap;
+}
+
+    .support-ticket-status.resolved,
+    .support-ticket-status.closed {
+        background: #e8f7ed;
+        color: #18743a;
+    }
+
+    .support-ticket-status.pending,
+    .support-ticket-status.inprogress {
+        background: #fff4df;
+        color: #986000;
+    }
+
+.support-customer-message {
+    margin-top: 22px;
+    padding: 18px;
+    background: #f7f7f7;
+    border-radius: 12px;
+}
+
+    .support-customer-message strong {
+        color: #333;
+        font-size: 14px;
+    }
+
+    .support-customer-message p,
+    .support-admin-reply p {
+        margin: 10px 0 0;
+        color: #555;
+        line-height: 1.75;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+.support-admin-reply {
+    margin-top: 18px;
+    padding: 20px;
+    background: #f0faf3;
+    border: 1px solid #d9efdf;
+    border-radius: 12px;
+}
+
+.support-reply-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #18743a;
+}
+
+    .support-reply-heading > i {
+        width: 22px;
+        height: 22px;
+    }
+
+    .support-reply-heading div {
+        display: grid;
+        gap: 4px;
+    }
+
+    .support-reply-heading strong {
+        font-size: 14px;
+    }
+
+    .support-reply-heading span {
+        font-size: 11px;
+        color: #6b8c73;
+    }
+
+.support-admin-reply p {
+    color: #315b3c;
+}
+
+.support-waiting-reply {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 15px;
+    background: #fff8e9;
+    color: #93620b;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.support-empty {
+    margin: 35px auto;
+    padding: 55px 25px;
+    max-width: 650px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 18px;
+}
+
+    .support-empty > i {
+        width: 48px;
+        height: 48px;
+        color: #888;
+        margin-bottom: 15px;
+    }
+
+    .support-empty h2 {
+        color: #222;
+        font-size: 22px;
+    }
+
+    .support-empty p {
+        color: #777;
+        line-height: 1.7;
+    }
+
+.support-contact-button {
+    display: inline-flex;
+    margin-top: 15px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: #171717;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+    .support-contact-button:hover {
+        background: #333;
+        color: #fff;
+    }
+
+@media (max-width: 600px) {
+    .support-ticket-card {
+        padding: 17px;
+    }
+
+    .support-ticket-header {
+        flex-direction: column;
+    }
+
+        .support-ticket-header h2 {
+            font-size: 17px;
+        }
+
+    .support-ticket-status {
+        align-self: flex-start;
+    }
+
+    .support-admin-reply,
+    .support-customer-message {
+        padding: 15px;
+    }
+}

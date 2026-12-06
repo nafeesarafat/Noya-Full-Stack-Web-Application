@@ -42,13 +42,20 @@ public class AdminDashboardController : ControllerBase
         var pendingOrders = await orders
             .CountAsync(o => o.Status == "Pending", ct);
 
-        var completedOrders = await orders
-            .CountAsync(o => o.Status == "Completed", ct);
 
-        // Gross value of all recorded orders.
+        var completedOrders = await orders
+            .CountAsync(o =>
+                o.Status == "Delivered" ||
+                o.Status == "Completed", ct);
+
+        // Exclude cancelled and returned orders.
         var totalRevenue = await orders
+            .Where(o =>
+                o.Status != "Cancelled" &&
+                o.Status != "Returned")
             .Select(o => (decimal?)o.TotalAmount)
             .SumAsync(ct) ?? 0;
+
 
         // Latest orders with customer information.
         var recentOrders = await orders

@@ -190,6 +190,31 @@ public class ShoppingApiClient
                 cancellationToken: ct) ?? [];
     }
 
+
+    // GET CUSTOMER SUPPORT MESSAGES
+
+    public async Task<List<SupportMessageDto>>
+        GetMySupportMessagesAsync(
+            string token,
+            CancellationToken ct = default)
+    {
+        using var request = Create(
+            HttpMethod.Get,
+            "api/support/my-messages",
+            token);
+
+        using var response = await _http.SendAsync(
+            request,
+            ct);
+
+        await EnsureSuccess(response, ct);
+
+        return await response.Content
+            .ReadFromJsonAsync<List<SupportMessageDto>>(
+                cancellationToken: ct) ?? [];
+    }
+
+
     // GET SINGLE ORDER
     public async Task<OrderDto?> GetOrderAsync(
         int id,
@@ -294,6 +319,41 @@ public class ShoppingApiClient
         return (await response.Content.ReadFromJsonAsync<
             CustomerProfileDto>(
                 cancellationToken: ct))!;
+    }
+
+
+
+    // SUBMIT CONTACT / SUPPORT MESSAGE
+    public async Task SubmitContactAsync(
+        SupportContactInput input,
+        string? token = null,
+        CancellationToken ct = default)
+    {
+        using var request = new HttpRequestMessage(
+            HttpMethod.Post,
+            "api/support/contact");
+
+        request.Content = JsonContent.Create(input);
+
+        if (!string.IsNullOrWhiteSpace(token))
+        {
+            request.Headers.Authorization =
+                new AuthenticationHeaderValue(
+                    "Bearer", token);
+        }
+
+        using var response = await _http.SendAsync(
+            request, ct);
+
+        await EnsureSuccess(response, ct);
+    }
+
+    // GET PUBLIC FAQ
+    public async Task<List<FaqDto>> GetFaqsAsync(
+        CancellationToken ct = default)
+    {
+        return await _http.GetFromJsonAsync<List<FaqDto>>(
+            "api/faqs", ct) ?? [];
     }
 
 

@@ -1,0 +1,114 @@
+﻿@page "/contact"
+@model NewProject.UI.Pages.ContactModel
+
+@{
+    ViewData["Title"] = "Contact Us";
+    Layout = "_StoreLayout";
+}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <span class="text-muted">WE ARE HERE TO HELP</span>
+        <h1 class="fw-bold">Contact NOYA</h1>
+        <p class="text-muted">
+            Have a question? Send us a message.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            @if (TempData["ContactSuccess"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["ContactSuccess"]
+                </div>
+            }
+
+            @if (Model.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            <form method="post"
+                  class="border rounded-4 p-4 shadow-sm">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Name"
+                           class="form-label">
+                        Full Name
+                    </label>
+
+                    <input asp-for="Input.Name"
+                           class="form-control"
+                           maxlength="150" />
+
+                    <span asp-validation-for="Input.Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Email"
+                           class="form-label">
+                        Email Address
+                    </label>
+
+                    <input asp-for="Input.Email"
+                           class="form-control"
+                           type="email" />
+
+                    <span asp-validation-for="Input.Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.Subject"
+                           class="form-label">
+                        Subject
+                    </label>
+
+                    <input asp-for="Input.Subject"
+                           class="form-control" />
+
+                    <span asp-validation-for="Input.Subject"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Input.Message"
+                           class="form-label">
+                        Message
+                    </label>
+
+                    <textarea asp-for="Input.Message"
+                              class="form-control"
+                              rows="6"
+                              maxlength="4000"></textarea>
+
+                    <span asp-validation-for="Input.Message"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-dark w-100">
+                    Submit Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

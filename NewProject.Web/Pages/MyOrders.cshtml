@@ -1,0 +1,208 @@
+﻿@page "/my-orders"
+@model NewProject.UI.Pages.MyOrdersModel
+
+@{
+    ViewData["Title"] = "My Orders";
+    Layout = "_StoreLayout";
+}
+
+<section class="my-orders-page">
+
+    <div class="my-orders-container">
+
+        <!-- Breadcrumb -->
+        <div class="orders-breadcrumb">
+            <a asp-page="/Index">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a asp-page="/Account">My Account</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>My Orders</span>
+        </div>
+
+        <!-- Page Header -->
+        <div class="orders-page-header">
+
+            <div class="orders-heading-content">
+                <span class="orders-eyebrow">YOUR ACCOUNT</span>
+                <h1>My Orders</h1>
+                <p>
+                    View your purchases, check order status
+                    and track your deliveries.
+                </p>
+            </div>
+
+            <a asp-page="/Products" class="orders-shop-btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                Continue Shopping
+            </a>
+
+        </div>
+
+        <!-- Error -->
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="orders-alert">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span>@Model.ErrorMessage</span>
+            </div>
+        }
+
+        <!-- Empty State -->
+        @if (Model.Orders.Count == 0 &&
+             string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="orders-empty-state">
+
+                <div class="orders-empty-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <h2>No orders yet</h2>
+
+                <p>
+                    You haven't placed any orders yet.
+                    Explore our products and find something you love.
+                </p>
+
+                <a asp-page="/Products" class="orders-primary-btn">
+                    <i class="fa-solid fa-store"></i>
+                    Explore Products
+                </a>
+
+            </div>
+        }
+        else if (Model.Orders.Count > 0)
+        {
+            <!-- Order Summary -->
+            <div class="orders-summary">
+
+                <div class="orders-summary-card">
+                    <div class="orders-summary-icon">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Orders</span>
+                        <strong>@Model.Orders.Count</strong>
+                    </div>
+                </div>
+
+                <div class="orders-summary-card">
+                    <div class="orders-summary-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Spent</span>
+                        <strong>
+                            ৳@Model.Orders.Sum(x => x.TotalAmount).ToString("N2")
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Orders Table -->
+            <div class="orders-table-section">
+
+                <div class="orders-table-heading">
+                    <div>
+                        <h2>Order History</h2>
+                        <p>Your recent purchases and order information.</p>
+                    </div>
+
+                    <span class="orders-count">
+                        @Model.Orders.Count Orders
+                    </span>
+                </div>
+
+                <div class="orders-table-wrapper">
+
+                    <table class="orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>ORDER</th>
+                                <th>DATE</th>
+                                <th>ITEMS</th>
+                                <th>TOTAL</th>
+                                <th>PAYMENT</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var order in Model.Orders)
+                            {
+                                var status = (order.Status ?? "Pending")
+                                    .Trim()
+                                    .ToLowerInvariant()
+                                    .Replace(" ", "-");
+
+                                <tr>
+
+                                    <td>
+                                        <div class="order-number">
+                                            <span>#</span>@order.OrderNumber
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="order-date">
+                                            @order.CreatedAtUtc
+                                            .ToLocalTime()
+                                            .ToString("dd MMM yyyy")
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="order-items">
+                                            @order.Items.Sum(x => x.Quantity) items
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="order-total">
+                                            ৳@order.TotalAmount.ToString("N2")
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="order-payment">
+                                            @order.PaymentMethod
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="order-status @status">
+                                            <span class="status-dot"></span>
+                                            @order.Status
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a asp-page="/CustomerOrderDetails"
+                                           asp-route-id="@order.Id"
+                                           class="order-view-btn">
+                                            View Details
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </a>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</section>

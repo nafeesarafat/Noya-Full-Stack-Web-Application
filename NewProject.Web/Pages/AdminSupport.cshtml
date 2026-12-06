@@ -1,0 +1,212 @@
+﻿@page "/admin/support"
+@model NewProject.UI.Pages.AdminSupportModel
+
+@{
+    ViewData["Title"] = "Support Inbox";
+    Layout = "_AdminLayout";
+}
+
+<div class="sn-admin-app">
+
+    <partial name="Admin/_AdminSidebar" />
+
+    <div class="sn-main-wrapper">
+
+        <main class="sn-main-content">
+
+            <div class="management-heading">
+                <div>
+                    <span class="management-eyebrow">
+                        CUSTOMER SERVICE
+                    </span>
+
+                    <h1>Support Inbox</h1>
+
+                    <p>
+                        Manage customer enquiries and support requests.
+                    </p>
+                </div>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            @if (Model.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            <section class="management-panel p-4">
+
+                <form method="get"
+                      class="management-filter mb-4">
+
+                    <select name="Status"
+                            class="form-select">
+
+                        <option value="">All Messages</option>
+
+                        @foreach (var status in new[]
+                        {
+                            "New", "InProgress", "Replied", "Closed"
+                        })
+                        {
+                            <option value="@status"
+                                    selected="@(Model.Status == status)">
+                                @status
+                            </option>
+                        }
+
+                    </select>
+
+                    <button type="submit"
+                            class="management-primary-btn">
+                        Filter
+                    </button>
+
+                    <a href="/admin/support"
+                       class="management-secondary-btn">
+                        Reset
+                    </a>
+
+                </form>
+
+                <p class="text-muted">
+                    Total messages: @Model.Result.Total
+                </p>
+
+                @if (!Model.Result.Messages.Any())
+                {
+                    <div class="text-center p-5">
+                        <i class="fa-solid fa-inbox fa-3x mb-3"></i>
+                        <h4>No support messages</h4>
+                    </div>
+                }
+
+                @foreach (var message in Model.Result.Messages)
+                {
+                    <div class="support-message-card">
+
+                        <div class="d-flex justify-content-between
+                            flex-wrap gap-2">
+
+                            <div>
+                                <h5 class="fw-bold">
+                                    @message.Subject
+                                </h5>
+
+                                <p class="text-muted mb-1">
+                                    @message.Name
+                                    · @message.Email
+                                </p>
+
+                                <small class="text-muted">
+                                    @message.CreatedAtUtc.ToLocalTime()
+                                    .ToString("dd MMM yyyy, hh:mm tt")
+                                </small>
+                            </div>
+
+                            <span class="badge bg-secondary">
+                                @message.Status
+                            </span>
+
+                        </div>
+
+                        <hr />
+
+                        <div class="mb-3">
+                            <strong>Message</strong>
+                            <p class="mt-2"
+                               style="white-space:pre-wrap">@message.Message</p>
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(message.AdminReply))
+                        {
+                            <div class="alert alert-success">
+                                <strong>Previous Reply</strong>
+                                <p class="mb-0 mt-2"
+                                   style="white-space:pre-wrap">@message.AdminReply</p>
+                            </div>
+                        }
+
+                        <form method="post"
+                              asp-page-handler="Reply">
+
+                            <input type="hidden"
+                                   name="MessageId"
+                                   value="@message.Id" />
+
+                            <label class="form-label">
+                                Admin Reply
+                            </label>
+
+                            <textarea name="Reply"
+                                      class="form-control mb-3"
+                                      rows="3"
+                                      maxlength="4000"
+                                      required>@message.AdminReply</textarea>
+
+                            <button type="submit"
+                                    class="management-primary-btn">
+                                Save Reply
+                            </button>
+
+                        </form>
+
+                        <hr />
+
+                        <form method="post"
+                              asp-page-handler="Status"
+                              class="d-flex gap-2 align-items-center">
+
+                            <input type="hidden"
+                                   name="MessageId"
+                                   value="@message.Id" />
+
+                            <select name="NewStatus"
+                                    class="form-select"
+                                    style="max-width:200px">
+
+                                @foreach (var status in new[]
+                                {
+                                    "New", "InProgress", "Replied", "Closed"
+                                })
+                                {
+                                    <option value="@status"
+                                            selected="@(message.Status == status)">
+                                        @status
+                                    </option>
+                                }
+
+                            </select>
+
+                            <button type="submit"
+                                    class="btn btn-outline-dark">
+                                Update Status
+                            </button>
+
+                        </form>
+
+                    </div>
+                }
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>

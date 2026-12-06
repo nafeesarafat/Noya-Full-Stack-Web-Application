@@ -1,0 +1,132 @@
+﻿@page
+@model NewProject.UI.Pages.MySupportModel
+
+@{
+    ViewData["Title"] = "My Support";
+    Layout = "_StoreLayout";
+}
+
+<div class="shopping-shell account-page support-page">
+
+    <div class="shopping-breadcrumb">
+        <a asp-page="/Index">Home</a>
+        <span>/</span>
+        <a asp-page="/Account">My Account</a>
+        <span>/</span>
+        <span>My Support</span>
+    </div>
+
+    <div class="account-heading">
+        <div>
+            <span class="shopping-eyebrow">CUSTOMER SERVICE</span>
+            <h1>My Support</h1>
+            <p>Track your support requests and read replies from our team.</p>
+        </div>
+
+        <div class="account-heading-icon">
+            <i data-lucide="headset"></i>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="shopping-alert">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (Model.Messages.Count == 0 &&
+         string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="support-empty">
+            <i data-lucide="messages-square"></i>
+            <h2>No support messages yet</h2>
+            <p>
+                When you contact our support team, your messages
+                and their replies will appear here.
+            </p>
+            <a asp-page="/Index"
+               asp-fragment="contact"
+               class="support-contact-button">
+                Contact Support
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="support-ticket-list">
+
+            @foreach (var message in Model.Messages)
+            {
+                var statusClass = (message.Status ?? "New")
+                    .ToLowerInvariant()
+                    .Replace(" ", "-");
+
+                <article class="support-ticket-card">
+
+                    <div class="support-ticket-header">
+
+                        <div>
+                            <span class="support-ticket-number">
+                                TICKET #@message.Id
+                            </span>
+
+                            <h2>@message.Subject</h2>
+
+                            <span class="support-ticket-date">
+                                Submitted:
+                                @message.CreatedAtUtc.ToString(
+                                    "dd MMM yyyy, hh:mm tt")
+                            </span>
+                        </div>
+
+                        <span class="support-ticket-status @statusClass">
+                            @message.Status
+                        </span>
+
+                    </div>
+
+                    <div class="support-customer-message">
+                        <strong>Your Message</strong>
+                        <p>@message.Message</p>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(message.AdminReply))
+                    {
+                        <div class="support-admin-reply">
+
+                            <div class="support-reply-heading">
+                                <i data-lucide="headset"></i>
+
+                                <div>
+                                    <strong>Reply from NOYA Support</strong>
+
+                                    @if (message.RepliedAtUtc.HasValue)
+                                    {
+                                        <span>
+                                            @message.RepliedAtUtc.Value.ToString(
+                                                "dd MMM yyyy, hh:mm tt")
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+
+                            <p>@message.AdminReply</p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="support-waiting-reply">
+                            <i data-lucide="clock-3"></i>
+                            Our support team has not replied yet.
+                        </div>
+                    }
+
+                </article>
+            }
+
+        </div>
+    }
+
+</div>

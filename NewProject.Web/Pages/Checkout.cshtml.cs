@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using NewProject.UI.Models;
@@ -28,19 +29,24 @@ public class CheckoutModel : PageModel
         CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(Token))
+        {
             return RedirectToPage("/LoginPage");
+        }
 
         try
         {
             Cart = await _api.GetCartAsync(Token!, ct);
 
             if (!Cart.Items.Any())
+            {
                 return RedirectToPage("/Cart");
+            }
 
             return Page();
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
+            ErrorMessage = ex.Message;
             return RedirectToPage("/Cart");
         }
     }
@@ -49,50 +55,55 @@ public class CheckoutModel : PageModel
         CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(Token))
+        {
             return RedirectToPage("/LoginPage");
+        }
 
         if (!ModelState.IsValid)
         {
-            try
-            {
-                Cart = await _api.GetCartAsync(Token!, ct);
-            }
-            catch
-            {
-                return RedirectToPage("/Cart");
-            }
-
+            await ReloadCartAsync(ct);
             return Page();
         }
 
         try
         {
             var result = await _api.CheckoutAsync(
-                Input, Token!, ct);
+                Input,
+                Token!,
+                ct);
 
             TempData["OrderNumber"] = result.OrderNumber;
+            TempData["OrderId"] = result.OrderId;
             TempData["InvoiceEmailSent"] = result.InvoiceEmailSent;
-            if (!result.InvoiceEmailSent)
-            {
-                TempData["InvoiceMessage"] = result.InvoiceMessage;
-            }
+            TempData["InvoiceMessage"] = result.InvoiceMessage;
 
-            return RedirectToPage("/Order");
+            
+            // Customer must go to customer order details.
+            // Never redirect to the Admin Orders page.
+            return RedirectToPage(
+                "/CustomerOrderDetails",
+                new { id = result.OrderId });
         }
         catch (HttpRequestException ex)
         {
             ErrorMessage = ex.Message;
 
-            try
-            {
-                Cart = await _api.GetCartAsync(Token!, ct);
-            }
-            catch
-            {
-                return RedirectToPage("/Cart");
-            }
+            await ReloadCartAsync(ct);
 
             return Page();
+        }
+    }
+
+    private async Task ReloadCartAsync(
+        CancellationToken ct)
+    {
+        try
+        {
+            Cart = await _api.GetCartAsync(Token!, ct);
+        }
+        catch (HttpRequestException)
+        {
+            Cart = new CartDto();
         }
     }
 }

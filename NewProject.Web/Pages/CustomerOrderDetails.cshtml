@@ -1,0 +1,248 @@
+﻿@page "/my-orders/{id:int}"
+@model NewProject.UI.Pages.CustomerOrderDetailsModel
+
+@{
+    ViewData["Title"] = "Order Details";
+    Layout = "_StoreLayout";
+}
+
+<section class="customer-order-details">
+
+    <div class="customer-order-container">
+
+        <!-- Breadcrumb -->
+        <div class="customer-order-breadcrumb">
+            <a asp-page="/Index">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a asp-page="/MyOrders">My Orders</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Order Details</span>
+        </div>
+
+        <!-- Back Button -->
+        <a asp-page="/MyOrders" class="order-back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to My Orders
+        </a>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="customer-order-error">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                @Model.ErrorMessage
+            </div>
+        }
+        else if (Model.Order != null)
+        {
+            var order = Model.Order;
+
+            var status = (order.Status ?? "Pending")
+                .Trim()
+                .ToLowerInvariant()
+                .Replace(" ", "-");
+
+            <!-- Order Header -->
+            <div class="customer-order-header">
+
+                <div>
+                    <span class="customer-order-eyebrow">
+                        ORDER INFORMATION
+                    </span>
+
+                    <h1>Order #@order.OrderNumber</h1>
+
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        Placed on
+                        @order.CreatedAtUtc.ToLocalTime().ToString("dd MMMM yyyy, hh:mm tt")
+                    </p>
+                </div>
+
+                <div class="customer-order-header-status">
+                    <span class="customer-order-status @status">
+                        <span class="customer-status-dot"></span>
+                        @order.Status
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Main Layout -->
+            <div class="customer-order-grid">
+
+                <!-- LEFT CONTENT -->
+                <div class="customer-order-main">
+
+                    <!-- Products -->
+                    <div class="customer-order-card">
+
+                        <div class="customer-order-card-heading">
+                            <div class="customer-order-card-icon">
+                                <i class="fa-solid fa-box-open"></i>
+                            </div>
+
+                            <div>
+                                <h2>Order Items</h2>
+                                <p>
+                                    @order.Items.Sum(x => x.Quantity) items in this order
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="customer-order-items">
+
+                            @foreach (var item in order.Items)
+                            {
+                                <div class="customer-order-item">
+
+                                    <div class="customer-order-product-icon">
+                                        <i class="fa-solid fa-cube"></i>
+                                    </div>
+
+                                    <div class="customer-order-product-info">
+                                        <h3>@item.ProductName</h3>
+
+                                        <p>
+                                            ৳@item.UnitPrice.ToString("N2")
+                                            <span>×</span>
+                                            @item.Quantity
+                                        </p>
+                                    </div>
+
+                                    <div class="customer-order-product-price">
+                                        ৳@item.Subtotal.ToString("N2")
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- Total -->
+                        <div class="customer-order-total-row">
+                            <span>Total Amount</span>
+
+                            <strong>
+                                ৳@order.TotalAmount.ToString("N2")
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Shipping Information -->
+                    <div class="customer-order-card">
+
+                        <div class="customer-order-card-heading">
+                            <div class="customer-order-card-icon">
+                                <i class="fa-solid fa-truck-fast"></i>
+                            </div>
+
+                            <div>
+                                <h2>Shipping Information</h2>
+                                <p>Delivery destination for your order</p>
+                            </div>
+                        </div>
+
+                        <div class="customer-shipping-address">
+                            <div class="customer-shipping-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+
+                            <div>
+                                <strong>Delivery Address</strong>
+                                <p>@order.ShippingAddress</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDEBAR -->
+                <aside class="customer-order-sidebar">
+
+                    <!-- Order Summary -->
+                    <div class="customer-order-card customer-summary-card">
+
+                        <div class="customer-order-card-heading">
+                            <div class="customer-order-card-icon">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+
+                            <div>
+                                <h2>Order Summary</h2>
+                                <p>Payment and order information</p>
+                            </div>
+                        </div>
+
+                        <div class="customer-summary-row">
+                            <span>Order Number</span>
+                            <strong>#@order.OrderNumber</strong>
+                        </div>
+
+                        <div class="customer-summary-row">
+                            <span>Order Status</span>
+
+                            <span class="customer-order-status @status">
+                                <span class="customer-status-dot"></span>
+                                @order.Status
+                            </span>
+                        </div>
+
+                        <div class="customer-summary-row">
+                            <span>Payment Method</span>
+                            <strong>@order.PaymentMethod</strong>
+                        </div>
+
+                        <div class="customer-summary-divider"></div>
+
+                        <div class="customer-summary-total">
+                            <span>Total Amount</span>
+                            <strong>
+                                ৳@order.TotalAmount.ToString("N2")
+                            </strong>
+                        </div>
+
+                        <a asp-page="/MyOrders"
+                           class="customer-all-orders-btn">
+                            <i class="fa-solid fa-list"></i>
+                            View All Orders
+                        </a>
+
+                        <a asp-page="/Products"
+                           class="customer-continue-shopping">
+                            Continue Shopping
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- Help Card -->
+                    <div class="customer-order-help">
+
+                        <div class="customer-help-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+
+                        <h3>Need Help?</h3>
+
+                        <p>
+                            Have a question about this order?
+                            Our support team is ready to help.
+                        </p>
+
+                        <a asp-page="/MySupport">
+                            Contact Support
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </aside>
+
+            </div>
+        }
+
+    </div>
+
+</section>

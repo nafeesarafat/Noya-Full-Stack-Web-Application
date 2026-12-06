@@ -1,0 +1,193 @@
+﻿
+/* =========================================
+   NOYA - SUPPORT & FAQ MANAGEMENT
+========================================= */
+
+.support-message-card {
+    background: var(--sn-white);
+    border: 1px solid var(--sn-border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--sn-shadow);
+    transition: .2s ease;
+}
+
+    .support-message-card:hover {
+        border-color: var(--sn-primary);
+        transform: translateY(-2px);
+    }
+
+.support-message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.support-message-subject {
+    color: var(--sn-text);
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.support-message-meta {
+    color: var(--sn-muted);
+    font-size: 12px;
+}
+
+.support-message-body {
+    padding: 18px;
+    margin: 18px 0;
+    background: var(--sn-bg);
+    border-radius: 10px;
+    color: var(--sn-text);
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.support-reply-box {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--sn-border);
+}
+
+    .support-reply-box textarea {
+        width: 100%;
+        min-height: 110px;
+        resize: vertical;
+        padding: 13px;
+        border: 1px solid var(--sn-border);
+        border-radius: 9px;
+        background: var(--sn-white);
+        color: var(--sn-text);
+        outline: none;
+    }
+
+        .support-reply-box textarea:focus {
+            border-color: var(--sn-primary);
+            box-shadow: 0 0 0 3px rgba(105,101,245,.10);
+        }
+
+.support-previous-reply {
+    background: var(--sn-primary-soft);
+    border-left: 3px solid var(--sn-primary);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    color: var(--sn-text);
+}
+
+.support-status-select {
+    max-width: 200px;
+    min-height: 38px;
+    border: 1px solid var(--sn-border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    background: var(--sn-white);
+    color: var(--sn-text);
+}
+
+.support-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.support-status-new {
+    background: #fff3d8;
+    color: #9b6800;
+}
+
+.support-status-progress {
+    background: #e9edff;
+    color: #4759bc;
+}
+
+.support-status-replied {
+    background: #e2f7eb;
+    color: #19834a;
+}
+
+.support-status-closed {
+    background: #eeeeee;
+    color: #555;
+}
+
+/* FAQ */
+
+.faq-management-form {
+    background: var(--sn-white);
+    border: 1px solid var(--sn-border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--sn-shadow);
+}
+
+    .faq-management-form label {
+        display: block;
+        color: var(--sn-text);
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .faq-management-form input,
+    .faq-management-form textarea {
+        width: 100%;
+        border: 1px solid var(--sn-border);
+        border-radius: 8px;
+        padding: 12px;
+        color: var(--sn-text);
+        background: var(--sn-white);
+        outline: none;
+    }
+
+        .faq-management-form input:focus,
+        .faq-management-form textarea:focus {
+            border-color: var(--sn-primary);
+            box-shadow: 0 0 0 3px rgba(105,101,245,.10);
+        }
+
+    .faq-management-form textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+.faq-active {
+    color: #16854a;
+    background: #e5f8ed;
+}
+
+.faq-inactive {
+    color: #cf3e43;
+    background: #ffebeb;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+    .support-message-card {
+        padding: 15px;
+    }
+
+    .support-message-header {
+        flex-direction: column;
+    }
+
+    .support-status-select {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .faq-management-form {
+        padding: 16px;
+    }
+}
