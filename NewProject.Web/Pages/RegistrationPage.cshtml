@@ -4,56 +4,73 @@
 @{
     ViewData["Title"] = "Create Account";
     Layout = "_AuthLayout";
+    var maxDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
 }
 
 <div class="auth-card">
 
     <a asp-page="/LoginPage"
        class="auth-back"
-       aria-label="Back">
+       aria-label="Back to login">
         &#8249;
     </a>
 
     <div class="auth-heading">
         <h1>Create Account</h1>
         <p>
-            Create a new account to enjoy seamless access to our services.
+            Join NOYA today and enjoy a seamless
+            shopping experience.
         </p>
     </div>
 
     @if (!string.IsNullOrEmpty(Model.Message))
     {
-        <div class="auth-message auth-error">
+        <div class="auth-message auth-error" role="alert">
             @Model.Message
         </div>
     }
 
     <div asp-validation-summary="All"
-         class="auth-message auth-error">
+         class="validation-summary-errors">
     </div>
 
-    <form method="post" enctype="multipart/form-data" class="auth-form">
+    <form method="post"
+          enctype="multipart/form-data"
+          class="auth-form">
 
-        <input asp-for="FullName"
-               class="auth-field"
-               placeholder="Full Name"
-               autocomplete="name"
-               required
-               maxlength="100" />
-
-        <span asp-validation-for="FullName"></span>
-
-        <input asp-for="Email"
-               type="email"
-               class="auth-field"
-               placeholder="Email address"
-               autocomplete="email"
-               required />
-
-        
+        <!-- FULL NAME -->
         <div class="auth-field-group">
+            <label asp-for="FullName">Full Name</label>
 
-            <label for="PhoneNumber">Phone Number (Optional)</label>
+            <input asp-for="FullName"
+                   class="auth-field"
+                   placeholder="Enter your full name"
+                   autocomplete="name"
+                   maxlength="100"
+                   required />
+
+            <span asp-validation-for="FullName"></span>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="auth-field-group">
+            <label asp-for="Email">Email Address</label>
+
+            <input asp-for="Email"
+                   type="email"
+                   class="auth-field"
+                   placeholder="Enter your email address"
+                   autocomplete="email"
+                   required />
+
+            <span asp-validation-for="Email"></span>
+        </div>
+
+        <!-- PHONE -->
+        <div class="auth-field-group">
+            <label asp-for="PhoneNumber">
+                Phone Number <span>(Optional)</span>
+            </label>
 
             <input asp-for="PhoneNumber"
                    type="tel"
@@ -63,73 +80,82 @@
                    maxlength="20" />
 
             <span asp-validation-for="PhoneNumber"></span>
-
         </div>
 
+        <!-- DATE OF BIRTH -->
         <div class="auth-field-group">
-
-            <label for="DateOfBirth">Date of Birth (Optional)</label>
+            <label asp-for="DateOfBirth">
+                Date of Birth <span>(Optional)</span>
+            </label>
 
             <input asp-for="DateOfBirth"
                    type="date"
                    class="auth-field"
-                   max="@DateTime.UtcNow.ToString("yyyy-MM-dd")" />
+                   max="@maxDate" />
 
             <span asp-validation-for="DateOfBirth"></span>
-
         </div>
 
-
-        <span asp-validation-for="Email"></span>
-
+        <!-- GENDER -->
         <div class="auth-gender">
-
-            <label for="Gender">Select Gender</label>
+            <label asp-for="Gender">Gender</label>
 
             <select asp-for="Gender"
                     class="auth-field"
                     required>
 
-                <option value="">Select Gender</option>
-
+                <option value="">Select your gender</option>
                 <option value="Male">Male</option>
-
                 <option value="Female">Female</option>
 
             </select>
 
             <span asp-validation-for="Gender"></span>
-
         </div>
 
-        <label for="ProfileImage">Profile image (optional)</label>
-        <input asp-for="ProfileImage"
-               type="file"
-               class="auth-field"
-               accept="image/jpeg,image/png,image/webp" />
-        <span asp-validation-for="ProfileImage"></span>
+        <!-- PROFILE IMAGE -->
+        <div class="auth-field-group">
+            <label asp-for="ProfileImage">
+                Profile Picture <span>(Optional)</span>
+            </label>
 
-        <div class="auth-password">
-
-            <input asp-for="Password"
-                   type="password"
-                   id="registerPassword"
+            <input asp-for="ProfileImage"
+                   type="file"
                    class="auth-field"
-                   placeholder="Password"
-                   autocomplete="new-password"
-                   minlength="8"
-                   maxlength="128"
-                   required />
+                   accept="image/jpeg,image/png,image/webp" />
 
-            <button type="button"
-                    class="auth-toggle"
-                    data-target="registerPassword">
-                Show
-            </button>
-
+            <span asp-validation-for="ProfileImage"></span>
         </div>
 
-       <button type="submit" class="auth-button">
+        <!-- PASSWORD -->
+        <div class="auth-field-group">
+            <label asp-for="Password">Password</label>
+
+            <div class="auth-password">
+
+                <input asp-for="Password"
+                       type="password"
+                       id="registerPassword"
+                       class="auth-field"
+                       placeholder="Create a strong password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       maxlength="128"
+                       required />
+
+                <button type="button"
+                        class="auth-toggle"
+                        data-target="registerPassword">
+                    Show
+                </button>
+
+            </div>
+
+            <span asp-validation-for="Password"></span>
+        </div>
+
+        <!-- SUBMIT -->
+        <button type="submit" class="auth-button">
             Create Account
         </button>
 
@@ -137,11 +163,30 @@
 
     <div class="auth-footer">
         Already have an account?
-
-        <a asp-page="/LoginPage"
-           class="auth-link">
+        <a asp-page="/LoginPage" class="auth-link">
             Sign In
         </a>
     </div>
 
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.querySelectorAll(".auth-toggle").forEach(button => {
+            button.addEventListener("click", function () {
+                const password = document.getElementById(
+                    this.dataset.target
+                );
+
+                if (!password) return;
+
+                const showPassword = password.type === "password";
+
+                password.type = showPassword ? "text" : "password";
+                this.textContent = showPassword ? "Hide" : "Show";
+            });
+        });
+    </script>
+}

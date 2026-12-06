@@ -4,62 +4,68 @@
 @{
     ViewData["Title"] = "Login";
     Layout = "_AuthLayout";
-
 }
 
 <div class="auth-card">
 
-    <a href="/" class="auth-back" aria-label="Back">
+    <a href="/" class="auth-back" aria-label="Back to home">
         &#8249;
     </a>
 
     <div class="auth-heading">
-        <h1>Log in</h1>
+        <h1>Welcome Back</h1>
         <p>
-            Enter your email and password to securely
-            access your account.
+            Sign in to your NOYA account and continue
+            shopping with confidence.
         </p>
     </div>
 
     @if (!string.IsNullOrEmpty(Model.Message))
     {
-        <div class="auth-message auth-error">
+        <div class="auth-message auth-error" role="alert">
             @Model.Message
         </div>
     }
 
-    @*post request*@
-    <form method="post" class="auth-form"> 
+    <form method="post" class="auth-form">
 
-        <input asp-for="Email"
-               type="email"
-               class="auth-field"
-               placeholder="Email address"
-               autocomplete="email"
-               required />
-
-        <div class="auth-password">
-
-            <input asp-for="Password"
-                   type="password"
-                   id="loginPassword"
+        <div class="auth-field-group">
+            <label asp-for="Email">Email Address</label>
+            <input asp-for="Email"
+                   type="email"
                    class="auth-field"
-                   placeholder="Password"
-                   autocomplete="current-password"
+                   placeholder="Enter your email"
+                   autocomplete="email"
                    required />
+            <span asp-validation-for="Email"></span>
+        </div>
 
-            <button type="button"
-                    class="auth-toggle"
-                    data-target="loginPassword">
-                Show
-            </button>
+        <div class="auth-field-group">
+            <label asp-for="Password">Password</label>
 
+            <div class="auth-password">
+                <input asp-for="Password"
+                       type="password"
+                       id="loginPassword"
+                       class="auth-field"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required />
+
+                <button type="button"
+                        class="auth-toggle"
+                        data-target="loginPassword">
+                    Show
+                </button>
+            </div>
+
+            <span asp-validation-for="Password"></span>
         </div>
 
         <div class="auth-options">
 
             <label>
-                <input type="checkbox" />
+                <input type="checkbox" name="RememberMe" value="true" />
                 Remember me
             </label>
 
@@ -70,18 +76,20 @@
         </div>
 
         <button type="submit" class="auth-button">
-            Login
+            Sign In
         </button>
 
     </form>
 
     <div class="auth-footer">
-        Don't have an account?
-
-        <a asp-page="/RegistrationPage"
-           class="auth-link">
-            Create Account
+        New to NOYA?
+        <a asp-page="/RegistrationPage" class="auth-link">
+            Create an account
         </a>
     </div>
 
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

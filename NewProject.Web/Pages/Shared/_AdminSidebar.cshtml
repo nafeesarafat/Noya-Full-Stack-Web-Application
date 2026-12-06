@@ -1,39 +1,132 @@
 ﻿@{
-    var fullName =
-        Context.Session.GetString("UserName")
+    var fullName = Context.Session.GetString("UserName")
         ?? "Administrator";
 
-    var initial = fullName.Length > 0
-        ? fullName.Substring(0, 1).ToUpperInvariant()
+    var initial = !string.IsNullOrWhiteSpace(fullName)
+        ? fullName.Trim().Substring(0, 1).ToUpperInvariant()
         : "A";
+
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString()
+        ?? "";
+
+    bool IsActive(string page)
+    {
+        return string.Equals(
+            currentPage,
+            page,
+            StringComparison.OrdinalIgnoreCase);
+    }
 }
 
 <aside class="admin-sidebar">
 
+    <!-- BRAND -->
+    <div class="admin-sidebar-brand">
+        <a asp-page="/Dashboard" class="admin-brand-link">
+            <span class="admin-brand-name">NOYA</span>
+            <span class="admin-brand-subtitle">ADMINISTRATION</span>
+        </a>
+    </div>
+
+    <!-- MAIN -->
     <div class="sidebar-section">
+
         <span class="sidebar-label">MAIN</span>
 
-        <a class="sidebar-link"
+        <a class="sidebar-link @(IsActive("/Dashboard") ? "active" : "")"
            asp-page="/Dashboard">
-            <span class="nav-icon">▦</span>
+
+            <span class="nav-icon">
+                <i class="fa-solid fa-chart-pie"></i>
+            </span>
+
             <span>Overview</span>
+
         </a>
+
     </div>
 
+    <!-- CATALOGUE -->
     <div class="sidebar-section">
+
         <span class="sidebar-label">CATALOGUE</span>
 
-        <a class="sidebar-link active"
-           asp-page="/Dashboard">
-            <span class="nav-icon">▣</span>
+        <a class="sidebar-link @(IsActive("/Products") ? "active" : "")"
+           asp-page="/Products">
+
+            <span class="nav-icon">
+                <i class="fa-solid fa-box"></i>
+            </span>
+
             <span>Products</span>
-            <span class="nav-arrow">›</span>
+
         </a>
+
+        <a class="sidebar-link @(IsActive("/Categories") ? "active" : "")"
+           asp-page="/Categories">
+
+            <span class="nav-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </span>
+
+            <span>Categories</span>
+
+        </a>
+
+        <a class="sidebar-link @(IsActive("/Brands") ? "active" : "")"
+           asp-page="/Brands">
+
+            <span class="nav-icon">
+                <i class="fa-solid fa-tags"></i>
+            </span>
+
+            <span>Brands</span>
+
+        </a>
+
     </div>
 
+    <!-- SALES -->
+    <div class="sidebar-section">
+
+        <span class="sidebar-label">SALES</span>
+
+        <a class="sidebar-link @(IsActive("/Orders") ? "active" : "")"
+           asp-page="/Orders">
+
+            <span class="nav-icon">
+                <i class="fa-solid fa-receipt"></i>
+            </span>
+
+            <span>Orders</span>
+
+        </a>
+
+    </div>
+
+    <!-- CUSTOMER SERVICE -->
+    <div class="sidebar-section">
+
+        <span class="sidebar-label">CUSTOMER SERVICE</span>
+
+        <a class="sidebar-link @(IsActive("/Support") ? "active" : "")"
+           asp-page="/Support">
+
+            <span class="nav-icon">
+                <i class="fa-solid fa-headset"></i>
+            </span>
+
+            <span>Support Inbox</span>
+
+        </a>
+
+    </div>
+
+    <!-- BOTTOM USER -->
     <div class="sidebar-bottom">
 
         <div class="sidebar-user">
+
             <div class="user-avatar">
                 @initial
             </div>
@@ -42,14 +135,19 @@
                 <strong>@fullName</strong>
                 <small>Administrator</small>
             </div>
+
         </div>
 
-        <form method="post" asp-page="/Dashboard"
+        <form method="post"
+              asp-page="/Dashboard"
               asp-page-handler="Logout">
 
             <button class="logout-button" type="submit">
-                <span>⇥</span>
-                Log out
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>Log out</span>
+
             </button>
 
         </form>
