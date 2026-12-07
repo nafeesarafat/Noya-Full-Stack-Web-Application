@@ -508,3 +508,71 @@
         gap: 8px;
     }
 }
+
+
+/* SKU INPUT + REGENERATE BUTTON */
+
+.sku-input-wrapper {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+    .sku-input-wrapper input {
+        flex: 1;
+        width: 0;
+        min-width: 0;
+    }
+
+.sku-refresh-btn {
+    width: 43px;
+    min-width: 43px;
+    min-height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #cfe7d9;
+    border-radius: 8px;
+    background: #eaf6f0;
+    color: #16845b;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+    .sku-refresh-btn:hover {
+        background: #087b40;
+        border-color: #087b40;
+        color: #fff;
+        box-shadow: 0 4px 10px rgba(8, 123, 64, .15);
+        transform: translateY(-1px);
+    }
+
+    .sku-refresh-btn:active {
+        transform: scale(.97);
+    }
+
+    .sku-refresh-btn:focus-visible {
+        outline: 3px solid rgba(22, 132, 91, .2);
+        outline-offset: 2px;
+    }
+
+    .sku-refresh-btn:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+@media (max-width: 450px) {
+    .sku-input-wrapper {
+        gap: 6px;
+    }
+
+    .sku-refresh-btn {
+        width: 42px;
+        min-width: 42px;
+    }
+}

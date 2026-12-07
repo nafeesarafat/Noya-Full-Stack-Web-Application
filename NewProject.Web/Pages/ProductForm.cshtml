@@ -2,7 +2,9 @@
 @model NewProject.UI.Pages.ProductFormModel
 
 @{
-    var isEdit = RouteData.Values["id"] is not null;
+    var routeId = RouteData.Values["id"]?.ToString();
+    var isEdit = int.TryParse(routeId, out var productId) && productId > 0;
+
     ViewData["Title"] = isEdit ? "Edit Product" : "Add Product";
     Layout = "_AdminLayout";
 
@@ -13,17 +15,21 @@
 }
 
 <div class="sn-admin-app">
+
     <partial name="Admin/_AdminSidebar" />
 
     <div class="sn-main-wrapper">
+
         <header class="sn-topbar">
             <div class="sn-topbar-glass">
+
                 <div class="sn-topbar-title">
                     <h1>@(isEdit ? "Edit Product" : "Add New Product")</h1>
                     <p>Create and manage your store products.</p>
                 </div>
 
                 <div class="sn-topbar-actions">
+
                     <a asp-page="/Dashboard" class="sn-store-link">
                         <i class="fa-solid fa-arrow-left"></i>
                         <span>Dashboard</span>
@@ -31,16 +37,19 @@
 
                     <div class="sn-user-menu">
                         <div class="sn-avatar">@initial</div>
+
                         <div class="sn-user-info">
                             <strong>@adminName</strong>
                             <small>Administrator</small>
                         </div>
                     </div>
+
                 </div>
             </div>
         </header>
 
         <div class="ap-heading">
+
             <div>
                 <div class="ap-breadcrumb">
                     <a asp-page="/Dashboard">Dashboard</a>
@@ -49,7 +58,9 @@
                     <i class="fa-solid fa-chevron-right"></i>
                     <strong>@(isEdit ? "Edit Product" : "Add Product")</strong>
                 </div>
+
                 <h2>@(isEdit ? "Edit Product" : "Create New Product")</h2>
+
                 <p>Update product information, pricing, inventory and classification.</p>
             </div>
 
@@ -57,9 +68,11 @@
                 <i class="fa-solid fa-arrow-left"></i>
                 Back to Products
             </a>
+
         </div>
 
         <main class="ap-main-content">
+
             @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
             {
                 <div class="ap-alert ap-alert-error">
@@ -68,13 +81,25 @@
                 </div>
             }
 
-            <form method="post" id="apForm" class="ap-form">
+            <form method="post"
+                  asp-route-id="@(isEdit ? productId : (int?)null)"
+                  id="apForm"
+                  class="ap-form">
+
                 @Html.AntiForgeryToken()
-                <div asp-validation-summary="All" class="ap-validation-summary"></div>
+
+                <div asp-validation-summary="All"
+                     class="ap-validation-summary"></div>
+
+                <!-- BASIC INFORMATION -->
 
                 <section class="ap-section">
+
                     <div class="ap-section-heading">
-                        <div class="ap-section-icon"><i class="fa-solid fa-box"></i></div>
+                        <div class="ap-section-icon">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+
                         <div>
                             <h3>Basic Information</h3>
                             <p>Enter the essential product details.</p>
@@ -82,37 +107,97 @@
                     </div>
 
                     <div class="ap-grid">
+
                         <div class="ap-field ap-full">
-                            <label asp-for="Input.Name">Product Name <span>*</span></label>
-                            <input asp-for="Input.Name" placeholder="e.g. Samsung Galaxy S25 Ultra" />
+                            <label asp-for="Input.Name">
+                                Product Name <span>*</span>
+                            </label>
+
+                            <input asp-for="Input.Name"
+                                   id="Input_Name"
+                                   placeholder="e.g. Samsung Galaxy S25 Ultra" />
+
                             <span asp-validation-for="Input.Name"></span>
                         </div>
 
-                        <div class="ap-field">
-                            <label asp-for="Input.SKU">Product SKU <span>*</span></label>
-                            <input asp-for="Input.SKU" placeholder="e.g. SAM-S25-001" />
-                            <small>Unique product identification code.</small>
-                            <span asp-validation-for="Input.SKU"></span>
-                        </div>
+                        <!-- SKU GENERATOR -->
 
                         <div class="ap-field">
-                            <label asp-for="Input.Slug">Product Slug</label>
-                            <input asp-for="Input.Slug" placeholder="samsung-galaxy-s25-ultra" />
+
+                            <label asp-for="Input.SKU">
+                                Product SKU <span>*</span>
+                            </label>
+
+                            <div class="sku-input-wrapper">
+
+                                <input asp-for="Input.SKU"
+                                       id="Input_SKU"
+                                       placeholder="Auto-generated SKU"
+                                       autocomplete="off" />
+
+                                <button type="button"
+                                        id="regenerateSku"
+                                        class="sku-refresh-btn"
+                                        title="Generate New SKU">
+
+                                    <i class="fa-solid fa-rotate"></i>
+
+                                </button>
+
+                            </div>
+
+                            <small id="skuHelp">
+                                Automatically generated. You can also edit it manually.
+                            </small>
+
+                            <span asp-validation-for="Input.SKU"></span>
+
+                        </div>
+
+                        <!-- SLUG -->
+
+                        <div class="ap-field">
+
+                            <label asp-for="Input.Slug">
+                                Product Slug
+                            </label>
+
+                            <input asp-for="Input.Slug"
+                                   id="Input_Slug"
+                                   placeholder="samsung-galaxy-s25-ultra" />
+
                             <small>Automatically generated from the product name.</small>
+
                             <span asp-validation-for="Input.Slug"></span>
+
                         </div>
 
                         <div class="ap-field ap-full">
-                            <label asp-for="Input.Description">Product Description</label>
-                            <textarea asp-for="Input.Description" rows="5" placeholder="Describe the product features, specifications and details..."></textarea>
+
+                            <label asp-for="Input.Description">
+                                Product Description
+                            </label>
+
+                            <textarea asp-for="Input.Description"
+                                      rows="5"
+                                      placeholder="Describe the product features, specifications and details..."></textarea>
+
                             <span asp-validation-for="Input.Description"></span>
+
                         </div>
+
                     </div>
                 </section>
 
+                <!-- PRODUCT IMAGE -->
+
                 <section class="ap-section">
+
                     <div class="ap-section-heading">
-                        <div class="ap-section-icon"><i class="fa-solid fa-image"></i></div>
+                        <div class="ap-section-icon">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+
                         <div>
                             <h3>Product Image</h3>
                             <p>Add an image using its URL.</p>
@@ -120,174 +205,619 @@
                     </div>
 
                     <div class="ap-image-layout">
+
                         <div class="ap-field">
-                            <label asp-for="Input.ImageUrl">Main Image URL</label>
-                            <input asp-for="Input.ImageUrl" id="imageUrl" type="url" placeholder="https://example.com/product.jpg" />
+
+                            <label asp-for="Input.ImageUrl">
+                                Main Image URL
+                            </label>
+
+                            <input asp-for="Input.ImageUrl"
+                                   id="imageUrl"
+                                   type="url"
+                                   placeholder="https://example.com/product.jpg" />
+
                             <small>Enter a publicly accessible image URL.</small>
+
                             <span asp-validation-for="Input.ImageUrl"></span>
+
                         </div>
+
                         <div class="ap-image-preview">
-                            <div id="previewPlaceholder" @(string.IsNullOrWhiteSpace(Model.ExistingImageUrl) ? "" : "hidden")>
+
+                            <div id="previewPlaceholder"
+                                 hidden="@(string.IsNullOrWhiteSpace(Model.ExistingImageUrl) ? null : "hidden")">
+
                                 <i class="fa-regular fa-image"></i>
                                 <span>Image Preview</span>
+
                             </div>
-                            <img id="preview" src="@Model.ExistingImageUrl" alt="Product Preview" @(string.IsNullOrWhiteSpace(Model.ExistingImageUrl) ? "hidden" : "") />
+
+                            <img id="preview"
+                                 src="@Model.ExistingImageUrl"
+                                 alt="Product Preview"
+                                 hidden="@(string.IsNullOrWhiteSpace(Model.ExistingImageUrl) ? "hidden" : null)" />
+
                         </div>
+
                     </div>
                 </section>
 
+                <!-- PRICING -->
+
                 <section class="ap-section">
+
                     <div class="ap-section-heading">
-                        <div class="ap-section-icon"><i class="fa-solid fa-tags"></i></div>
+                        <div class="ap-section-icon">
+                            <i class="fa-solid fa-tags"></i>
+                        </div>
+
                         <div>
                             <h3>Pricing Information</h3>
                             <p>Configure selling price and product cost.</p>
                         </div>
                     </div>
+
                     <div class="ap-grid">
+
                         <div class="ap-field">
-                            <label asp-for="Input.Price">Selling Price (৳) <span>*</span></label>
-                            <input asp-for="Input.Price" type="number" min="0.01" step="0.01" placeholder="0.00" />
+                            <label asp-for="Input.Price">
+                                Selling Price (৳) <span>*</span>
+                            </label>
+
+                            <input asp-for="Input.Price"
+                                   type="number"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
                             <span asp-validation-for="Input.Price"></span>
                         </div>
+
                         <div class="ap-field">
-                            <label asp-for="Input.CompareAtPrice">Compare At Price (৳)</label>
-                            <input asp-for="Input.CompareAtPrice" type="number" min="0" step="0.01" placeholder="0.00" />
+                            <label asp-for="Input.CompareAtPrice">
+                                Compare At Price (৳)
+                            </label>
+
+                            <input asp-for="Input.CompareAtPrice"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
                             <small>Must be greater than selling price.</small>
+
                             <span asp-validation-for="Input.CompareAtPrice"></span>
                         </div>
+
                         <div class="ap-field">
-                            <label asp-for="Input.CostPrice">Cost Price (৳)</label>
-                            <input asp-for="Input.CostPrice" type="number" min="0" step="0.01" placeholder="0.00" />
+                            <label asp-for="Input.CostPrice">
+                                Cost Price (৳)
+                            </label>
+
+                            <input asp-for="Input.CostPrice"
+                                   type="number"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00" />
+
                             <span asp-validation-for="Input.CostPrice"></span>
                         </div>
+
                     </div>
                 </section>
 
+                <!-- INVENTORY -->
+
                 <section class="ap-section">
+
                     <div class="ap-section-heading">
-                        <div class="ap-section-icon"><i class="fa-solid fa-warehouse"></i></div>
+                        <div class="ap-section-icon">
+                            <i class="fa-solid fa-warehouse"></i>
+                        </div>
+
                         <div>
                             <h3>Inventory &amp; Specifications</h3>
                             <p>Manage product stock and specifications.</p>
                         </div>
                     </div>
+
                     <div class="ap-grid">
+
                         <div class="ap-field">
-                            <label asp-for="Input.StockQuantity">Stock Quantity <span>*</span></label>
-                            <input asp-for="Input.StockQuantity" type="number" min="0" placeholder="0" />
+                            <label asp-for="Input.StockQuantity">
+                                Stock Quantity <span>*</span>
+                            </label>
+
+                            <input asp-for="Input.StockQuantity"
+                                   type="number"
+                                   min="0"
+                                   placeholder="0" />
+
                             <span asp-validation-for="Input.StockQuantity"></span>
                         </div>
+
                         <div class="ap-field">
-                            <label asp-for="Input.MinimumStockLevel">Minimum Stock Level</label>
-                            <input asp-for="Input.MinimumStockLevel" type="number" min="0" placeholder="5" />
+                            <label asp-for="Input.MinimumStockLevel">
+                                Minimum Stock Level
+                            </label>
+
+                            <input asp-for="Input.MinimumStockLevel"
+                                   type="number"
+                                   min="0"
+                                   placeholder="5" />
+
                             <span asp-validation-for="Input.MinimumStockLevel"></span>
                         </div>
+
                         <div class="ap-field">
-                            <label asp-for="Input.Weight">Weight (KG)</label>
-                            <input asp-for="Input.Weight" type="number" min="0.001" step="0.001" placeholder="0.000" />
+                            <label asp-for="Input.Weight">
+                                Weight (KG)
+                            </label>
+
+                            <input asp-for="Input.Weight"
+                                   type="number"
+                                   min="0.001"
+                                   step="0.001"
+                                   placeholder="0.000" />
+
                             <span asp-validation-for="Input.Weight"></span>
                         </div>
+
                         <div class="ap-field">
-                            <label asp-for="Input.WarrantyMonths">Warranty (Months)</label>
-                            <input asp-for="Input.WarrantyMonths" type="number" min="0" placeholder="0" />
+                            <label asp-for="Input.WarrantyMonths">
+                                Warranty (Months)
+                            </label>
+
+                            <input asp-for="Input.WarrantyMonths"
+                                   type="number"
+                                   min="0"
+                                   placeholder="0" />
+
                             <span asp-validation-for="Input.WarrantyMonths"></span>
                         </div>
+
                     </div>
                 </section>
 
+                <!-- CLASSIFICATION -->
+
                 <section class="ap-section">
+
                     <div class="ap-section-heading">
-                        <div class="ap-section-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="ap-section-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+
                         <div>
                             <h3>Product Classification</h3>
                             <p>Select the category and brand.</p>
                         </div>
                     </div>
+
                     <div class="ap-grid">
+
                         <div class="ap-field">
-                            <label asp-for="Input.CategoryId">Product Category <span>*</span></label>
-                            <select asp-for="Input.CategoryId">
+
+                            <label asp-for="Input.CategoryId">
+                                Product Category <span>*</span>
+                            </label>
+
+                            <select asp-for="Input.CategoryId"
+                                    id="Input_CategoryId">
+
                                 <option value="0">Select Category</option>
+
                                 @foreach (var category in Model.Categories)
                                 {
-                                    <option value="@category.Id">@category.Name</option>
+                                    <option value="@category.Id">
+                                        @category.Name
+                                    </option>
                                 }
+
                             </select>
+
                             <span asp-validation-for="Input.CategoryId"></span>
+
                         </div>
+
                         <div class="ap-field">
-                            <label asp-for="Input.BrandId">Product Brand <span>*</span></label>
+
+                            <label asp-for="Input.BrandId">
+                                Product Brand <span>*</span>
+                            </label>
+
                             <select asp-for="Input.BrandId">
+
                                 <option value="0">Select Brand</option>
+
                                 @foreach (var brand in Model.Brands)
                                 {
-                                    <option value="@brand.Id">@brand.Name</option>
+                                    <option value="@brand.Id">
+                                        @brand.Name
+                                    </option>
                                 }
+
                             </select>
+
                             <span asp-validation-for="Input.BrandId"></span>
+
                         </div>
+
                     </div>
                 </section>
 
+                <!-- SETTINGS -->
+
                 <section class="ap-section">
+
                     <div class="ap-section-heading">
-                        <div class="ap-section-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <div class="ap-section-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
                         <div>
                             <h3>Product Settings</h3>
                             <p>Configure product visibility and status.</p>
                         </div>
                     </div>
+
                     <div class="ap-settings">
+
                         <label class="ap-switch-row">
-                            <input asp-for="Input.IsNewArrival" type="checkbox" />
+
+                            <input asp-for="Input.IsNewArrival"
+                                   type="checkbox" />
+
                             <span class="ap-switch"></span>
-                            <span><strong>New Arrival</strong><small>Mark this product as newly added.</small></span>
+
+                            <span>
+                                <strong>New Arrival</strong>
+                                <small>Mark this product as newly added.</small>
+                            </span>
+
                         </label>
+
                         <label class="ap-switch-row">
-                            <input asp-for="Input.IsActive" type="checkbox" />
+
+                            <input asp-for="Input.IsActive"
+                                   type="checkbox" />
+
                             <span class="ap-switch"></span>
-                            <span><strong>Active Product</strong><small>Make this product available in the store.</small></span>
+
+                            <span>
+                                <strong>Active Product</strong>
+                                <small>Make this product available in the store.</small>
+                            </span>
+
                         </label>
+
                     </div>
                 </section>
 
+                <!-- FORM ACTIONS -->
+
                 <div class="ap-form-footer">
-                    <a asp-page="/Dashboard" class="ap-cancel-button">Cancel</a>
-                    <button type="submit" class="ap-submit-button" id="saveBtn">
+
+                    <a asp-page="/Dashboard"
+                       class="ap-cancel-button">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="ap-submit-button"
+                            id="saveBtn">
+
                         <i class="fa-solid @(isEdit ? "fa-floppy-disk" : "fa-plus")"></i>
-                        <span>@(isEdit ? "Update Product" : "Save Product")</span>
+
+                        <span>
+                            @(isEdit ? "Update Product" : "Save Product")
+                        </span>
+
                     </button>
+
                 </div>
+
             </form>
+
         </main>
     </div>
 </div>
 
 @section Scripts {
+
     <partial name="_ValidationScriptsPartial" />
+
     <script>
-        const imageUrl = document.getElementById("imageUrl");
-        const preview = document.getElementById("preview");
-        const previewPlaceholder = document.getElementById("previewPlaceholder");
+        document.addEventListener("DOMContentLoaded", function () {
 
-        function updatePreview() {
-            const value = imageUrl?.value.trim();
-            if (!value) {
-                preview.hidden = true;
-                previewPlaceholder.hidden = false;
-                preview.removeAttribute("src");
-                return;
+            // ==========================================
+            // SKU AUTO GENERATOR
+            // ==========================================
+
+            const isEditMode = @(isEdit ? "true" : "false");
+
+            const nameInput = document.getElementById("Input_Name");
+            const skuInput = document.getElementById("Input_SKU");
+            const categorySelect = document.getElementById("Input_CategoryId");
+            const regenerateBtn = document.getElementById("regenerateSku");
+
+            const SKU_PREFIX = "NOY";
+
+            const CHARSET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+            let skuManuallyEdited = false;
+
+            // Generate random characters
+
+            function randomPart(length) {
+
+                const bytes = new Uint32Array(length);
+
+                if (window.crypto && window.crypto.getRandomValues) {
+                    window.crypto.getRandomValues(bytes);
+                } else {
+                    for (let i = 0; i < length; i++) {
+                        bytes[i] = Math.floor(Math.random() * 100000);
+                    }
+                }
+
+                return Array.from(bytes, function (value) {
+                    return CHARSET[value % CHARSET.length];
+                }).join("");
             }
-            preview.src = value;
-            preview.hidden = false;
-            previewPlaceholder.hidden = true;
-        }
 
-        imageUrl?.addEventListener("input", updatePreview);
-        preview?.addEventListener("error", function () {
-            preview.hidden = true;
-            previewPlaceholder.hidden = false;
+            let skuSuffix = randomPart(6);
+
+            // Convert text to SKU code
+
+            function toCode(value, length, fallback) {
+
+                const cleaned = (value || "")
+                    .normalize("NFKD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toUpperCase()
+                    .replace(/[^A-Z0-9]/g, "");
+
+                if (!cleaned) {
+                    return fallback;
+                }
+
+                return cleaned.substring(0, length).padEnd(length, "X");
+            }
+
+            // Get category abbreviation
+
+            function getCategoryCode() {
+
+                if (!categorySelect) return "GEN";
+
+                const selectedOption = categorySelect.selectedOptions[0];
+
+                if (!selectedOption || categorySelect.value === "0") {
+                    return "GEN";
+                }
+
+                return toCode(selectedOption.textContent, 3, "GEN");
+            }
+
+            // Build SKU
+
+            function buildSKU() {
+
+                const productCode = toCode(
+                    nameInput?.value,
+                    3,
+                    "PRD"
+                );
+
+                const categoryCode = getCategoryCode();
+
+                return [
+                    SKU_PREFIX,
+                    categoryCode,
+                    productCode,
+                    skuSuffix
+                ].join("-");
+            }
+
+            // Apply generated SKU
+
+            function applySKU() {
+
+                if (!skuInput) return;
+
+                skuInput.value = buildSKU();
+
+                skuInput.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+            }
+
+            // Detect manual SKU changes
+
+            skuInput?.addEventListener("input", function () {
+
+                skuManuallyEdited = true;
+
+            });
+
+            // Update SKU when name or category changes
+
+            function handleSourceChange() {
+
+                if (isEditMode) return;
+
+                if (skuManuallyEdited) return;
+
+                applySKU();
+
+            }
+
+            nameInput?.addEventListener("input", handleSourceChange);
+
+            categorySelect?.addEventListener("change", handleSourceChange);
+
+            // Regenerate SKU manually
+
+            regenerateBtn?.addEventListener("click", function () {
+
+                if (isEditMode) {
+
+                    const confirmed = confirm(
+                        "Are you sure you want to change the SKU of this existing product?"
+                    );
+
+                    if (!confirmed) return;
+
+                }
+
+                skuSuffix = randomPart(6);
+
+                skuManuallyEdited = false;
+
+                applySKU();
+
+                skuInput?.focus();
+
+            });
+
+            // Initial SKU generation
+
+            if (skuInput) {
+
+                if (!isEditMode && !skuInput.value.trim()) {
+
+                    applySKU();
+
+                } else if (skuInput.value.trim()) {
+
+                    // Preserve existing or previously generated SKU
+
+                    skuManuallyEdited = true;
+
+                }
+
+            }
+
+            // ==========================================
+            // PRODUCT IMAGE PREVIEW
+            // ==========================================
+
+            const imageUrl = document.getElementById("imageUrl");
+            const preview = document.getElementById("preview");
+            const placeholder = document.getElementById("previewPlaceholder");
+
+            function showPlaceholder() {
+
+                if (preview) {
+                    preview.hidden = true;
+                    preview.removeAttribute("src");
+                }
+
+                if (placeholder) {
+                    placeholder.hidden = false;
+                }
+
+            }
+
+            function updatePreview() {
+
+                const value = imageUrl?.value.trim();
+
+                if (!value) {
+                    showPlaceholder();
+                    return;
+                }
+
+                try {
+
+                    const url = new URL(value);
+
+                    if (
+                        url.protocol !== "http:" &&
+                        url.protocol !== "https:"
+                    ) {
+                        showPlaceholder();
+                        return;
+                    }
+
+                    if (preview) {
+                        preview.src = url.href;
+                    }
+
+                } catch {
+
+                    showPlaceholder();
+
+                }
+
+            }
+
+            preview?.addEventListener("load", function () {
+
+                preview.hidden = false;
+
+                if (placeholder) {
+                    placeholder.hidden = true;
+                }
+
+            });
+
+            preview?.addEventListener("error", showPlaceholder);
+
+            imageUrl?.addEventListener("input", updatePreview);
+
+            updatePreview();
+
+            // ==========================================
+            // FORM SUBMISSION
+            // ==========================================
+
+            const form = document.getElementById("apForm");
+            const saveBtn = document.getElementById("saveBtn");
+
+            form?.addEventListener("submit", function (event) {
+
+                // Ensure SKU exists before submission
+
+                if (!skuInput?.value.trim()) {
+
+                    event.preventDefault();
+
+                    if (!isEditMode) {
+                        applySKU();
+                    }
+
+                    if (!skuInput?.value.trim()) {
+                        skuInput?.focus();
+                        return;
+                    }
+
+                }
+
+                // Let normal browser validation run
+
+                if (!form.checkValidity()) {
+                    return;
+                }
+
+                // Prevent multiple submissions
+
+                if (saveBtn) {
+
+                    saveBtn.disabled = true;
+
+                    const buttonText = saveBtn.querySelector("span");
+
+                    if (buttonText) {
+                        buttonText.textContent = "Processing...";
+                    }
+
+                }
+
+            });
+
         });
     </script>
 }

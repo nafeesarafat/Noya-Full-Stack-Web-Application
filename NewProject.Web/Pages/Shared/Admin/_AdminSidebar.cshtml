@@ -26,6 +26,9 @@
     };
 
     var currentPath = Context.Request.Path.Value ?? "";
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
+
+    // CATALOGUE PAGES
     var isAddProductPage =
         currentPath.Equals("/AddProduct",
             StringComparison.OrdinalIgnoreCase);
@@ -33,6 +36,43 @@
     var isProductFormPage =
         currentPath.StartsWith("/products/form",
             StringComparison.OrdinalIgnoreCase);
+
+    var isCategoriesPage =
+        currentPath.Equals("/Categories",
+            StringComparison.OrdinalIgnoreCase);
+
+    var isBrandsPage =
+        currentPath.Equals("/Brands",
+            StringComparison.OrdinalIgnoreCase);
+
+    var isCataloguePage =
+        isAddProductPage ||
+        isProductFormPage ||
+        isCategoriesPage ||
+        isBrandsPage;
+
+    // ORDERS PAGES
+    var isOrdersPage =
+        currentPath.StartsWith("/admin/orders",
+            StringComparison.OrdinalIgnoreCase);
+
+    // CUSTOMERS PAGES
+    var isCustomersPage =
+        currentPath.StartsWith("/admin/customers",
+            StringComparison.OrdinalIgnoreCase);
+
+    // ACCOUNT PAGES
+    var isAccountPage =
+        currentPath.Equals("/admin/profile",
+            StringComparison.OrdinalIgnoreCase);
+
+    // INITIAL OPEN DROPDOWN
+    var activeDropdown =
+        isCataloguePage ? "catalogue" :
+        isOrdersPage ? "orders" :
+        isCustomersPage ? "customers" :
+        isAccountPage ? "account" :
+        "";
 
     List<(string Name, string Url)> wallpapers = [];
 
@@ -52,14 +92,14 @@
     }
 }
 
-
-
 <aside class="sn-sidebar" id="adminSidebar">
 
     <div class="sn-sidebar-brand">
 
         <a asp-page="/Index" class="sn-brand-link">
-            <img class="sn-admin-logo" src="/images/admin/logo/Noya Logo Adventure Animation.gif" alt="Admin Logo" />
+            <img class="sn-admin-logo"
+                 src="/images/admin/logo/Noya Logo Adventure Animation.gif"
+                 alt="Admin Logo" />
         </a>
 
         <span class="sn-admin-badge">ADMIN</span>
@@ -76,12 +116,14 @@
 
     <div class="sn-sidebar-scroll">
 
+        <!-- MAIN MENU -->
+
         <div class="sn-nav-group">
 
             <span class="sn-nav-heading">MAIN MENU</span>
 
             <a asp-page="/Dashboard"
-               class="sn-nav-link sn-nav-active">
+               class="sn-nav-link @(currentPath.Equals("/Dashboard", StringComparison.OrdinalIgnoreCase) ? "sn-nav-active" : "")">
 
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Overview</span>
@@ -90,13 +132,19 @@
 
         </div>
 
+
+        <!-- MANAGEMENT -->
+
         <div class="sn-nav-group">
 
             <span class="sn-nav-heading">MANAGEMENT</span>
 
-            <button class="sn-nav-link sn-nav-toggle @(isAddProductPage || isProductFormPage ? "sn-nav-active" : "")"
+
+            <!-- CATALOGUE -->
+
+            <button class="sn-nav-link sn-nav-toggle @(isCataloguePage ? "sn-nav-active" : "")"
                     type="button"
-                    aria-expanded="true"
+                    aria-expanded="@(activeDropdown == "catalogue" ? "true" : "false")"
                     data-nav-toggle="catalogue">
 
                 <i class="fa-solid fa-boxes-stacked"></i>
@@ -105,39 +153,37 @@
 
             </button>
 
-            
-            <div class="sn-submenu sn-submenu-open"
+            <div class="sn-submenu @(activeDropdown == "catalogue" ? "sn-submenu-open" : "")"
                  data-nav-menu="catalogue">
 
                 <a asp-page="/AddProduct"
                    class="sn-sub-link @(isAddProductPage ? "sn-sub-link-active" : "")">
-
-                    <i class="fa-solid fa-plus"></i>
                     Add Product
-
                 </a>
 
-                <a href="/dashboard#products" class="sn-sub-link @(isProductFormPage ? "sn-sub-link-active" : "")">
+                <a href="/dashboard#products"
+                   class="sn-sub-link @(isProductFormPage ? "sn-sub-link-active" : "")">
                     Products
                 </a>
 
-                <a asp-page="/Categories" class="sn-sub-link">
+                <a asp-page="/Categories"
+                   class="sn-sub-link @(isCategoriesPage ? "sn-sub-link-active" : "")">
                     Browse Categories
                 </a>
 
-                <a asp-page="/Brands" class="sn-sub-link">
+                <a asp-page="/Brands"
+                   class="sn-sub-link @(isBrandsPage ? "sn-sub-link-active" : "")">
                     Browse Brands
                 </a>
 
             </div>
 
 
-            
             <!-- ORDERS MANAGEMENT -->
 
-            <button class="sn-nav-link sn-nav-toggle"
+            <button class="sn-nav-link sn-nav-toggle @(isOrdersPage ? "sn-nav-active" : "")"
                     type="button"
-                    aria-expanded="false"
+                    aria-expanded="@(activeDropdown == "orders" ? "true" : "false")"
                     data-nav-toggle="orders">
 
                 <i class="fa-solid fa-cart-shopping"></i>
@@ -146,10 +192,11 @@
 
             </button>
 
-            <div class="sn-submenu"
+            <div class="sn-submenu @(activeDropdown == "orders" ? "sn-submenu-open" : "")"
                  data-nav-menu="orders">
 
-                <a href="/admin/orders" class="sn-sub-link">
+                <a href="/admin/orders"
+                   class="sn-sub-link">
                     All Orders
                 </a>
 
@@ -193,17 +240,20 @@
 
             <!-- INVENTORY MANAGEMENT -->
 
-            <a href="/admin/inventory" class="sn-nav-link">
+            <a href="/admin/inventory"
+               class="sn-nav-link">
+
                 <i class="fa-solid fa-warehouse"></i>
                 <span>Inventory</span>
+
             </a>
 
 
             <!-- CUSTOMER MANAGEMENT -->
 
-            <button class="sn-nav-link sn-nav-toggle"
+            <button class="sn-nav-link sn-nav-toggle @(isCustomersPage ? "sn-nav-active" : "")"
                     type="button"
-                    aria-expanded="false"
+                    aria-expanded="@(activeDropdown == "customers" ? "true" : "false")"
                     data-nav-toggle="customers">
 
                 <i class="fa-solid fa-users"></i>
@@ -212,7 +262,7 @@
 
             </button>
 
-            <div class="sn-submenu"
+            <div class="sn-submenu @(activeDropdown == "customers" ? "sn-submenu-open" : "")"
                  data-nav-menu="customers">
 
                 <a href="/admin/customers?Tab=customers"
@@ -232,34 +282,44 @@
 
             </div>
 
+
             <!-- CUSTOMER SUPPORT -->
 
             <div class="sn-nav-group">
 
                 <span class="sn-nav-heading">CUSTOMER SERVICE</span>
 
-                <a href="/admin/support" class="sn-nav-link">
+                <a href="/admin/support"
+                   class="sn-nav-link">
+
                     <i class="fa-solid fa-headset"></i>
                     <span>Support Inbox</span>
+
                 </a>
 
             </div>
 
         </div>
 
+
+        <!-- STORE -->
+
         <div class="sn-nav-group">
 
             <span class="sn-nav-heading">STORE</span>
 
-            <a asp-page="/Index" class="sn-nav-link">
+            <a asp-page="/Index"
+               class="sn-nav-link">
+
                 <i class="fa-solid fa-store"></i>
                 <span>View Store</span>
                 <i class="fa-solid fa-arrow-up-right-from-square sn-external"></i>
+
             </a>
 
         </div>
-        
-        
+
+
         <!-- THEME SELECTOR -->
 
         <div class="sn-nav-group sn-theme-group">
@@ -271,16 +331,12 @@
                 <summary class="sn-nav-link">
 
                     <i class="fa-solid fa-palette"></i>
-
                     <span>Themes</span>
-
                     <i class="fa-solid fa-chevron-down sn-chevron"></i>
 
                 </summary>
 
                 <div class="sn-theme-options">
-
-                    <!-- Default wallpaper -->
 
                     <label class="sn-theme-option">
 
@@ -290,12 +346,10 @@
                                checked />
 
                         <span class="sn-theme-thumbnail theme-default"></span>
-
                         <span>Default</span>
 
                     </label>
 
-                    <!-- Automatically load all folder images -->
                     @foreach (var wallpaper in wallpapers)
                     {
                         <label class="sn-theme-option">
@@ -322,13 +376,15 @@
         </div>
 
 
+        <!-- ACCOUNT -->
+
         <div class="sn-nav-group">
 
             <span class="sn-nav-heading">ACCOUNT</span>
 
-            <button class="sn-nav-link sn-nav-toggle"
+            <button class="sn-nav-link sn-nav-toggle @(isAccountPage ? "sn-nav-active" : "")"
                     type="button"
-                    aria-expanded="false"
+                    aria-expanded="@(activeDropdown == "account" ? "true" : "false")"
                     data-nav-toggle="account">
 
                 <i class="fa-solid fa-user-gear"></i>
@@ -337,10 +393,11 @@
 
             </button>
 
-            <div class="sn-submenu"
+            <div class="sn-submenu @(activeDropdown == "account" ? "sn-submenu-open" : "")"
                  data-nav-menu="account">
 
-                <a href="#admin-profile" class="sn-sub-link">
+                <a href="/admin/profile"
+                   class="sn-sub-link @(isAccountPage ? "sn-sub-link-active" : "")">
                     Admin Profile
                 </a>
 
@@ -350,21 +407,19 @@
 
     </div>
 
+
+    <!-- SIDEBAR BOTTOM -->
+
     <div class="sn-sidebar-bottom">
 
         <div class="sn-sidebar-user">
 
             <div class="sn-avatar">
-                @{
-                    var name = Context.Session.GetString("UserName")
-                        ?? "Administrator";
-                }
-
-                @name.Substring(0, 1).ToUpperInvariant()
+                @initial
             </div>
 
             <div class="sn-user-info">
-                <strong>@name</strong>
+                <strong>@fullName</strong>
                 <small>Administrator</small>
             </div>
 
@@ -384,3 +439,59 @@
     </div>
 
 </aside>
+
+
+@section Scripts {
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sidebar = document.getElementById("adminSidebar");
+
+            if (!sidebar) return;
+
+            const toggleButtons = sidebar.querySelectorAll("[data-nav-toggle]");
+            const menus = sidebar.querySelectorAll("[data-nav-menu]");
+
+            // Dropdown toggle
+            toggleButtons.forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    const menuName = this.dataset.navToggle;
+
+                    const targetMenu = sidebar.querySelector(
+                        `[data-nav-menu="${menuName}"]`
+                    );
+
+                    if (!targetMenu) return;
+
+                    const isCurrentlyOpen =
+                        targetMenu.classList.contains("sn-submenu-open");
+
+                    // Close every dropdown first
+                    menus.forEach(menu => {
+                        menu.classList.remove("sn-submenu-open");
+                    });
+
+                    toggleButtons.forEach(toggle => {
+                        toggle.setAttribute("aria-expanded", "false");
+                    });
+
+                    // Open clicked dropdown only if it was closed
+                    if (!isCurrentlyOpen) {
+
+                        targetMenu.classList.add("sn-submenu-open");
+
+                        this.setAttribute("aria-expanded", "true");
+
+                    }
+
+                });
+
+            });
+
+        });
+    </script>
+
+}
