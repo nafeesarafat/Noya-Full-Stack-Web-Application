@@ -1,0 +1,261 @@
+﻿@page "/admin/profile"
+@model NewProject.UI.Pages.Admin.ProfileModel
+
+@{
+    ViewData["Title"] = "Admin Profile";
+    Layout = "_AdminLayout";
+
+    var initial = string.IsNullOrWhiteSpace(Model.Profile.FullName)
+        ? "A"
+        : Model.Profile.FullName.Substring(0, 1).ToUpperInvariant();
+}
+
+<div class="sn-admin-app">
+
+    <partial name="Admin/_AdminSidebar" />
+
+    <div class="sn-main-wrapper">
+
+        <main class="sn-main-content admin-profile-page">
+
+            <div class="management-heading">
+                <div>
+                    <span class="management-eyebrow">ACCOUNT SETTINGS</span>
+                    <h1>Admin Profile</h1>
+                    <p>Manage your administrator account information.</p>
+                </div>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All"
+                     class="alert alert-danger"></div>
+            }
+
+            <div class="admin-profile-layout">
+
+                <!-- PROFILE SUMMARY -->
+
+                <section class="admin-profile-card">
+
+                    <div class="admin-profile-cover">
+                        <span>NOYA ADMINISTRATION</span>
+                    </div>
+
+                    <div class="admin-profile-summary">
+
+                        <div class="admin-profile-avatar">
+                            @if (!string.IsNullOrWhiteSpace(Model.ProfileImageUrl))
+                            {
+                                <img src="@Model.ProfileImageUrl"
+                                     alt="Admin profile"
+                                     id="profilePreview" />
+                            }
+                            else
+                            {
+                                <span id="profileInitial">@initial</span>
+
+                                <img src=""
+                                     alt="Admin profile"
+                                     id="profilePreview"
+                                     style="display:none;" />
+                            }
+                        </div>
+
+                        <h2>@Model.Profile.FullName</h2>
+                        <p>@Model.Profile.Email</p>
+
+                        <span class="admin-profile-role">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Administrator
+                        </span>
+
+                        <div class="admin-profile-status">
+                            <span class="profile-status-dot"></span>
+                            @(Model.Profile.IsActive ? "Active Account" : "Inactive Account")
+                        </div>
+
+                    </div>
+
+                    <div class="admin-profile-meta">
+
+                        <div>
+                            <span>Account Created</span>
+                            <strong>
+                                @Model.Profile.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Last Login</span>
+                            <strong>
+                                @(Model.Profile.LastLoginAtUtc.HasValue
+                                    ? Model.Profile.LastLoginAtUtc.Value.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                                    : "Not available")
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Administrator ID</span>
+                            <strong>#@Model.Profile.Id</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- EDIT PROFILE -->
+
+                <section class="admin-profile-card admin-profile-form-card">
+
+                    <div class="admin-profile-section-heading">
+                        <div>
+                            <h2>Personal Information</h2>
+                            <p>Update your personal details and profile picture.</p>
+                        </div>
+
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+
+                    <form method="post"
+                          enctype="multipart/form-data"
+                          class="admin-profile-form">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="admin-profile-image-upload">
+
+                            <div class="admin-profile-upload-icon">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+
+                            <div class="admin-profile-upload-content">
+                                <label for="profileImageInput">
+                                    Change Profile Photo
+                                </label>
+
+                                <p>JPG, PNG or WEBP. Maximum file size 5 MB.</p>
+
+                                <input asp-for="Input.ProfileImage"
+                                       type="file"
+                                       id="profileImageInput"
+                                       accept=".jpg,.jpeg,.png,.webp"
+                                       class="form-control" />
+                            </div>
+
+                        </div>
+
+                        <div class="admin-profile-divider"></div>
+
+                        <div class="admin-profile-fields">
+
+                            <div class="admin-profile-field">
+                                <label asp-for="Input.FullName">Full Name</label>
+                                <input asp-for="Input.FullName"
+                                       class="form-control"
+                                       placeholder="Enter your full name" />
+                                <span asp-validation-for="Input.FullName"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Email Address</label>
+                                <input type="email"
+                                       class="form-control"
+                                       value="@Model.Profile.Email"
+                                       readonly />
+                                <small>Email address cannot be changed here.</small>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label asp-for="Input.PhoneNumber">Phone Number</label>
+                                <input asp-for="Input.PhoneNumber"
+                                       class="form-control"
+                                       placeholder="Enter phone number" />
+                                <span asp-validation-for="Input.PhoneNumber"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label asp-for="Input.DateOfBirth">Date of Birth</label>
+                                <input asp-for="Input.DateOfBirth"
+                                       type="date"
+                                       class="form-control" />
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label asp-for="Input.Gender">Gender</label>
+                                <select asp-for="Input.Gender"
+                                        class="form-select">
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-profile-field">
+                                <label>Account Role</label>
+                                <input type="text"
+                                       class="form-control"
+                                       value="@Model.Profile.Role"
+                                       readonly />
+                            </div>
+
+                        </div>
+
+                        <div class="admin-profile-form-actions">
+
+                            <a href="/Dashboard"
+                               class="management-secondary-btn">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="management-primary-btn">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("profileImageInput")
+            ?.addEventListener("change", function (event) {
+
+                const file = event.target.files[0];
+
+                if (!file) return;
+
+                const preview = document.getElementById("profilePreview");
+                const initial = document.getElementById("profileInitial");
+
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+
+                if (initial) {
+                    initial.style.display = "none";
+                }
+            });
+    </script>
+}

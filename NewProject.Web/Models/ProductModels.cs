@@ -76,3 +76,25 @@ public class ProductInsertRequestDto
 public class ProductFormInput : ProductInsertRequestDto
 {
 }
+
+
+
+public class ProductReviewDto
+{
+    public int Id { get; set; }
+
+    public int Rating { get; set; }
+
+    public string Comment { get; set; } = "";
+
+    public string? CustomerName { get; set; }
+
+    public DateTime CreatedAtUtc { get; set; }
+}
+
+public class SubmitProductReviewDto
+{
+    public int Rating { get; set; } = 5;
+
+    public string Comment { get; set; } = "";
+}

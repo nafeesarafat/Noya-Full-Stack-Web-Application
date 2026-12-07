@@ -178,7 +178,7 @@
 
                                         <td>
                                             @customer.CreatedAt.ToLocalTime()
-                                            .ToString("dd MMM yyyy")
+                                            
                                         </td>
 
                                         <td>
@@ -193,8 +193,7 @@
                                         <td>
                                             <div class="management-action-group">
 
-                                                <a asp-page="/Admin/CustomerDetails"
-                                                   asp-route-id="@customer.Id"
+                                                <a href="/admin/customers/details/@customer.Id"
                                                    class="management-icon-btn"
                                                    title="Customer details">
                                                     <i class="fa-solid fa-eye"></i>
@@ -302,7 +301,7 @@
                                         <td>@group.MemberCount</td>
                                         <td>
                                             @group.CreatedAtUtc.ToLocalTime()
-                                            .ToString("dd MMM yyyy")
+                                           
                                         </td>
                                         <td>
                                             <form method="post"
@@ -427,7 +426,6 @@
 
                                         <td>
                                             @review.CreatedAtUtc.ToLocalTime()
-                                            .ToString("dd MMM yyyy")
                                         </td>
 
                                         <td>

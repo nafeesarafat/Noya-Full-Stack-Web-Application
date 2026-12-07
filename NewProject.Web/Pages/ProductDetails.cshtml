@@ -55,7 +55,6 @@
                 </p>
 
                 <div class="product-details-description">
-
                     <h2>Product Description</h2>
 
                     <p>
@@ -63,7 +62,6 @@
                             ? "No description available for this product."
                             : product.Description)
                     </p>
-
                 </div>
 
                 <div class="product-details-meta">
@@ -80,10 +78,182 @@
 
                 </div>
 
-                <a asp-page="/Index"
-                   class="secondary-button">
+                <a asp-page="/Index" class="secondary-button">
                     Continue Shopping
                 </a>
+
+            </div>
+
+        </section>
+
+        <!-- CUSTOMER REVIEWS -->
+
+        <section class="noya-reviews-section" id="reviews">
+
+            <div class="noya-reviews-header">
+
+                <div>
+                    <span class="noya-review-eyebrow">
+                        CUSTOMER FEEDBACK
+                    </span>
+
+                    <h2>Customer Reviews</h2>
+
+                    <p>
+                        Real feedback from customers who purchased this product.
+                    </p>
+                </div>
+
+                <div class="noya-review-total">
+                    <strong>@Model.Reviews.Count</strong>
+                    <span>Approved Reviews</span>
+                </div>
+
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ReviewMessage))
+            {
+                <div class="noya-review-message">
+                    @Model.ReviewMessage
+                </div>
+            }
+
+            <div class="noya-reviews-grid">
+
+                <!-- REVIEW FORM -->
+
+                <div class="noya-review-form-card">
+
+                    <h3>Write a Review</h3>
+
+                    <p>
+                        Share your experience with this product.
+                    </p>
+
+                    <form method="post"
+                          asp-page-handler="Review"
+                          asp-route-id="@product.Id">
+
+                        @Html.AntiForgeryToken()
+
+                        <label class="noya-review-label">
+                            Your Rating
+                        </label>
+
+                        <div class="noya-rating-input">
+
+                            @for (int star = 5; star >= 1; star--)
+                            {
+                                <input type="radio"
+                                       id="rating-@star"
+                                       name="ReviewInput.Rating"
+                                       value="@star"
+                                       checked="@(Model.ReviewInput.Rating == star)" />
+
+                                <label for="rating-@star"
+                                       title="@star Stars">
+                                    ★
+                                </label>
+                            }
+
+                        </div>
+
+                        <label for="reviewComment"
+                               class="noya-review-label">
+                            Your Review
+                        </label>
+
+                        <textarea id="reviewComment"
+                                  name="ReviewInput.Comment"
+                                  rows="5"
+                                  maxlength="1500"
+                                  placeholder="Tell us about your experience..."
+                                  required>@Model.ReviewInput.Comment</textarea>
+
+                        <button type="submit"
+                                class="noya-submit-review">
+                            Submit Review
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="noya-review-note">
+                        <span>ⓘ</span>
+                        Only customers with delivered orders can submit reviews.
+                        Reviews appear publicly after admin approval.
+                    </div>
+
+                </div>
+
+                <!-- APPROVED REVIEWS -->
+
+                <div class="noya-review-list">
+
+                    @if (Model.Reviews.Any())
+                    {
+                        @foreach (var review in Model.Reviews)
+                        {
+                            <article class="noya-review-item">
+
+                                <div class="noya-review-item-header">
+
+                                    <div class="noya-review-avatar">
+                                        @(string.IsNullOrWhiteSpace(review.CustomerName)
+                                            ? "C"
+                                            : review.CustomerName.Substring(0, 1).ToUpper())
+                                    </div>
+
+                                    <div class="noya-review-customer">
+
+                                        <strong>
+                                            @(review.CustomerName ?? "Customer")
+                                        </strong>
+
+                                        <span>
+                                            @review.CreatedAtUtc.ToLocalTime()
+                                        </span>
+
+                                    </div>
+                                        
+                                    <span class="noya-verified">
+                                        ✓ Verified
+                                    </span>
+
+                                </div>
+
+                                <div class="noya-review-stars">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <span class="@(i <= review.Rating ? "active" : "")">
+                                            ★
+                                        </span>
+                                    }
+                                </div>
+
+                                <p class="noya-review-comment">
+                                    @review.Comment
+                                </p>
+
+                            </article>
+                        }
+                    }
+                    else
+                    {
+                        <div class="noya-empty-reviews">
+
+                            <div>☆</div>
+
+                            <h3>No reviews yet</h3>
+
+                            <p>
+                                Be the first customer to share your experience.
+                            </p>
+
+                        </div>
+                    }
+
+                </div>
 
             </div>
 

@@ -2,6 +2,8 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.AspNetCore.Http;
+using System.Globalization;
 
 namespace NewProject.UI.Services;
 
@@ -137,4 +139,74 @@ public class AdminManagementApiClient
         throw new HttpRequestException(
             message, null, response.StatusCode);
     }
+
+
+    // new method for multipart/form-data PUT request
+    public async Task<TResult> PutMultipartAsync<TResult>(
+        string url,
+        string fullName,
+        string? phoneNumber,
+        DateTime? dateOfBirth,
+        string? gender,
+        IFormFile? profileImage,
+        string token,
+        CancellationToken ct = default)
+    {
+        using var content = new MultipartFormDataContent();
+
+        content.Add(
+            new StringContent(fullName),
+            "FullName");
+
+        if (!string.IsNullOrWhiteSpace(phoneNumber))
+        {
+            content.Add(
+                new StringContent(phoneNumber),
+                "PhoneNumber");
+        }
+
+        if (dateOfBirth.HasValue)
+        {
+            content.Add(
+                new StringContent(
+                    dateOfBirth.Value.ToString(
+                        "yyyy-MM-dd",
+                        CultureInfo.InvariantCulture)),
+                "DateOfBirth");
+        }
+
+        if (!string.IsNullOrWhiteSpace(gender))
+        {
+            content.Add(
+                new StringContent(gender),
+                "Gender");
+        }
+
+        if (profileImage != null && profileImage.Length > 0)
+        {
+            var stream = profileImage.OpenReadStream();
+            var fileContent = new StreamContent(stream);
+
+            fileContent.Headers.ContentType =
+                new System.Net.Http.Headers.MediaTypeHeaderValue(
+                    profileImage.ContentType);
+
+            content.Add(
+                fileContent,
+                "ProfileImage",
+                profileImage.FileName);
+        }
+
+        using var request = Create(HttpMethod.Put, url, token);
+
+        request.Content = content;
+
+        using var response = await _http.SendAsync(request, ct);
+
+        await EnsureSuccess(response, ct);
+
+        return (await response.Content.ReadFromJsonAsync<TResult>(
+            JsonOptions, ct))!;
+    }
+
 }

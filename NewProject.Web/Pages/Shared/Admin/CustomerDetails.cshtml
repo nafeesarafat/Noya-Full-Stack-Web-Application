@@ -95,14 +95,13 @@
 
                     <div>
                         <span>Joined</span>
-                        <strong>@customer.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</strong>
+                        <strong>@customer.CreatedAt.ToLocalTime()</strong>
                     </div>
 
                     <div>
                         <span>Last Login</span>
                         <strong>
-                            @(customer.LastLoginAtUtc?.ToLocalTime()
-                                .ToString("dd MMM yyyy HH:mm") ?? "Never")
+                            @(customer.LastLoginAtUtc?.ToLocalTime() .ToString("dd MMM yyyy HH:mm") ?? "Never")
                         </strong>
                     </div>
 
@@ -167,7 +166,7 @@
 
                                     <td>
                                         @order.CreatedAtUtc.ToLocalTime()
-                                        .ToString("dd MMM yyyy")
+                                       
                                     </td>
                                 </tr>
                             }

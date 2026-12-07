@@ -24,19 +24,37 @@ public class OrderDetailsModel : PageModel
         if (!IsAdmin())
             return RedirectToPage("/LoginPage");
 
+        if (id <= 0)
+            return NotFound();
+
         try
         {
             Order = await _api.GetAsync<JsonElement>(
                 $"api/admin/orders/{id}",
-                Token(), ct);
+                Token(),
+                ct);
+
+            if (Order.ValueKind == JsonValueKind.Undefined ||
+                Order.ValueKind == JsonValueKind.Null)
+            {
+                TempData["ErrorMessage"] = "Order not found.";
+                return Redirect("/admin/orders");
+            }
+
+            return Page();
         }
         catch (HttpRequestException ex)
         {
             TempData["ErrorMessage"] = ex.Message;
             return Redirect("/admin/orders");
         }
+        catch (JsonException)
+        {
+            TempData["ErrorMessage"] =
+                "Unable to read order details from the server.";
 
-        return Page();
+            return Redirect("/admin/orders");
+        }
     }
 
     private string Token() =>

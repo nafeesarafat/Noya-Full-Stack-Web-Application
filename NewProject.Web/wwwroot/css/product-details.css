@@ -1,86 +1,529 @@
-﻿.product-details {
+﻿
+/* =========================================
+   NOYA PRODUCT DETAILS - COMPACT DESIGN
+========================================= */
+
+.product-details {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 40px;
-    padding: 35px 0;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    padding: 24px 0 30px;
+    align-items: start;
 }
 
+/* PRODUCT IMAGE */
+
 .product-details-image {
+    width: 100%;
+    height: 340px;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 400px;
-    padding: 30px;
+    padding: 20px;
     border: 1px solid #e7e9ed;
-    border-radius: 16px;
+    border-radius: 12px;
     background: #fff;
+    overflow: hidden;
 }
 
     .product-details-image img {
         display: block;
         width: 100%;
-        max-height: 450px;
+        height: 100%;
+        max-height: 300px;
+        max-width: 100%;
         object-fit: contain;
     }
 
-.product-details-information {
-    min-width: 0;
-    padding: 15px 0;
+.product-no-image {
+    color: #999;
+    font-size: 13px;
 }
 
+/* PRODUCT INFORMATION */
+
+.product-details-information {
+    min-width: 0;
+    padding: 5px 0;
+}
+
+    .product-details-information .product-category {
+        font-size: 11px;
+        color: #7b8577;
+        font-weight: 600;
+    }
+
     .product-details-information h1 {
-        margin: 12px 0;
-        font-size: clamp(26px, 3vw, 36px);
+        margin: 8px 0;
+        font-size: clamp(22px, 2vw, 29px);
         line-height: 1.3;
+        font-weight: 700;
         overflow-wrap: anywhere;
     }
 
 .product-details-price {
-    margin: 20px 0;
+    margin: 13px 0;
     color: #159b66;
-    font-size: 28px;
+    font-size: 23px;
     font-weight: 700;
 }
 
 .product-details-stock {
+    margin: 8px 0;
     color: #159b66;
+    font-size: 12px;
     font-weight: 600;
 }
 
 .product-details-description {
-    margin: 30px 0;
-    padding-top: 20px;
+    margin: 20px 0;
+    padding-top: 15px;
     border-top: 1px solid #e7e9ed;
 }
 
     .product-details-description h2 {
-        margin-bottom: 12px;
-        font-size: 18px;
+        margin-bottom: 8px;
+        font-size: 15px;
+        font-weight: 700;
     }
 
     .product-details-description p {
         color: #626b77;
-        line-height: 1.8;
+        font-size: 13px;
+        line-height: 1.7;
         white-space: pre-line;
         overflow-wrap: anywhere;
     }
 
 .product-details-meta {
-    margin-bottom: 25px;
+    margin-bottom: 17px;
     color: #626b77;
+    font-size: 12px;
 }
 
     .product-details-meta p {
-        margin: 8px 0;
+        margin: 6px 0;
     }
 
+/* =========================================
+   NOYA CUSTOMER REVIEWS
+========================================= */
+
+.noya-reviews-section {
+    margin: 20px 0 0;
+    padding: 28px 0 0;
+    border-top: 1px solid #e9e9e9;
+}
+
+.noya-reviews-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.noya-review-eyebrow {
+    color: #75816f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.noya-reviews-header h2 {
+    margin: 7px 0;
+    color: #20251f;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.noya-reviews-header p {
+    color: #858585;
+    font-size: 12px;
+    margin: 0;
+}
+
+.noya-review-total {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+    .noya-review-total strong {
+        font-size: 25px;
+        color: #242a22;
+    }
+
+    .noya-review-total span {
+        color: #858585;
+        font-size: 11px;
+    }
+
+.noya-reviews-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* REVIEW FORM */
+
+.noya-review-form-card {
+    background: #f7f8f5;
+    border: 1px solid #e9ece6;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+    .noya-review-form-card h3 {
+        color: #222820;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 6px;
+    }
+
+    .noya-review-form-card > p {
+        font-size: 12px;
+        color: #858585;
+        margin-bottom: 15px;
+    }
+
+.noya-review-label {
+    display: block;
+    color: #30362e;
+    font-size: 12px;
+    font-weight: 650;
+    margin: 14px 0 8px;
+}
+
+.noya-rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+    .noya-rating-input input {
+        display: none;
+    }
+
+    .noya-rating-input label {
+        cursor: pointer;
+        color: #d8d8d8;
+        font-size: 25px;
+        transition: color .2s ease;
+    }
+
+        .noya-rating-input label:hover,
+        .noya-rating-input label:hover ~ label,
+        .noya-rating-input input:checked ~ label {
+            color: #e5a52d;
+        }
+
+.noya-review-form-card textarea {
+    width: 100%;
+    min-height: 105px;
+    padding: 12px;
+    border: 1px solid #e2e5de;
+    border-radius: 8px;
+    background: #fff;
+    color: #252a24;
+    font-size: 12px;
+    resize: vertical;
+    outline: none;
+    transition: border-color .2s ease;
+}
+
+    .noya-review-form-card textarea:focus {
+        border-color: #75816f;
+    }
+
+.noya-submit-review {
+    width: 100%;
+    min-height: 43px;
+    margin-top: 13px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    border-radius: 7px;
+    background: #283329;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+    .noya-submit-review:hover {
+        background: #465747;
+    }
+
+    .noya-submit-review span {
+        font-size: 17px;
+    }
+
+.noya-review-note {
+    display: flex;
+    gap: 8px;
+    margin-top: 13px;
+    color: #858585;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+    .noya-review-note span {
+        color: #75816f;
+    }
+
+/* REVIEW LIST */
+
+.noya-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.noya-review-item {
+    padding: 18px;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.noya-review-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.noya-review-avatar {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e9eee7;
+    color: #354534;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.noya-review-customer {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+    .noya-review-customer strong {
+        color: #252a24;
+        font-size: 12px;
+    }
+
+    .noya-review-customer span {
+        color: #999;
+        font-size: 10px;
+    }
+
+.noya-verified {
+    margin-left: auto;
+    color: #52764e;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.noya-review-stars {
+    display: flex;
+    gap: 3px;
+    margin: 11px 0 7px;
+    font-size: 15px;
+}
+
+    .noya-review-stars span {
+        color: #dedede;
+    }
+
+        .noya-review-stars span.active {
+            color: #e5a52d;
+        }
+
+.noya-review-comment {
+    color: #646a62;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* EMPTY REVIEWS */
+
+.noya-empty-reviews {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    border: 1px dashed #deded8;
+    border-radius: 10px;
+    background: #fafbf9;
+}
+
+    .noya-empty-reviews > div {
+        color: #9ba693;
+        font-size: 34px;
+    }
+
+    .noya-empty-reviews h3 {
+        color: #30372e;
+        font-size: 15px;
+        margin: 8px 0 4px;
+    }
+
+    .noya-empty-reviews p {
+        color: #929292;
+        font-size: 11px;
+        margin: 0;
+    }
+
+.noya-review-message {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    background: #edf3e9;
+    border: 1px solid #dce8d5;
+    color: #405b3d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 768px) {
+
     .product-details {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
+        padding: 18px 0 22px;
     }
 
     .product-details-image {
-        min-height: 280px;
+        height: 280px;
+    }
+
+        .product-details-image img {
+            max-height: 245px;
+        }
+
+    .product-details-information h1 {
+        font-size: 24px;
+    }
+
+    .noya-reviews-section {
+        margin-top: 15px;
+        padding-top: 22px;
+    }
+
+    .noya-reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .noya-reviews-header {
+        align-items: flex-start;
+    }
+
+        .noya-reviews-header h2 {
+            font-size: 22px;
+        }
+
+    .noya-review-form-card {
+        padding: 19px;
+    }
+
+    .noya-review-total strong {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .product-details-image {
+        height: 240px;
+    }
+
+        .product-details-image img {
+            max-height: 210px;
+        }
+
+    .noya-reviews-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .noya-review-total {
+        text-align: left;
+    }
+
+    .noya-review-item {
+        padding: 15px;
+    }
+}
+
+/* REMOVE UNNECESSARY BOTTOM SPACE */
+
+.product-details,
+.noya-reviews-section {
+    box-sizing: border-box;
+}
+
+    .noya-reviews-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+
+
+/* CONTINUE SHOPPING BUTTON */
+
+.product-details-information .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 11px 24px;
+    background: #283329;
+    color: #ffffff !important;
+    border: 1px solid #283329;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+}
+
+    .product-details-information .secondary-button:hover {
+        background: #465747;
+        border-color: #465747;
+        color: #ffffff !important;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 14px rgba(40, 51, 41, 0.15);
+    }
+
+    .product-details-information .secondary-button:focus {
+        outline: 2px solid #75816f;
+        outline-offset: 3px;
+    }
+
+@media (max-width: 480px) {
+    .product-details-information .secondary-button {
+        width: 100%;
     }
 }

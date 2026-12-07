@@ -54,7 +54,7 @@ public class CustomersModel : PageModel
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
         if (!IsAdmin())
-            return RedirectToPage("/LoginPage");
+            return Redirect("/login");
 
         await LoadAsync(ct);
         return Page();
@@ -73,7 +73,7 @@ public class CustomersModel : PageModel
     public async Task<IActionResult> OnPostCreateGroupAsync(CancellationToken ct)
     {
         if (!IsAdmin())
-            return RedirectToPage("/LoginPage");
+            return Redirect("/login");
 
         try
         {
@@ -89,13 +89,13 @@ public class CustomersModel : PageModel
             TempData["ErrorMessage"] = ex.Message;
         }
 
-        return RedirectToPage("/Admin/Customers", new { Tab = "groups" });
+        return Redirect("/admin/customers?Tab=groups");
     }
 
     public async Task<IActionResult> OnPostDeleteGroupAsync(int id, CancellationToken ct)
     {
         if (!IsAdmin())
-            return RedirectToPage("/LoginPage");
+            return Redirect("/login");
 
         try
         {
@@ -107,7 +107,7 @@ public class CustomersModel : PageModel
             TempData["ErrorMessage"] = ex.Message;
         }
 
-        return RedirectToPage("/Admin/Customers", new { Tab = "groups" });
+        return Redirect("/admin/customers?Tab=groups");
     }
 
     public async Task<IActionResult> OnPostAddMemberAsync(CancellationToken ct)
@@ -129,7 +129,7 @@ public class CustomersModel : PageModel
             TempData["ErrorMessage"] = ex.Message;
         }
 
-        return RedirectToPage("/Admin/Customers", new { Tab = "groups" });
+        return Redirect("/admin/customers?Tab=groups");
     }
 
     public async Task<IActionResult> OnPostReviewAsync(CancellationToken ct)
@@ -151,7 +151,7 @@ public class CustomersModel : PageModel
             TempData["ErrorMessage"] = ex.Message;
         }
 
-        return RedirectToPage("/Admin/Customers", new { Tab = "reviews" });
+        return Redirect("/admin/customers?Tab=reviews");
     }
 
     private async Task<IActionResult> UpdateCustomerStatusAsync(
@@ -176,12 +176,9 @@ public class CustomersModel : PageModel
             TempData["ErrorMessage"] = ex.Message;
         }
 
-        return RedirectToPage("/Admin/Customers", new
-        {
-            Tab = "customers",
-            Search,
-            Filter
-        });
+        return Redirect(
+                $"/admin/customers?Tab=customers&Search={Uri.EscapeDataString(Search ?? "")}&Filter={Uri.EscapeDataString(Filter ?? "")}"
+                        );
     }
 
     private async Task LoadAsync(CancellationToken ct)

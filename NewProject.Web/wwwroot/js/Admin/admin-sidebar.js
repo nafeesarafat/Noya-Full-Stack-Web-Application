@@ -1,126 +1,240 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
+﻿
+document.addEventListener("DOMContentLoaded", function () {
 
-    // EXPAND / COLLAPSE SIDEBAR MENUS
+    const sidebar = document.getElementById("adminSidebar");
 
-    const toggleButtons = document.querySelectorAll(
-        "[data-nav-toggle]"
-    );
+    if (!sidebar) return;
+
+    // =========================================
+    // DROPDOWN NAVIGATION
+    // =========================================
+
+    const toggleButtons = sidebar.querySelectorAll("[data-nav-toggle]");
+    const menus = sidebar.querySelectorAll("[data-nav-menu]");
 
     toggleButtons.forEach(button => {
 
         button.addEventListener("click", function () {
 
+            if (sidebar.classList.contains("sn-sidebar-collapsed")) {
+                return;
+            }
+
             const menuName = this.dataset.navToggle;
 
-            const submenu = document.querySelector(
+            const targetMenu = sidebar.querySelector(
                 `[data-nav-menu="${menuName}"]`
             );
 
-            if (!submenu) return;
+            if (!targetMenu) return;
 
-            const isExpanded =
-                this.getAttribute("aria-expanded") === "true";
+            const isOpen =
+                targetMenu.classList.contains("sn-submenu-open");
 
-            this.setAttribute(
-                "aria-expanded",
-                (!isExpanded).toString()
-            );
+            menus.forEach(menu => {
+                menu.classList.remove("sn-submenu-open");
+            });
 
-            submenu.classList.toggle(
-                "sn-submenu-open",
-                !isExpanded
-            );
+            toggleButtons.forEach(toggle => {
+                toggle.setAttribute("aria-expanded", "false");
+            });
+
+            if (!isOpen) {
+                targetMenu.classList.add("sn-submenu-open");
+                this.setAttribute("aria-expanded", "true");
+            }
 
         });
 
     });
 
 
-    // MOBILE SIDEBAR
+    // =========================================
+    // SIDEBAR COLLAPSE
+    // =========================================
 
-    const sidebar = document.getElementById("adminSidebar");
-
-    const menuButton = document.getElementById("sidebarToggle");
-
-    const collapseButton = document.querySelector(
+    const collapseButton = sidebar.querySelector(
         ".sn-sidebar-collapse-toggle"
     );
 
-    const setSidebarCollapsed = function (isCollapsed) {
-        document.body.classList.toggle(
-            "sn-sidebar-collapsed",
-            isCollapsed
-        );
+    function setSidebarCollapsed(collapsed) {
 
         sidebar.classList.toggle(
             "sn-sidebar-collapsed",
-            isCollapsed
+            collapsed
+        );
+
+        document.body.classList.toggle(
+            "sn-sidebar-collapsed",
+            collapsed
         );
 
         if (collapseButton) {
+
             collapseButton.setAttribute(
                 "aria-expanded",
-                (!isCollapsed).toString()
+                (!collapsed).toString()
             );
+
             collapseButton.setAttribute(
                 "aria-label",
-                isCollapsed ? "Expand sidebar" : "Collapse sidebar"
+                collapsed ? "Expand sidebar" : "Collapse sidebar"
             );
-            collapseButton.title = isCollapsed
+
+            collapseButton.title = collapsed
                 ? "Expand sidebar"
                 : "Collapse sidebar";
         }
-    };
 
-    if (sidebar) {
-        sidebar.querySelectorAll(
-            ".sn-nav-link, .sn-sub-link, .sn-brand-link"
-        ).forEach(link => {
-            if (link.classList.contains("sn-brand-link")) {
-                link.title = "NOYA";
-                return;
-            }
+        if (collapsed) {
 
-            const label = link.querySelector("span:last-of-type")
-                ?.textContent.trim();
+            menus.forEach(menu => {
+                menu.classList.remove("sn-submenu-open");
+            });
 
-            if (label) link.title = label;
-        });
+            toggleButtons.forEach(button => {
+                button.setAttribute("aria-expanded", "false");
+            });
+
+        }
     }
 
-    if (sidebar && collapseButton) {
+    if (collapseButton) {
+
         collapseButton.addEventListener("click", function () {
+
             setSidebarCollapsed(
                 !sidebar.classList.contains("sn-sidebar-collapsed")
             );
+
         });
+
     }
 
-    if (sidebar && menuButton) {
+
+    // =========================================
+    // SIDEBAR SEARCH
+    // =========================================
+
+    const searchInput = document.getElementById("sidebarSearch");
+
+    if (searchInput) {
+
+        searchInput.addEventListener("input", function () {
+
+            const query = this.value.trim().toLowerCase();
+
+            const groups = sidebar.querySelectorAll(".sn-nav-group");
+
+            groups.forEach(group => {
+
+                const items = group.querySelectorAll(
+                    ".sn-nav-link, .sn-sub-link"
+                );
+
+                let groupHasMatch = false;
+
+                items.forEach(item => {
+
+                    const matches = item.textContent
+                        .toLowerCase()
+                        .includes(query);
+
+                    if (!query || matches) {
+                        item.style.display = "";
+                        groupHasMatch = true;
+                    } else {
+                        item.style.display = "none";
+                    }
+
+                });
+
+                // Hide the complete group when nothing matches.
+                group.style.display = groupHasMatch ? "" : "none";
+
+                // Open dropdowns when their submenu contains a match.
+                if (query) {
+
+                    const submenus = group.querySelectorAll(".sn-submenu");
+
+                    submenus.forEach(menu => {
+
+                        const matchingLink = Array.from(
+                            menu.querySelectorAll(".sn-sub-link")
+                        ).some(link =>
+                            link.textContent.toLowerCase().includes(query)
+                        );
+
+                        if (matchingLink) {
+
+                            menu.classList.add("sn-submenu-open");
+
+                            const name = menu.dataset.navMenu;
+
+                            const toggle = group.querySelector(
+                                `[data-nav-toggle="${name}"]`
+                            );
+
+                            if (toggle) {
+                                toggle.style.display = "";
+                                toggle.setAttribute("aria-expanded", "true");
+                            }
+
+                        }
+
+                    });
+
+                } else {
+
+                    // Restore original dropdown visibility.
+                    group.querySelectorAll(".sn-submenu").forEach(menu => {
+                        const name = menu.dataset.navMenu;
+
+                        const toggle = group.querySelector(
+                            `[data-nav-toggle="${name}"]`
+                        );
+
+                        if (toggle) {
+                            toggle.setAttribute(
+                                "aria-expanded",
+                                menu.classList.contains("sn-submenu-open")
+                                    ? "true"
+                                    : "false"
+                            );
+                        }
+
+                    });
+
+                }
+
+            });
+
+        });
+
+    }
+
+
+    // =========================================
+    // MOBILE SIDEBAR
+    // =========================================
+
+    const menuButton = document.getElementById("sidebarToggle");
+
+    if (menuButton) {
 
         menuButton.addEventListener("click", function () {
 
-            sidebar.classList.toggle(
-                "sn-sidebar-visible"
-            );
+            sidebar.classList.toggle("sn-sidebar-visible");
 
         });
 
         document.addEventListener("click", function (event) {
 
-            const clickedInsideSidebar =
-                sidebar.contains(event.target);
-
-            const clickedMenuButton =
-                menuButton.contains(event.target);
-
             if (
-                !clickedInsideSidebar &&
-                !clickedMenuButton
+                !sidebar.contains(event.target) &&
+                !menuButton.contains(event.target)
             ) {
-                sidebar.classList.remove(
-                    "sn-sidebar-visible"
-                );
+                sidebar.classList.remove("sn-sidebar-visible");
             }
 
         });

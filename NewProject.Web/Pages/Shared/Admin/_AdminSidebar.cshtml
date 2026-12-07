@@ -1,78 +1,64 @@
 ﻿@inject IWebHostEnvironment Environment
 
 @{
-    var fullName =
-        Context.Session.GetString("UserName")
-        ?? "Administrator";
+    var fullName = Context.Session.GetString("UserName") ?? "Administrator";
 
     var initial = fullName.Length > 0
         ? fullName.Substring(0, 1).ToUpperInvariant()
         : "A";
 
     var wallpaperFolder = System.IO.Path.Combine(
-        Environment.WebRootPath,
-        "images",
-        "admin",
-        "wallpapers"
+        Environment.WebRootPath, "images", "admin", "wallpapers"
     );
 
     var allowedExtensions = new[]
     {
-        ".jpg",
-        ".jpeg",
-        ".png",
-        ".webp",
-        ".gif"
+        ".jpg", ".jpeg", ".png", ".webp", ".gif"
     };
 
     var currentPath = Context.Request.Path.Value ?? "";
-    var currentUrl = Context.Request.Path + Context.Request.QueryString;
 
-    // CATALOGUE PAGES
-    var isAddProductPage =
-        currentPath.Equals("/AddProduct",
-            StringComparison.OrdinalIgnoreCase);
+    // CATALOGUE
+    var isAddProductPage = currentPath.Equals(
+        "/AddProduct", StringComparison.OrdinalIgnoreCase);
 
-    var isProductFormPage =
-        currentPath.StartsWith("/products/form",
-            StringComparison.OrdinalIgnoreCase);
+    var isProductFormPage = currentPath.StartsWith(
+        "/products/form", StringComparison.OrdinalIgnoreCase);
 
-    var isCategoriesPage =
-        currentPath.Equals("/Categories",
-            StringComparison.OrdinalIgnoreCase);
+    var isCategoriesPage = currentPath.Equals(
+        "/Categories", StringComparison.OrdinalIgnoreCase);
 
-    var isBrandsPage =
-        currentPath.Equals("/Brands",
-            StringComparison.OrdinalIgnoreCase);
+    var isBrandsPage = currentPath.Equals(
+        "/Brands", StringComparison.OrdinalIgnoreCase);
 
     var isCataloguePage =
-        isAddProductPage ||
-        isProductFormPage ||
-        isCategoriesPage ||
-        isBrandsPage;
+        isAddProductPage || isProductFormPage ||
+        isCategoriesPage || isBrandsPage;
 
-    // ORDERS PAGES
-    var isOrdersPage =
-        currentPath.StartsWith("/admin/orders",
-            StringComparison.OrdinalIgnoreCase);
+    // MANAGEMENT
+    var isOrdersPage = currentPath.StartsWith(
+        "/admin/orders", StringComparison.OrdinalIgnoreCase);
 
-    // CUSTOMERS PAGES
-    var isCustomersPage =
-        currentPath.StartsWith("/admin/customers",
-            StringComparison.OrdinalIgnoreCase);
+    var isCustomersPage = currentPath.StartsWith(
+        "/admin/customers", StringComparison.OrdinalIgnoreCase);
 
-    // ACCOUNT PAGES
-    var isAccountPage =
-        currentPath.Equals("/admin/profile",
-            StringComparison.OrdinalIgnoreCase);
+    var isSupportPage = currentPath.StartsWith(
+        "/admin/support", StringComparison.OrdinalIgnoreCase);
 
-    // INITIAL OPEN DROPDOWN
+    var isInventoryPage = currentPath.StartsWith(
+        "/admin/inventory", StringComparison.OrdinalIgnoreCase);
+
+    var isAccountPage = currentPath.Equals(
+        "/admin/profile", StringComparison.OrdinalIgnoreCase);
+
+    var isDashboardPage = currentPath.Equals(
+        "/Dashboard", StringComparison.OrdinalIgnoreCase);
+
     var activeDropdown =
         isCataloguePage ? "catalogue" :
         isOrdersPage ? "orders" :
         isCustomersPage ? "customers" :
-        isAccountPage ? "account" :
-        "";
+        isAccountPage ? "account" : "";
 
     List<(string Name, string Url)> wallpapers = [];
 
@@ -85,8 +71,7 @@
             .Select(file => (
                 Name: System.IO.Path.GetFileNameWithoutExtension(file),
                 Url: "/images/admin/wallpapers/" +
-                     Uri.EscapeDataString(
-                         System.IO.Path.GetFileName(file))
+                     Uri.EscapeDataString(System.IO.Path.GetFileName(file))
             ))
             .ToList();
     }
@@ -94,12 +79,13 @@
 
 <aside class="sn-sidebar" id="adminSidebar">
 
+    <!-- BRAND -->
     <div class="sn-sidebar-brand">
 
         <a asp-page="/Index" class="sn-brand-link">
             <img class="sn-admin-logo"
                  src="/images/admin/logo/Noya Logo Adventure Animation.gif"
-                 alt="Admin Logo" />
+                 alt="NOYA Admin" />
         </a>
 
         <span class="sn-admin-badge">ADMIN</span>
@@ -116,212 +102,251 @@
 
     <div class="sn-sidebar-scroll">
 
-        <!-- MAIN MENU -->
+        <!-- SEARCH -->
+        <div class="sn-sidebar-search">
 
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   id="sidebarSearch"
+                   placeholder="Search menu..."
+                   autocomplete="off" />
+
+            <kbd>⌘ K</kbd>
+
+        </div>
+
+        <!-- OVERVIEW -->
         <div class="sn-nav-group">
 
-            <span class="sn-nav-heading">MAIN MENU</span>
+            <span class="sn-nav-heading">WORKSPACE</span>
 
             <a asp-page="/Dashboard"
-               class="sn-nav-link @(currentPath.Equals("/Dashboard", StringComparison.OrdinalIgnoreCase) ? "sn-nav-active" : "")">
+               class="sn-nav-link @(isDashboardPage ? "sn-nav-active" : "")">
 
-                <i class="fa-solid fa-chart-pie"></i>
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </span>
+
                 <span>Overview</span>
 
             </a>
 
         </div>
 
-
-        <!-- MANAGEMENT -->
-
+        <!-- PRODUCT MANAGEMENT -->
         <div class="sn-nav-group">
 
-            <span class="sn-nav-heading">MANAGEMENT</span>
-
+            <span class="sn-nav-heading">PRODUCT MANAGEMENT</span>
 
             <!-- CATALOGUE -->
-
-            <button class="sn-nav-link sn-nav-toggle @(isCataloguePage ? "sn-nav-active" : "")"
+            <button class="sn-nav-link sn-nav-toggle
+                @(isCataloguePage ? "sn-nav-active" : "")"
                     type="button"
                     aria-expanded="@(activeDropdown == "catalogue" ? "true" : "false")"
                     data-nav-toggle="catalogue">
 
-                <i class="fa-solid fa-boxes-stacked"></i>
-                <span>Catalogue</span>
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </span>
+
+                <span>Products</span>
+
                 <i class="fa-solid fa-chevron-down sn-chevron"></i>
 
             </button>
 
-            <div class="sn-submenu @(activeDropdown == "catalogue" ? "sn-submenu-open" : "")"
+            <div class="sn-submenu
+                @(activeDropdown == "catalogue" ? "sn-submenu-open" : "")"
                  data-nav-menu="catalogue">
 
                 <a asp-page="/AddProduct"
                    class="sn-sub-link @(isAddProductPage ? "sn-sub-link-active" : "")">
+                    <i class="fa-solid fa-plus"></i>
                     Add Product
                 </a>
 
                 <a href="/dashboard#products"
                    class="sn-sub-link @(isProductFormPage ? "sn-sub-link-active" : "")">
-                    Products
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    All Products
                 </a>
 
                 <a asp-page="/Categories"
                    class="sn-sub-link @(isCategoriesPage ? "sn-sub-link-active" : "")">
-                    Browse Categories
+                    <i class="fa-solid fa-layer-group"></i>
+                    Categories
                 </a>
 
                 <a asp-page="/Brands"
                    class="sn-sub-link @(isBrandsPage ? "sn-sub-link-active" : "")">
-                    Browse Brands
-                </a>
-
-            </div>
-
-
-            <!-- ORDERS MANAGEMENT -->
-
-            <button class="sn-nav-link sn-nav-toggle @(isOrdersPage ? "sn-nav-active" : "")"
-                    type="button"
-                    aria-expanded="@(activeDropdown == "orders" ? "true" : "false")"
-                    data-nav-toggle="orders">
-
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span>Orders</span>
-                <i class="fa-solid fa-chevron-down sn-chevron"></i>
-
-            </button>
-
-            <div class="sn-submenu @(activeDropdown == "orders" ? "sn-submenu-open" : "")"
-                 data-nav-menu="orders">
-
-                <a href="/admin/orders"
-                   class="sn-sub-link">
-                    All Orders
-                </a>
-
-                <a href="/admin/orders?Status=Pending"
-                   class="sn-sub-link">
-                    Pending Orders
-                </a>
-
-                <a href="/admin/orders?Status=Confirmed"
-                   class="sn-sub-link">
-                    Confirmed Orders
-                </a>
-
-                <a href="/admin/orders?Status=Processing"
-                   class="sn-sub-link">
-                    Processing Orders
-                </a>
-
-                <a href="/admin/orders?Status=Shipped"
-                   class="sn-sub-link">
-                    Shipped Orders
-                </a>
-
-                <a href="/admin/orders?Status=Delivered"
-                   class="sn-sub-link">
-                    Delivered Orders
-                </a>
-
-                <a href="/admin/orders?Status=Cancelled"
-                   class="sn-sub-link">
-                    Cancelled Orders
-                </a>
-
-                <a href="/admin/orders?Status=Returned"
-                   class="sn-sub-link">
-                    Returned Orders
-                </a>
-
-            </div>
-
-
-            <!-- INVENTORY MANAGEMENT -->
-
-            <a href="/admin/inventory"
-               class="sn-nav-link">
-
-                <i class="fa-solid fa-warehouse"></i>
-                <span>Inventory</span>
-
-            </a>
-
-
-            <!-- CUSTOMER MANAGEMENT -->
-
-            <button class="sn-nav-link sn-nav-toggle @(isCustomersPage ? "sn-nav-active" : "")"
-                    type="button"
-                    aria-expanded="@(activeDropdown == "customers" ? "true" : "false")"
-                    data-nav-toggle="customers">
-
-                <i class="fa-solid fa-users"></i>
-                <span>Customers</span>
-                <i class="fa-solid fa-chevron-down sn-chevron"></i>
-
-            </button>
-
-            <div class="sn-submenu @(activeDropdown == "customers" ? "sn-submenu-open" : "")"
-                 data-nav-menu="customers">
-
-                <a href="/admin/customers?Tab=customers"
-                   class="sn-sub-link">
-                    All Customers
-                </a>
-
-                <a href="/admin/customers?Tab=groups"
-                   class="sn-sub-link">
-                    Customer Groups
-                </a>
-
-                <a href="/admin/customers?Tab=reviews"
-                   class="sn-sub-link">
-                    Customer Reviews
-                </a>
-
-            </div>
-
-
-            <!-- CUSTOMER SUPPORT -->
-
-            <div class="sn-nav-group">
-
-                <span class="sn-nav-heading">CUSTOMER SERVICE</span>
-
-                <a href="/admin/support"
-                   class="sn-nav-link">
-
-                    <i class="fa-solid fa-headset"></i>
-                    <span>Support Inbox</span>
-
+                    <i class="fa-solid fa-tags"></i>
+                    Brands
                 </a>
 
             </div>
 
         </div>
 
+        <!-- SALES MANAGEMENT -->
+        <div class="sn-nav-group">
+
+            <span class="sn-nav-heading">SALES MANAGEMENT</span>
+
+            <!-- ORDERS -->
+            <button class="sn-nav-link sn-nav-toggle
+                @(isOrdersPage ? "sn-nav-active" : "")"
+                    type="button"
+                    aria-expanded="@(activeDropdown == "orders" ? "true" : "false")"
+                    data-nav-toggle="orders">
+
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </span>
+
+                <span>Orders</span>
+
+                <i class="fa-solid fa-chevron-down sn-chevron"></i>
+
+            </button>
+
+            <div class="sn-submenu
+                @(activeDropdown == "orders" ? "sn-submenu-open" : "")"
+                 data-nav-menu="orders">
+
+                <a href="/admin/orders"
+                   class="sn-sub-link">
+                    <i class="fa-solid fa-list"></i>
+                    All Orders
+                </a>
+
+                <a href="/admin/orders?Status=Pending" class="sn-sub-link">
+                    <i class="fa-regular fa-clock"></i>
+                    Pending Orders
+                </a>
+
+                <a href="/admin/orders?Status=Confirmed" class="sn-sub-link">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Confirmed Orders
+                </a>
+
+                <a href="/admin/orders?Status=Processing" class="sn-sub-link">
+                    <i class="fa-solid fa-gears"></i>
+                    Processing Orders
+                </a>
+
+                <a href="/admin/orders?Status=Shipped" class="sn-sub-link">
+                    <i class="fa-solid fa-truck"></i>
+                    Shipped Orders
+                </a>
+
+                <a href="/admin/orders?Status=Delivered" class="sn-sub-link">
+                    <i class="fa-solid fa-box-circle-check"></i>
+                    Delivered Orders
+                </a>
+
+                <a href="/admin/orders?Status=Cancelled" class="sn-sub-link">
+                    <i class="fa-solid fa-ban"></i>
+                    Cancelled Orders
+                </a>
+
+                <a href="/admin/orders?Status=Returned" class="sn-sub-link">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Returned Orders
+                </a>
+
+            </div>
+
+            <!-- INVENTORY -->
+            <a href="/admin/inventory"
+               class="sn-nav-link @(isInventoryPage ? "sn-nav-active" : "")">
+
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-warehouse"></i>
+                </span>
+
+                <span>Inventory</span>
+
+            </a>
+
+        </div>
+
+        <!-- CUSTOMER MANAGEMENT -->
+        <div class="sn-nav-group">
+
+            <span class="sn-nav-heading">CUSTOMER MANAGEMENT</span>
+
+            <button class="sn-nav-link sn-nav-toggle
+                @(isCustomersPage ? "sn-nav-active" : "")"
+                    type="button"
+                    aria-expanded="@(activeDropdown == "customers" ? "true" : "false")"
+                    data-nav-toggle="customers">
+
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-users"></i>
+                </span>
+
+                <span>Customers</span>
+
+                <i class="fa-solid fa-chevron-down sn-chevron"></i>
+
+            </button>
+
+            <div class="sn-submenu
+                @(activeDropdown == "customers" ? "sn-submenu-open" : "")"
+                 data-nav-menu="customers">
+
+                <a href="/admin/customers?Tab=customers" class="sn-sub-link">
+                    <i class="fa-solid fa-user-group"></i>
+                    All Customers
+                </a>
+
+                <a href="/admin/customers?Tab=groups" class="sn-sub-link">
+                    <i class="fa-solid fa-people-group"></i>
+                    Customer Groups
+                </a>
+
+                <a href="/admin/customers?Tab=reviews" class="sn-sub-link">
+                    <i class="fa-regular fa-star"></i>
+                    Customer Reviews
+                </a>
+
+            </div>
+
+            <!-- SUPPORT -->
+            <a href="/admin/support"
+               class="sn-nav-link @(isSupportPage ? "sn-nav-active" : "")">
+
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </span>
+
+                <span>Support Inbox</span>
+
+            </a>
+
+        </div>
 
         <!-- STORE -->
-
         <div class="sn-nav-group">
 
             <span class="sn-nav-heading">STORE</span>
 
-            <a asp-page="/Index"
-               class="sn-nav-link">
+            <a asp-page="/Index" class="sn-nav-link">
 
-                <i class="fa-solid fa-store"></i>
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-store"></i>
+                </span>
+
                 <span>View Store</span>
+
                 <i class="fa-solid fa-arrow-up-right-from-square sn-external"></i>
 
             </a>
 
         </div>
 
-
-        <!-- THEME SELECTOR -->
-
+        <!-- APPEARANCE -->
         <div class="sn-nav-group sn-theme-group">
 
             <span class="sn-nav-heading">APPEARANCE</span>
@@ -330,8 +355,12 @@
 
                 <summary class="sn-nav-link">
 
-                    <i class="fa-solid fa-palette"></i>
+                    <span class="sn-nav-icon">
+                        <i class="fa-solid fa-palette"></i>
+                    </span>
+
                     <span>Themes</span>
+
                     <i class="fa-solid fa-chevron-down sn-chevron"></i>
 
                 </summary>
@@ -346,6 +375,7 @@
                                checked />
 
                         <span class="sn-theme-thumbnail theme-default"></span>
+
                         <span>Default</span>
 
                     </label>
@@ -375,30 +405,37 @@
 
         </div>
 
-
         <!-- ACCOUNT -->
-
         <div class="sn-nav-group">
 
             <span class="sn-nav-heading">ACCOUNT</span>
 
-            <button class="sn-nav-link sn-nav-toggle @(isAccountPage ? "sn-nav-active" : "")"
+            <button class="sn-nav-link sn-nav-toggle
+                @(isAccountPage ? "sn-nav-active" : "")"
                     type="button"
                     aria-expanded="@(activeDropdown == "account" ? "true" : "false")"
                     data-nav-toggle="account">
 
-                <i class="fa-solid fa-user-gear"></i>
+                <span class="sn-nav-icon">
+                    <i class="fa-solid fa-user-gear"></i>
+                </span>
+
                 <span>Account Settings</span>
+
                 <i class="fa-solid fa-chevron-down sn-chevron"></i>
 
             </button>
 
-            <div class="sn-submenu @(activeDropdown == "account" ? "sn-submenu-open" : "")"
+            <div class="sn-submenu
+                @(activeDropdown == "account" ? "sn-submenu-open" : "")"
                  data-nav-menu="account">
 
                 <a href="/admin/profile"
                    class="sn-sub-link @(isAccountPage ? "sn-sub-link-active" : "")">
+
+                    <i class="fa-regular fa-user"></i>
                     Admin Profile
+
                 </a>
 
             </div>
@@ -407,9 +444,7 @@
 
     </div>
 
-
-    <!-- SIDEBAR BOTTOM -->
-
+    <!-- BOTTOM USER AREA -->
     <div class="sn-sidebar-bottom">
 
         <div class="sn-sidebar-user">
@@ -419,8 +454,14 @@
             </div>
 
             <div class="sn-user-info">
+
                 <strong>@fullName</strong>
-                <small>Administrator</small>
+
+                <small>
+                    <span class="sn-online-dot"></span>
+                    Administrator
+                </small>
+
             </div>
 
         </div>
@@ -430,8 +471,11 @@
               asp-page-handler="Logout">
 
             <button class="sn-logout-button" type="submit">
+
                 <i class="fa-solid fa-right-from-bracket"></i>
-                Logout
+
+                <span>Logout</span>
+
             </button>
 
         </form>
@@ -439,59 +483,3 @@
     </div>
 
 </aside>
-
-
-@section Scripts {
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-
-            const sidebar = document.getElementById("adminSidebar");
-
-            if (!sidebar) return;
-
-            const toggleButtons = sidebar.querySelectorAll("[data-nav-toggle]");
-            const menus = sidebar.querySelectorAll("[data-nav-menu]");
-
-            // Dropdown toggle
-            toggleButtons.forEach(button => {
-
-                button.addEventListener("click", function () {
-
-                    const menuName = this.dataset.navToggle;
-
-                    const targetMenu = sidebar.querySelector(
-                        `[data-nav-menu="${menuName}"]`
-                    );
-
-                    if (!targetMenu) return;
-
-                    const isCurrentlyOpen =
-                        targetMenu.classList.contains("sn-submenu-open");
-
-                    // Close every dropdown first
-                    menus.forEach(menu => {
-                        menu.classList.remove("sn-submenu-open");
-                    });
-
-                    toggleButtons.forEach(toggle => {
-                        toggle.setAttribute("aria-expanded", "false");
-                    });
-
-                    // Open clicked dropdown only if it was closed
-                    if (!isCurrentlyOpen) {
-
-                        targetMenu.classList.add("sn-submenu-open");
-
-                        this.setAttribute("aria-expanded", "true");
-
-                    }
-
-                });
-
-            });
-
-        });
-    </script>
-
-}

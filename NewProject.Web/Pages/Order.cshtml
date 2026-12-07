@@ -169,7 +169,6 @@
 
                                     <td>
                                         @order.CreatedAtUtc.ToLocalTime()
-                                        .ToString("dd MMM yyyy")
                                     </td>
 
                                     <td>
@@ -181,8 +180,7 @@
                                     <td>
                                         <div class="management-action-group">
 
-                                            <a asp-page="/Admin/OrderDetails"
-                                               asp-route-id="@order.Id"
+                                            <a href="/admin/orders/details/@order.Id"
                                                class="management-icon-btn"
                                                title="View order">
                                                 <i class="fa-solid fa-eye"></i>
@@ -266,7 +264,7 @@
                                     <td>@refund.CustomerName</td>
                                     <td>৳@refund.Amount.ToString("N2")</td>
                                     <td>@refund.Reason</td>
-                                    <td>@refund.RequestedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+                                    <td>@refund.RequestedAtUtc.ToLocalTime()</td>
                                     <td>
                                         <button type="button"
                                                 class="management-primary-btn"

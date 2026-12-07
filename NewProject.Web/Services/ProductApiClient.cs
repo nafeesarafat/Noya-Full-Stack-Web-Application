@@ -159,6 +159,52 @@ public class ProductApiClient
                 cancellationToken: ct);
     }
 
+
+
+
+
+
+    // GET APPROVED PRODUCT REVIEWS
+    public async Task<List<ProductReviewDto>> GetReviewsAsync(
+        int productId,
+        CancellationToken ct = default)
+    {
+        using var response = await _http.GetAsync(
+            $"api/products/{productId}/reviews", ct);
+
+        await EnsureSuccess(response, ct);
+
+        return await response.Content
+            .ReadFromJsonAsync<List<ProductReviewDto>>(
+                cancellationToken: ct) ?? [];
+    }
+
+    // SUBMIT CUSTOMER REVIEW
+    public async Task SubmitReviewAsync(
+        int productId,
+        SubmitProductReviewDto input,
+        string token,
+        CancellationToken ct = default)
+    {
+        using var request = Create(
+            HttpMethod.Post,
+            $"api/products/{productId}/reviews",
+            token);
+
+        request.Content = JsonContent.Create(input);
+
+        using var response = await _http.SendAsync(request, ct);
+
+        await EnsureSuccess(response, ct);
+    }
+
+
+
+
+
+
+
+
     // add jwt to request
     private static HttpRequestMessage Create(
         HttpMethod method,

@@ -1,4 +1,5 @@
 ﻿
+
 namespace NewProject.UI.Models.Admin;
 
 public class OrderStatistics
