@@ -184,7 +184,7 @@
     display: inline-block;
     fill: none !important;
     stroke: currentColor !important;
-    stroke-width: .8 !important;
+    stroke-width: 0.5px !important;
     stroke-linecap: round;
     stroke-linejoin: round;
     color: var(--sn-sidebar-icon) !important;
@@ -320,7 +320,7 @@
     .sn-sub-link .sn-icon {
         width: 15px;
         height: 15px;
-        stroke-width: .8 !important;
+        stroke-width: 0.5px !important;
     }
 
     .sn-sub-link:hover {

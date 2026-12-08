@@ -1,0 +1,581 @@
+﻿
+/* =========================================================
+   NOYA ADMIN - VISUAL CORRECTION
+   Purpose:
+   1. Reduce dashboard top navigation height
+   2. Improve sidebar spacing and alignment
+   3. Prepare thin outline SVG icons
+   4. Fix administrator name visibility
+   5. Improve sidebar user profile contrast
+   6. Preserve existing dashboard functionality
+
+   Load this stylesheet AFTER all other admin CSS files.
+========================================================= */
+
+/* =========================================
+   1. GLOBAL VARIABLES
+========================================= */
+
+:root {
+    --noya-admin-blue: #10429c;
+    --noya-admin-blue-dark: #0c3786;
+    --noya-admin-sidebar-text: #ffffff;
+    --noya-admin-sidebar-muted: #a9c3eb;
+    --noya-admin-text: #343b46;
+    --noya-admin-muted: #858d99;
+    --noya-admin-border: #e8ebf0;
+    --noya-admin-white: #ffffff;
+}
+
+/* =========================================
+   2. DASHBOARD TOP NAVIGATION
+========================================= */
+
+.admin-global-header {
+    width: 100%;
+    height: 64px !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+    padding: 0 25px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--noya-admin-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+    .admin-global-header .header-brand,
+    .admin-global-header .header-actions {
+        display: flex;
+        align-items: center;
+    }
+
+    .admin-global-header .header-brand {
+        min-width: 0;
+    }
+
+    .admin-global-header .header-actions {
+        gap: 14px;
+    }
+
+    /* Dashboard page title */
+
+    .admin-global-header h1,
+    .admin-global-header h2,
+    .admin-global-header .page-title {
+        margin: 0;
+        color: #343b46 !important;
+        font-size: 19px !important;
+        font-weight: 600 !important;
+        line-height: 1.3;
+        letter-spacing: -.3px;
+    }
+
+    .admin-global-header p,
+    .admin-global-header .page-subtitle {
+        margin: 3px 0 0;
+        color: #858d99 !important;
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        line-height: 1.4;
+    }
+
+    /* =========================================
+   3. HEADER SEARCH
+========================================= */
+
+    .admin-global-header .search-box {
+        height: 40px;
+        min-width: 220px;
+        display: flex;
+        align-items: center;
+        padding: 0 13px;
+        background: #ffffff;
+        border: 1px solid #e4e7ec;
+        border-radius: 8px;
+    }
+
+        .admin-global-header .search-box input {
+            height: 38px;
+            font-size: 12px;
+            color: #343b46;
+        }
+
+    /* =========================================
+   4. HEADER USER PROFILE
+========================================= */
+
+    .admin-global-header .header-user {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px;
+        min-width: 130px;
+        max-width: 210px;
+        padding: 5px 9px !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 8px !important;
+        color: #343b46 !important;
+    }
+
+        /* Avatar */
+
+        .admin-global-header .header-user .user-avatar,
+        .admin-global-header .header-user .avatar {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #eeebff !important;
+            color: #6558d3 !important;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Name */
+
+        .admin-global-header .header-user strong,
+        .admin-global-header .header-user .user-name {
+            display: block !important;
+            margin: 0;
+            color: #303743 !important;
+            font-size: 12px !important;
+            font-weight: 650 !important;
+            line-height: 1.4;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        /* Role */
+
+        .admin-global-header .header-user small,
+        .admin-global-header .header-user .user-role {
+            display: block !important;
+            margin-top: 3px;
+            color: #747e8b !important;
+            font-size: 10px !important;
+            font-weight: 400 !important;
+            line-height: 1.4;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        /* Prevent profile text from disappearing */
+
+        .admin-global-header .header-user > span,
+        .admin-global-header .header-user > div {
+            min-width: 0;
+        }
+
+        .admin-global-header .header-user .user-info {
+            min-width: 0;
+            overflow: visible;
+        }
+
+/* =========================================
+   5. SIDEBAR MAIN STRUCTURE
+========================================= */
+
+.admin-sidebar {
+    width: 255px !important;
+    min-width: 255px !important;
+    max-width: 255px !important;
+    flex: 0 0 255px !important;
+    display: flex;
+    flex-direction: column;
+    background: var(--noya-admin-blue) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: var(--noya-admin-sidebar-text);
+    box-shadow: none !important;
+    overflow-x: hidden;
+}
+
+/* Sidebar brand */
+
+.sidebar-brand {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 17px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+    color: #ffffff !important;
+}
+
+    .sidebar-brand img,
+    .sidebar-admin-logo {
+        width: 85px !important;
+        height: 45px !important;
+        flex: 0 0 auto;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .sidebar-brand span {
+        color: #ffffff !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: .7px;
+    }
+
+/* =========================================
+   6. SIDEBAR SECTION LABELS
+========================================= */
+
+.admin-sidebar .sidebar-label {
+    display: block;
+    padding: 0 12px 12px !important;
+    color: var(--noya-admin-sidebar-muted) !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.15px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.admin-sidebar .sidebar-section {
+    width: 100%;
+    margin: 0 0 18px !important;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   7. SIDEBAR NAVIGATION LINKS
+========================================= */
+
+.admin-sidebar .sidebar-link {
+    position: relative;
+    width: 100%;
+    min-height: 43px;
+    display: flex !important;
+    align-items: center !important;
+    gap: 13px;
+    padding: 0 12px !important;
+    margin: 0 0 4px !important;
+    color: #ffffff !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 450 !important;
+    line-height: 1.35;
+    text-decoration: none !important;
+    transition: background .2s ease, color .2s ease;
+}
+
+    .admin-sidebar .sidebar-link:hover {
+        color: #ffffff !important;
+        background: rgba(255,255,255,.09) !important;
+    }
+
+    .admin-sidebar .sidebar-link.active {
+        color: #ffffff !important;
+        background: rgba(255,255,255,.13) !important;
+    }
+
+        /* Active navigation indicator */
+
+        .admin-sidebar .sidebar-link.active::before {
+            position: absolute;
+            top: 7px;
+            bottom: 7px;
+            left: 0;
+            width: 2px;
+            content: "";
+            background: #ffffff;
+            border-radius: 0 3px 3px 0;
+        }
+
+/* =========================================
+   8. OUTLINE SVG ICONS
+========================================= */
+
+/*
+   IMPORTANT:
+   These rules apply to inline SVG icons.
+   Font-based Bootstrap icons cannot have their
+   actual glyph stroke width changed this way.
+*/
+
+.admin-sidebar .nav-icon {
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 21px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff !important;
+    font-size: 17px;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+    .admin-sidebar .nav-icon svg,
+    .admin-sidebar .sidebar-link svg {
+        width: 19px !important;
+        height: 19px !important;
+        display: block;
+        fill: none !important;
+        stroke: currentColor !important;
+        stroke-width: .5px !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+        color: #ffffff !important;
+        background: transparent !important;
+        filter: none !important;
+    }
+
+    /* Remove solid backgrounds around icon wrappers */
+
+    .admin-sidebar .nav-icon i,
+    .admin-sidebar .nav-icon span {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+/* Navigation text */
+
+.admin-sidebar .sidebar-link > span:not(.nav-icon) {
+    color: inherit !important;
+    font-size: 12px !important;
+    font-weight: 450 !important;
+}
+
+/* =========================================
+   9. SIDEBAR ARROWS
+========================================= */
+
+.admin-sidebar .nav-arrow {
+    margin-left: auto;
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: 400;
+    background: transparent !important;
+}
+
+/* =========================================
+   10. SUBMENUS
+========================================= */
+
+.admin-sidebar .sidebar-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 0 5px 44px !important;
+}
+
+    .admin-sidebar .sidebar-submenu a {
+        min-height: 32px;
+        display: flex;
+        align-items: center;
+        color: #c5d6f1 !important;
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        text-decoration: none;
+        transition: color .2s ease;
+    }
+
+        .admin-sidebar .sidebar-submenu a:hover,
+        .admin-sidebar .sidebar-submenu a.active {
+            color: #ffffff !important;
+        }
+
+/* =========================================
+   11. SIDEBAR BOTTOM PROFILE
+========================================= */
+
+.admin-sidebar .sidebar-bottom {
+    width: 100%;
+    margin-top: auto !important;
+    padding: 15px 13px 14px !important;
+    background: var(--noya-admin-blue-dark);
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.admin-sidebar .sidebar-user {
+    min-height: 59px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    margin: 0 0 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 9px;
+}
+
+    /* Sidebar avatar */
+
+    .admin-sidebar .sidebar-user .user-avatar,
+    .admin-sidebar .sidebar-user .avatar {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        display: grid;
+        place-items: center;
+        background: rgba(255,255,255,.13);
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 50%;
+        color: #ffffff !important;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+/* User name */
+
+.admin-sidebar .user-details {
+    min-width: 0;
+    flex: 1;
+}
+
+    .admin-sidebar .user-details strong {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        color: #ffffff !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        line-height: 1.4;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        opacity: 1 !important;
+    }
+
+    /* Administrator role */
+
+    .admin-sidebar .user-details small {
+        display: block;
+        margin-top: 4px;
+        color: #c4d7f5 !important;
+        font-size: 10px !important;
+        font-weight: 400 !important;
+        line-height: 1.4;
+        opacity: 1 !important;
+    }
+
+/* =========================================
+   12. LOGOUT BUTTON
+========================================= */
+
+.admin-sidebar .logout-button {
+    width: 100%;
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 11px !important;
+    color: #ffffff !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    font-size: 11px !important;
+    font-weight: 450 !important;
+    text-align: left;
+    transition: background .2s ease;
+}
+
+    .admin-sidebar .logout-button:hover {
+        background: rgba(255,255,255,.10) !important;
+        color: #ffffff !important;
+    }
+
+/* =========================================
+   13. DASHBOARD MAIN CONTENT
+========================================= */
+
+.admin-main {
+    min-width: 0;
+    flex: 1;
+    background: #f6f7fb !important;
+}
+
+    /* Breadcrumb spacing */
+
+    .admin-main .breadcrumb {
+        margin: 0 !important;
+        padding: 10px 20px !important;
+        min-height: 39px;
+        font-size: 11px;
+    }
+
+    /* Dashboard content heading */
+
+    .admin-main .dashboard-heading {
+        margin-bottom: 20px;
+    }
+
+        .admin-main .dashboard-heading h1 {
+            color: #343b46 !important;
+            font-size: 20px !important;
+            font-weight: 600 !important;
+        }
+
+/* =========================================
+   14. RESPONSIVE HEADER
+========================================= */
+
+@media (max-width: 900px) {
+    .admin-global-header {
+        padding: 0 15px !important;
+    }
+
+        .admin-global-header .header-actions {
+            gap: 8px;
+        }
+
+        .admin-global-header .search-box {
+            min-width: 150px;
+        }
+}
+
+@media (max-width: 700px) {
+    .admin-global-header {
+        height: 60px !important;
+        min-height: 60px !important;
+        padding: 0 12px !important;
+    }
+
+        .admin-global-header .header-user {
+            min-width: 0;
+        }
+
+            .admin-global-header .header-user strong,
+            .admin-global-header .header-user small {
+                display: none !important;
+            }
+
+    .admin-sidebar {
+        width: 255px !important;
+        min-width: 255px !important;
+        max-width: 255px !important;
+    }
+}
+
+/* =========================================
+   15. ACCESSIBILITY
+========================================= */
+
+.admin-sidebar a:focus-visible,
+.admin-sidebar button:focus-visible,
+.admin-global-header button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar *,
+    .admin-global-header * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
