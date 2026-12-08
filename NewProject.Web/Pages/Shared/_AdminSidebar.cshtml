@@ -1,139 +1,735 @@
-﻿@{
+﻿@using System
+@using System.IO
+@using System.Linq
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Http
+
+@inject IWebHostEnvironment Environment
+
+@{
+    var wallpaperFolder = global::System.IO.Path.Combine(
+        Environment.WebRootPath,
+        "images",
+        "admin",
+        "wallpapers"
+    );
+
+    var allowedExtensions = new[]
+    {
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".webp",
+        ".gif"
+    };
+
+    List<(string Name, string Url)> wallpapers = new();
+
+    if (global::System.IO.Directory.Exists(wallpaperFolder))
+    {
+        wallpapers = global::System.IO.Directory
+            .GetFiles(wallpaperFolder)
+            .Where(file => allowedExtensions.Contains(
+                global::System.IO.Path.GetExtension(file).ToLowerInvariant()
+            ))
+            .OrderBy(file => global::System.IO.Path.GetFileName(file))
+            .Select(file => (
+                Name: global::System.IO.Path.GetFileNameWithoutExtension(file),
+                Url: "/images/admin/wallpapers/" +
+                     Uri.EscapeDataString(
+                         global::System.IO.Path.GetFileName(file)
+                     )
+            ))
+            .ToList();
+    }
+
+    // ADMIN SIDEBAR ROUTE DETECTION
+    var currentPath = Context.Request.Path.Value?.ToLowerInvariant() ?? "";
+
     var fullName = Context.Session.GetString("UserName")
-        ?? "Administrator";
+                   ?? "Administrator";
 
     var initial = !string.IsNullOrWhiteSpace(fullName)
         ? fullName.Trim().Substring(0, 1).ToUpperInvariant()
         : "A";
 
-    var currentPage = ViewContext.RouteData.Values["page"]?.ToString()
-        ?? "";
+    var isDashboard = currentPath == "/dashboard";
 
-    bool IsActive(string page)
+    var isAddProduct = currentPath == "/addproduct";
+    var isProductForm = currentPath.Contains("/products/form");
+    var isCategories = currentPath == "/categories";
+    var isBrands = currentPath == "/brands";
+
+    var catalogueActive =
+        isAddProduct || isProductForm || isCategories || isBrands;
+
+    var isOrders = currentPath.StartsWith("/admin/orders");
+    var activeOrderStatus =
+        Context.Request.Query["Status"].ToString();
+
+    var isInventory = currentPath.StartsWith("/admin/inventory");
+
+    var isCustomers = currentPath.StartsWith("/admin/customers");
+    var activeCustomerTab =
+        Context.Request.Query["Tab"].ToString();
+
+    var isSupport = currentPath.StartsWith("/admin/support");
+
+    var accountActive =
+        currentPath.StartsWith("/admin/profile");
+
+    var isProfile = currentPath == "/admin/profile";
+}
+
+    List<(string Name, string Url)> wallpapers = new();
+
+    if (Directory.Exists(wallpaperFolder))
     {
-        return string.Equals(
-            currentPage,
-            page,
-            StringComparison.OrdinalIgnoreCase);
+        wallpapers = Directory
+            .GetFiles(wallpaperFolder)
+            .Where(file => allowedExtensions.Contains(
+                Path.GetExtension(file).ToLowerInvariant()
+            ))
+            .OrderBy(file => Path.GetFileName(file))
+            .Select(file => (
+                Name: Path.GetFileNameWithoutExtension(file),
+                Url: "/images/admin/wallpapers/" +
+                     Uri.EscapeDataString(Path.GetFileName(file))
+            ))
+            .ToList();
     }
 }
 
-<aside class="admin-sidebar">
+<!-- =====================================================
+     SVG ICON LIBRARY
+===================================================== -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     class="sn-svg-library"
+     aria-hidden="true">
+
+    <symbol id="sn-icon-home" viewBox="0 0 24 24">
+        <path d="M3.5 10.5 12 3.8l8.5 6.7v9a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" />
+    </symbol>
+
+    <symbol id="sn-icon-dashboard" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M7 15l3-4 3 2 4-5" />
+        <path d="M14 8h3v3" />
+    </symbol>
+
+    <symbol id="sn-icon-box" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5z" />
+        <path d="M3 8v9l9 5 9-5V8" />
+        <path d="M12 13v9" />
+    </symbol>
+
+    <symbol id="sn-icon-cart" viewBox="0 0 24 24">
+        <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6" />
+        <circle cx="10" cy="20" r="1" />
+        <circle cx="18" cy="20" r="1" />
+    </symbol>
+
+    <symbol id="sn-icon-warehouse" viewBox="0 0 24 24">
+        <path d="M3 10 12 4l9 6v10H3z" />
+        <path d="M7 20v-6h10v6M7 10h.01M12 10h.01M17 10h.01" />
+    </symbol>
+
+    <symbol id="sn-icon-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20c.4-4 2.6-6 6.5-6s6.1 2 6.5 6" />
+        <path d="M16 5a3.5 3.5 0 0 1 0 7M18 15c2 .8 3 2.4 3.5 5" />
+    </symbol>
+
+    <symbol id="sn-icon-headset" viewBox="0 0 24 24">
+        <path d="M3 13v-2a9 9 0 0 1 18 0v2" />
+        <rect x="3" y="12" width="4" height="7" rx="2" />
+        <rect x="17" y="12" width="4" height="7" rx="2" />
+        <path d="M17 19c-1 2-3 2-5 2" />
+    </symbol>
+
+    <symbol id="sn-icon-store" viewBox="0 0 24 24">
+        <path d="M3 10h18l-1.5-6h-15z" />
+        <path d="M5 10v10h14V10" />
+        <path d="M9 20v-6h6v6" />
+        <path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+    </symbol>
+
+    <symbol id="sn-icon-palette" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7z" />
+        <circle cx="7.5" cy="10" r="1" />
+        <circle cx="11" cy="7" r="1" />
+        <circle cx="16" cy="9" r="1" />
+    </symbol>
+
+    <symbol id="sn-icon-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a8 8 0 0 1-2 .8l-.3 1.6h-3l-.3-1.6a8 8 0 0 1-2-.8l-1.5.6-1.5-2.6 1.2-1a8 8 0 0 1 0-2l-1.2-1 1.5-2.6 1.5.6a8 8 0 0 1 2-.8l.3-1.6h3l.3 1.6a8 8 0 0 1 2 .8l1.5-.6 1.5 2.6-1.2 1a8 8 0 0 1 0 2z" />
+    </symbol>
+
+    <symbol id="sn-icon-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M4 21c.5-5 3-7 8-7s7.5 2 8 7z" />
+    </symbol>
+
+    <symbol id="sn-icon-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.8" />
+        <path d="m16 16 5 5" />
+    </symbol>
+
+    <symbol id="sn-icon-logout" viewBox="0 0 24 24">
+        <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5" />
+        <path d="M15 16l5-4-5-4M20 12H9" />
+    </symbol>
+
+    <symbol id="sn-icon-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+    </symbol>
+
+    <symbol id="sn-icon-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-9 9" />
+        <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+    </symbol>
+
+    <symbol id="sn-icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+    </symbol>
+
+    <symbol id="sn-icon-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5z" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+    </symbol>
+
+    <symbol id="sn-icon-tag" viewBox="0 0 24 24">
+        <path d="M20 13 13 20 3 10V4h6z" />
+        <circle cx="7.5" cy="8" r="1" />
+    </symbol>
+
+    <symbol id="sn-icon-list" viewBox="0 0 24 24">
+        <path d="M9 6h12M9 12h12M9 18h12" />
+        <circle cx="4" cy="6" r=".8" />
+        <circle cx="4" cy="12" r=".8" />
+        <circle cx="4" cy="18" r=".8" />
+    </symbol>
+
+    <symbol id="sn-icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+    </symbol>
+
+    <symbol id="sn-icon-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 2.5 2.5L16 9" />
+    </symbol>
+
+    <symbol id="sn-icon-truck" viewBox="0 0 24 24">
+        <path d="M3 6h12v12H3zM15 10h4l3 4v4h-7z" />
+        <circle cx="7.5" cy="19" r="1.5" />
+        <circle cx="18.5" cy="19" r="1.5" />
+    </symbol>
+
+    <symbol id="sn-icon-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" />
+    </symbol>
+
+    <symbol id="sn-icon-return" viewBox="0 0 24 24">
+        <path d="M9 14 4 9l5-5" />
+        <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+    </symbol>
+
+</svg>
+
+<!-- =====================================================
+     ADMIN SIDEBAR
+===================================================== -->
+
+<aside class="sn-sidebar" id="adminSidebar">
 
     <!-- BRAND -->
-    <div class="admin-sidebar-brand">
-        <a asp-page="/Dashboard" class="admin-brand-link">
-            <span class="admin-brand-name">NOYA</span>
-            <span class="admin-brand-subtitle">ADMINISTRATION</span>
-        </a>
-    </div>
 
-    <!-- MAIN -->
-    <div class="sidebar-section">
+    <div class="sn-sidebar-brand">
 
-        <span class="sidebar-label">MAIN</span>
-
-        <a class="sidebar-link @(IsActive("/Dashboard") ? "active" : "")"
-           asp-page="/Dashboard">
-
-            <span class="nav-icon">
-                <i class="fa-solid fa-chart-pie"></i>
-            </span>
-
-            <span>Overview</span>
-
+        <a asp-page="/Index" class="sn-brand-link">
+            <img class="sn-admin-logo"
+                 src="/images/admin/logo/Noya Logo Adventure Animation.gif"
+                 alt="NOYA" />
         </a>
 
-    </div>
+        <span class="sn-admin-badge">ADMIN</span>
 
-    <!-- CATALOGUE -->
-    <div class="sidebar-section">
+        <button class="sn-sidebar-collapse-toggle"
+                type="button"
+                aria-label="Collapse sidebar"
+                aria-expanded="true">
 
-        <span class="sidebar-label">CATALOGUE</span>
+            <svg class="sn-icon">
+                <use href="#sn-icon-chevron"></use>
+            </svg>
 
-        <a class="sidebar-link @(IsActive("/Products") ? "active" : "")"
-           asp-page="/Products">
-
-            <span class="nav-icon">
-                <i class="fa-solid fa-box"></i>
-            </span>
-
-            <span>Products</span>
-
-        </a>
-
-        <a class="sidebar-link @(IsActive("/Categories") ? "active" : "")"
-           asp-page="/Categories">
-
-            <span class="nav-icon">
-                <i class="fa-solid fa-layer-group"></i>
-            </span>
-
-            <span>Categories</span>
-
-        </a>
-
-        <a class="sidebar-link @(IsActive("/Brands") ? "active" : "")"
-           asp-page="/Brands">
-
-            <span class="nav-icon">
-                <i class="fa-solid fa-tags"></i>
-            </span>
-
-            <span>Brands</span>
-
-        </a>
+        </button>
 
     </div>
 
-    <!-- SALES -->
-    <div class="sidebar-section">
+    <div class="sn-sidebar-scroll">
 
-        <span class="sidebar-label">SALES</span>
+        <!-- SEARCH -->
 
-        <a class="sidebar-link @(IsActive("/Orders") ? "active" : "")"
-           asp-page="/Orders">
+        <div class="sn-sidebar-search">
 
-            <span class="nav-icon">
-                <i class="fa-solid fa-receipt"></i>
-            </span>
+            <svg class="sn-icon">
+                <use href="#sn-icon-search"></use>
+            </svg>
 
-            <span>Orders</span>
+            <input type="text"
+                   id="sidebarSearch"
+                   placeholder="Search navigation..."
+                   autocomplete="off" />
 
-        </a>
+            <kbd>/</kbd>
+
+        </div>
+
+        <!-- WORKSPACE -->
+
+        <div class="sn-nav-group">
+
+            <span class="sn-nav-heading">WORKSPACE</span>
+
+            <a asp-page="/Dashboard"
+               class="sn-nav-link @(isDashboard ? "sn-nav-active" : "")">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-dashboard"></use>
+                </svg>
+
+                <span>Dashboard</span>
+
+            </a>
+
+        </div>
+
+        <!-- CATALOGUE -->
+
+        <div class="sn-nav-group">
+
+            <span class="sn-nav-heading">CATALOGUE</span>
+
+            <button type="button"
+                    class="sn-nav-link sn-nav-toggle @(catalogueActive ? "sn-nav-active" : "")"
+                    data-nav-toggle="catalogue"
+                    aria-expanded="@(catalogueActive ? "true" : "false")">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-box"></use>
+                </svg>
+
+                <span>Products</span>
+
+                <svg class="sn-icon sn-chevron">
+                    <use href="#sn-icon-chevron"></use>
+                </svg>
+
+            </button>
+
+            <div class="sn-submenu @(catalogueActive ? "sn-submenu-open" : "")"
+                 data-nav-menu="catalogue">
+
+                <a asp-page="/AddProduct"
+                   class="sn-sub-link @(isAddProduct ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-plus"></use>
+                    </svg>
+
+                    Add Product
+
+                </a>
+
+                <a href="/dashboard#products"
+                   class="sn-sub-link @(isProductForm ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-box"></use>
+                    </svg>
+
+                    All Products
+
+                </a>
+
+                <a asp-page="/Categories"
+                   class="sn-sub-link @(isCategories ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-layers"></use>
+                    </svg>
+
+                    Categories
+
+                </a>
+
+                <a asp-page="/Brands"
+                   class="sn-sub-link @(isBrands ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-tag"></use>
+                    </svg>
+
+                    Brands
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SALES -->
+
+        <div class="sn-nav-group">
+
+            <span class="sn-nav-heading">SALES</span>
+
+            <button type="button"
+                    class="sn-nav-link sn-nav-toggle @(isOrders ? "sn-nav-active" : "")"
+                    data-nav-toggle="orders"
+                    aria-expanded="@(isOrders ? "true" : "false")">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-cart"></use>
+                </svg>
+
+                <span>Orders</span>
+
+                <svg class="sn-icon sn-chevron">
+                    <use href="#sn-icon-chevron"></use>
+                </svg>
+
+            </button>
+
+            <div class="sn-submenu @(isOrders ? "sn-submenu-open" : "")"
+                 data-nav-menu="orders">
+
+                <a href="/admin/orders"
+                   class="sn-sub-link @(string.IsNullOrEmpty(activeOrderStatus) ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-list"></use>
+                    </svg>
+
+                    All Orders
+
+                </a>
+
+                <a href="/admin/orders?Status=Pending"
+                   class="sn-sub-link @(activeOrderStatus == "Pending" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-clock"></use>
+                    </svg>
+
+                    Pending Orders
+
+                </a>
+
+                <a href="/admin/orders?Status=Confirmed"
+                   class="sn-sub-link @(activeOrderStatus == "Confirmed" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-check"></use>
+                    </svg>
+
+                    Confirmed Orders
+
+                </a>
+
+                <a href="/admin/orders?Status=Processing"
+                   class="sn-sub-link @(activeOrderStatus == "Processing" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-settings"></use>
+                    </svg>
+
+                    Processing Orders
+
+                </a>
+
+                <a href="/admin/orders?Status=Shipped"
+                   class="sn-sub-link @(activeOrderStatus == "Shipped" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-truck"></use>
+                    </svg>
+
+                    Shipped Orders
+
+                </a>
+
+                <a href="/admin/orders?Status=Delivered"
+                   class="sn-sub-link @(activeOrderStatus == "Delivered" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-check"></use>
+                    </svg>
+
+                    Delivered Orders
+
+                </a>
+
+                <a href="/admin/orders?Status=Cancelled"
+                   class="sn-sub-link @(activeOrderStatus == "Cancelled" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-return"></use>
+                    </svg>
+
+                    Cancelled Orders
+
+                </a>
+
+                <a href="/admin/orders?Status=Returned"
+                   class="sn-sub-link @(activeOrderStatus == "Returned" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-return"></use>
+                    </svg>
+
+                    Returned Orders
+
+                </a>
+
+            </div>
+
+            <a href="/admin/inventory"
+               class="sn-nav-link @(isInventory ? "sn-nav-active" : "")">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-warehouse"></use>
+                </svg>
+
+                <span>Inventory</span>
+
+            </a>
+
+        </div>
+
+        <!-- CUSTOMERS -->
+
+        <div class="sn-nav-group">
+
+            <span class="sn-nav-heading">CUSTOMERS</span>
+
+            <button type="button"
+                    class="sn-nav-link sn-nav-toggle @(isCustomers ? "sn-nav-active" : "")"
+                    data-nav-toggle="customers"
+                    aria-expanded="@(isCustomers ? "true" : "false")">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-users"></use>
+                </svg>
+
+                <span>Customers</span>
+
+                <svg class="sn-icon sn-chevron">
+                    <use href="#sn-icon-chevron"></use>
+                </svg>
+
+            </button>
+
+            <div class="sn-submenu @(isCustomers ? "sn-submenu-open" : "")"
+                 data-nav-menu="customers">
+
+                <a href="/admin/customers?Tab=customers"
+                   class="sn-sub-link @((activeCustomerTab == "customers" || string.IsNullOrEmpty(activeCustomerTab)) ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-users"></use>
+                    </svg>
+
+                    All Customers
+
+                </a>
+
+                <a href="/admin/customers?Tab=groups"
+                   class="sn-sub-link @(activeCustomerTab == "groups" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-users"></use>
+                    </svg>
+
+                    Customer Groups
+
+                </a>
+
+                <a href="/admin/customers?Tab=reviews"
+                   class="sn-sub-link @(activeCustomerTab == "reviews" ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-star"></use>
+                    </svg>
+
+                    Customer Reviews
+
+                </a>
+
+            </div>
+
+            <a href="/admin/support"
+               class="sn-nav-link @(isSupport ? "sn-nav-active" : "")">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-headset"></use>
+                </svg>
+
+                <span>Support Inbox</span>
+
+            </a>
+
+        </div>
+
+        <!-- STORE -->
+
+        <div class="sn-nav-group">
+
+            <span class="sn-nav-heading">STORE</span>
+
+            <a asp-page="/Index"
+               class="sn-nav-link">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-store"></use>
+                </svg>
+
+                <span>View Store</span>
+
+                <svg class="sn-icon sn-external">
+                    <use href="#sn-icon-external"></use>
+                </svg>
+
+            </a>
+
+        </div>
+
+        <!-- PREFERENCES -->
+
+        <div class="sn-nav-group sn-theme-group">
+
+            <span class="sn-nav-heading">PREFERENCES</span>
+
+            <details class="sn-theme-details">
+
+                <summary class="sn-nav-link">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-palette"></use>
+                    </svg>
+
+                    <span>Themes</span>
+
+                    <svg class="sn-icon sn-chevron">
+                        <use href="#sn-icon-chevron"></use>
+                    </svg>
+
+                </summary>
+
+                <div class="sn-theme-options">
+
+                    <label class="sn-theme-option">
+
+                        <input type="radio"
+                               name="noyaTheme"
+                               value="default"
+                               checked />
+
+                        <span class="sn-theme-thumbnail theme-default"></span>
+
+                        <span>Default</span>
+
+                    </label>
+
+                    @foreach (var wallpaper in wallpapers)
+                    {
+                        <label class="sn-theme-option">
+
+                            <input type="radio"
+                                   name="noyaTheme"
+                                   value="@wallpaper.Url" />
+
+                            <img class="sn-theme-thumbnail"
+                                 src="@wallpaper.Url"
+                                 alt="@wallpaper.Name" />
+
+                            <span title="@wallpaper.Name">
+                                @wallpaper.Name
+                            </span>
+
+                        </label>
+                    }
+
+                </div>
+
+            </details>
+
+            <!-- ACCOUNT SETTINGS -->
+
+            <button type="button"
+                    class="sn-nav-link sn-nav-toggle @(accountActive ? "sn-nav-active" : "")"
+                    data-nav-toggle="account"
+                    aria-expanded="@(accountActive ? "true" : "false")">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-settings"></use>
+                </svg>
+
+                <span>Account Settings</span>
+
+                <svg class="sn-icon sn-chevron">
+                    <use href="#sn-icon-chevron"></use>
+                </svg>
+
+            </button>
+
+            <div class="sn-submenu @(accountActive ? "sn-submenu-open" : "")"
+                 data-nav-menu="account">
+
+                <a href="/admin/profile"
+                   class="sn-sub-link @(isProfile ? "sn-sub-link-active" : "")">
+
+                    <svg class="sn-icon">
+                        <use href="#sn-icon-user"></use>
+                    </svg>
+
+                    Admin Profile
+
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
 
-    <!-- CUSTOMER SERVICE -->
-    <div class="sidebar-section">
+    <!-- =================================================
+         ADMIN PROFILE / LOGOUT
+    ================================================== -->
 
-        <span class="sidebar-label">CUSTOMER SERVICE</span>
+    <div class="sn-sidebar-bottom">
 
-        <a class="sidebar-link @(IsActive("/Support") ? "active" : "")"
-           asp-page="/Support">
+        <div class="sn-sidebar-user">
 
-            <span class="nav-icon">
-                <i class="fa-solid fa-headset"></i>
-            </span>
-
-            <span>Support Inbox</span>
-
-        </a>
-
-    </div>
-
-    <!-- BOTTOM USER -->
-    <div class="sidebar-bottom">
-
-        <div class="sidebar-user">
-
-            <div class="user-avatar">
+            <div class="sn-avatar">
                 @initial
             </div>
 
-            <div class="user-details">
-                <strong>@fullName</strong>
-                <small>Administrator</small>
+            <div class="sn-user-info">
+
+                <strong title="@fullName">
+                    @fullName
+                </strong>
+
+                <small>
+                    <span class="sn-online-dot"></span>
+                    Administrator
+                </small>
+
             </div>
 
         </div>
@@ -142,11 +738,15 @@
               asp-page="/Dashboard"
               asp-page-handler="Logout">
 
-            <button class="logout-button" type="submit">
+            @Html.AntiForgeryToken()
 
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <button class="sn-logout-button" type="submit">
 
-                <span>Log out</span>
+                <svg class="sn-icon">
+                    <use href="#sn-icon-logout"></use>
+                </svg>
+
+                <span>Sign out</span>
 
             </button>
 

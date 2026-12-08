@@ -12,8 +12,8 @@
     --sn-muted: #85909c;
     --sn-border: #e8e8f0;
     --sn-shadow: 0 2px 8px rgba(50, 50, 93, .08), 0 2px 4px rgba(0, 0, 0, .03);
-    --sn-sidebar-width: 260px;
-    --sn-sidebar-collapsed-width: 72px;
+    --sn-sidebar-width: 232px;
+    --sn-sidebar-collapsed-width: 64px;
 }
 
 * {

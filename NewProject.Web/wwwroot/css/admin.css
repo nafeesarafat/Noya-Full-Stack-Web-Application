@@ -1895,3 +1895,521 @@ button {
     }
 }
 
+
+/* =========================================================
+   NOYA ADMIN - FINAL LAYOUT & SIDEBAR CORRECTION
+   Add this at the VERY END of admin.css
+========================================================= */
+
+/* 1. Consistent admin layout */
+
+.admin-page,
+.admin-page * {
+    box-sizing: border-box;
+}
+
+.admin-page {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #f5f6fa;
+}
+
+.admin-shell {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    padding: 15px 20px 25px;
+    background: #f5f6fa;
+}
+
+/* 2. Sidebar */
+
+.admin-sidebar {
+    position: sticky;
+    top: 15px;
+    display: flex;
+    flex: 0 0 245px;
+    flex-direction: column;
+    width: 245px;
+    min-width: 245px;
+    max-width: 245px;
+    height: calc(100vh - 30px);
+    min-height: 500px;
+    padding: 20px 12px 15px;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e7e9ed;
+    border-radius: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd0d9 transparent;
+}
+
+    .admin-sidebar::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .admin-sidebar::-webkit-scrollbar-thumb {
+        background: #cbd0d9;
+        border-radius: 10px;
+    }
+
+/* 3. Sidebar brand */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 55px;
+    margin: 0 0 25px;
+    padding: 0 10px;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.sidebar-admin-logo {
+    display: block;
+    flex: 0 0 85px;
+    width: 85px !important;
+    height: 45px !important;
+    max-width: 85px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.sidebar-brand span {
+    display: block;
+    min-width: 0;
+    color: #303743;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
+/* 4. Sidebar sections */
+
+.sidebar-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 23px;
+    padding: 0;
+}
+
+.sidebar-label {
+    display: block;
+    width: 100%;
+    margin: 0 0 9px;
+    padding: 0 10px;
+    color: #9299a5;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    text-align: left;
+    white-space: normal;
+}
+
+/* 5. Navigation links */
+
+.sidebar-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    margin: 0 0 4px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #515966;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+    .sidebar-link:hover {
+        background: #f0f2f6;
+        color: #20242c;
+    }
+
+    .sidebar-link.active {
+        background: #fff0e5;
+        color: #d77e39;
+    }
+
+/* Navigation icons */
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 22px;
+    width: 22px;
+    min-width: 22px;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1;
+    text-align: center;
+}
+
+/* Navigation arrows */
+
+.nav-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: #8b929e;
+    font-size: 17px;
+}
+
+/* 6. Submenus */
+
+.sidebar-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+    padding: 5px 0 7px 43px;
+    margin: 0;
+}
+
+    .sidebar-submenu a {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        padding: 9px 8px;
+        color: #737b87;
+        font-size: 11px;
+        line-height: 1.5;
+        text-align: left;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+        .sidebar-submenu a:hover {
+            color: #d77e39;
+            background: #f7f8fa;
+            border-radius: 6px;
+        }
+
+/* 7. Theme section and image overflow */
+
+.admin-sidebar img {
+    max-width: 100%;
+}
+
+.admin-sidebar .sidebar-section,
+.admin-sidebar .sidebar-submenu {
+    overflow-wrap: anywhere;
+}
+
+    .admin-sidebar .sidebar-submenu img {
+        display: block;
+        width: 34px;
+        height: 34px;
+        max-width: 34px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    /* Prevent long theme IDs and filenames from expanding sidebar */
+
+    .admin-sidebar .sidebar-submenu *,
+    .admin-sidebar .sidebar-section * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-sidebar .sidebar-submenu a,
+    .admin-sidebar .sidebar-submenu span {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+/* 8. Sidebar bottom profile */
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-top: auto;
+    padding: 15px 4px 0;
+    border-top: 1px solid #e7e9ed;
+    background: #ffffff;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #e7e9ed;
+    border-radius: 10px;
+    background: #f8f9fb;
+}
+
+.user-details {
+    flex: 1;
+    min-width: 0;
+}
+
+    .user-details strong {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        color: #303743;
+        font-size: 11px;
+        font-weight: 650;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .user-details small {
+        display: block;
+        margin-top: 5px;
+        color: #858b96;
+        font-size: 10px;
+    }
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 10px;
+    color: #555d69;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    font-size: 11px;
+    text-align: left;
+}
+
+    .logout-button:hover {
+        background: #fff0f0;
+        color: #dc5555;
+    }
+
+/* 9. Main content */
+
+.admin-main {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px 5px 30px;
+    background: transparent;
+    color: #20242c;
+}
+
+/* 10. Dashboard layout */
+
+.dashboard-heading,
+.admin-topbar {
+    width: 100%;
+    min-width: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.stat-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.product-panel,
+.form-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+.table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 11. Header */
+
+.admin-global-header {
+    position: relative;
+    width: auto;
+    min-width: 0;
+    margin: 10px 15px;
+}
+
+.header-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+/* 12. Medium screens */
+
+@media (max-width: 1100px) {
+
+    .admin-shell {
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .admin-sidebar {
+        flex-basis: 220px;
+        width: 220px;
+        min-width: 220px;
+        max-width: 220px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 13. Mobile screens */
+
+@media (max-width: 768px) {
+
+    .admin-shell {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        width: 100%;
+        padding: 10px;
+    }
+
+    .admin-sidebar {
+        position: relative;
+        top: auto;
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding: 16px 12px;
+        margin: 0;
+        overflow: visible;
+        border-radius: 12px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-section {
+        margin-bottom: 16px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 10px;
+    }
+
+    .admin-main {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 2px 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-topbar,
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field.full {
+        grid-column: auto;
+    }
+}
+
+/* 14. Small mobile screens */
+
+@media (max-width: 480px) {
+
+    .admin-global-header {
+        height: auto;
+        min-height: 60px;
+        margin: 5px;
+        padding: 8px 10px;
+    }
+
+    .admin-shell {
+        padding: 8px;
+    }
+
+    .admin-sidebar {
+        padding: 14px 10px;
+    }
+
+    .sidebar-link {
+        min-height: 42px;
+        font-size: 12px;
+    }
+
+    .sidebar-label {
+        font-size: 9px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        min-height: 120px;
+    }
+
+    .form-panel {
+        padding: 16px;
+    }
+
+    .product-panel {
+        padding: 13px;
+    }
+
+    .admin-footer {
+        flex-direction: column;
+    }
+}
