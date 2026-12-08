@@ -42,5 +42,10 @@ public class AuthPageModel : PageModel
             Message = "Cannot connect to the API. Check that the backend is running.";
             return false;
         }
+        catch (TaskCanceledException)
+        {
+            Message = "The request timed out. Please try again.";
+            return false;
+        }
     }
 }

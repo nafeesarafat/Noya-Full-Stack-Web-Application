@@ -1,0 +1,302 @@
+﻿
+/* =========================================
+   NOYA CUSTOMER SUPPORT WIDGET
+========================================= */
+
+.noya-chat-widget {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    z-index: 99999;
+    font-family: inherit;
+}
+
+.noya-chat-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 55px;
+    padding: 0 23px;
+    color: #fff;
+    background: #06458f;
+    border: 0;
+    border-radius: 40px;
+    box-shadow: 0 8px 25px rgba(0,40,100,.25);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .noya-chat-trigger:hover {
+        background: #033873;
+    }
+
+    .noya-chat-trigger i {
+        width: 21px;
+        height: 21px;
+    }
+
+.noya-chat-badge {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    min-width: 21px;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    color: #fff;
+    background: #e53935;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+    .noya-chat-badge[hidden],
+    .noya-chat-panel[hidden] {
+        display: none !important;
+    }
+
+/* PANEL */
+
+.noya-chat-panel {
+    position: absolute;
+    right: 0;
+    bottom: 70px;
+    width: 365px;
+    max-width: calc(100vw - 30px);
+    max-height: min(650px, 80vh);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e6eaf0;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.18);
+    animation: noyaChatOpen .2s ease;
+}
+
+@keyframes noyaChatOpen {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.noya-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    color: #fff;
+    background: linear-gradient(120deg,#4389ce,#06458f);
+}
+
+.noya-chat-avatar {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.17);
+    border-radius: 50%;
+}
+
+.noya-chat-header h3 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 15px;
+}
+
+.noya-chat-header p {
+    margin: 0;
+    color: rgba(255,255,255,.8);
+    font-size: 11px;
+}
+
+.noya-chat-header button {
+    margin-left: auto;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* BODY */
+
+.noya-chat-content {
+    padding: 18px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.noya-chat-welcome {
+    margin-bottom: 17px;
+}
+
+    .noya-chat-welcome h4 {
+        margin: 0 0 6px;
+        color: #18263b;
+        font-size: 14px;
+    }
+
+    .noya-chat-welcome p {
+        margin: 0;
+        color: #778397;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+/* FORM */
+
+.noya-chat-content form {
+    display: grid;
+    gap: 10px;
+}
+
+.noya-chat-content input,
+.noya-chat-content textarea {
+    width: 100%;
+    padding: 11px 12px;
+    color: #222;
+    background: #fff;
+    border: 1px solid #e2e7ed;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 12px;
+}
+
+    .noya-chat-content input:focus,
+    .noya-chat-content textarea:focus {
+        border-color: #4389ce;
+        box-shadow: 0 0 0 3px rgba(67,137,206,.1);
+    }
+
+.noya-chat-content textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.noya-chat-content form button {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+    background: #06458f;
+    border: 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .noya-chat-content form button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+#noyaSupportStatus {
+    margin: 0;
+    color: #18743a;
+    font-size: 11px;
+}
+
+/* MESSAGE HISTORY */
+
+.noya-chat-messages {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.noya-chat-ticket {
+    padding: 13px;
+    background: #f7f9fc;
+    border: 1px solid #e8edf4;
+    border-radius: 10px;
+}
+
+    .noya-chat-ticket strong {
+        color: #18263b;
+        font-size: 12px;
+    }
+
+    .noya-chat-ticket p {
+        color: #5f6c7d;
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .noya-chat-ticket small {
+        color: #8a94a3;
+        font-size: 10px;
+    }
+
+.noya-chat-reply {
+    margin-top: 12px;
+    padding: 12px;
+    background: #eaf7ee;
+    border: 1px solid #d4edda;
+    border-radius: 8px;
+}
+
+    .noya-chat-reply strong {
+        color: #18743a;
+    }
+
+    .noya-chat-reply p {
+        margin-bottom: 0;
+        color: #315b3c;
+    }
+
+.noya-chat-empty {
+    color: #8994a5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.noya-chat-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 18px;
+    color: #8994a5;
+    border-top: 1px solid #edf0f5;
+    font-size: 11px;
+}
+
+    .noya-chat-footer i {
+        width: 15px;
+        height: 15px;
+    }
+
+@media(max-width:576px) {
+
+    .noya-chat-widget {
+        right: 15px;
+        bottom: 18px;
+    }
+
+    .noya-chat-panel {
+        width: calc(100vw - 30px);
+        max-height: 75vh;
+        bottom: 65px;
+    }
+}

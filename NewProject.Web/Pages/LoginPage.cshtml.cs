@@ -1,3 +1,4 @@
+﻿using System.Net;
 using Microsoft.AspNetCore.Mvc;
 using NewProject.UI.Services;
 
@@ -16,7 +17,7 @@ public class LoginPageModel : AuthPageModel
     [BindProperty]
     public string Password { get; set; } = "";
 
-    public async Task<IActionResult> OnPostAsync()  
+    public async Task<IActionResult> OnPostAsync() 
     {
         try
         {
@@ -24,11 +25,18 @@ public class LoginPageModel : AuthPageModel
                 "api/login/login",
                 new { Email, Password });
 
-            Message = result.Message;
+            Message = !string.IsNullOrWhiteSpace(result.Message)
+                ? result.Message
+                : (!result.Success
+                    ? "Invalid email or password. Please try again."
+                    : null);
 
             if (!result.Success ||
                 string.IsNullOrWhiteSpace(result.Token))
             {
+                if (string.IsNullOrWhiteSpace(Message))
+                    Message = "Invalid email or password. Please try again.";
+
                 return Page();
             }
 
@@ -77,11 +85,23 @@ public class LoginPageModel : AuthPageModel
 
             return RedirectToPage("/Index");
         }
+        catch (HttpRequestException ex) when (
+            ex.StatusCode is HttpStatusCode.BadRequest
+                or HttpStatusCode.Unauthorized
+                or HttpStatusCode.Forbidden
+                or HttpStatusCode.UnprocessableEntity)
+        {
+            Message = "Invalid email or password. Please check your credentials.";
+            return Page();
+        }
         catch (HttpRequestException)
         {
-            Message =
-                "Cannot connect to the API. Check that the backend is running.";
-
+            Message = "Cannot connect to the API. Check that the backend is running.";
+            return Page();
+        }
+        catch (TaskCanceledException)
+        {
+            Message = "The login request timed out. Please try again.";
             return Page();
         }
 

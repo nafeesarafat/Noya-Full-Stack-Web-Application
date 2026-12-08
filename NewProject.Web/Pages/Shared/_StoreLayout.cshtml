@@ -1,4 +1,4 @@
-@using Microsoft.AspNetCore.Http
+﻿@using Microsoft.AspNetCore.Http
 @using NewProject.UI.Models
 @inject NewProject.UI.Services.ShoppingApiClient ShoppingApi
 @inject IConfiguration Configuration
@@ -91,6 +91,7 @@
     <link rel="stylesheet" href="~/css/store-tarzan.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/noya-story.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/store-gaming.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth-login.css" asp-append-version="true" />
 
 
     <!-- Customer Pages CSS -->
@@ -100,10 +101,16 @@
     <link rel="stylesheet" href="~/css/store-order-details.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/store-contact.css" asp-append-version="true" />
 
+    <!-- Dark Mode (must stay LAST so it overrides the light styles above) -->
+    <link rel="stylesheet" href="~/css/store-dark-mode.css" asp-append-version="true" />
+
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body class="store-body">
+
+    <!-- Dark Mode: applies saved theme before first paint, then wires the toggle -->
+    <script src="~/js/store-dark-mode.js" asp-append-version="true"></script>
 
     <!-- HEADER -->
     <header class="store-header">
@@ -226,140 +233,153 @@
             <div class="header-actions">
 
                 @if (isCustomer)
-                {
-                    <!-- CUSTOMER ACCOUNT -->
-                    <details class="profile-menu-wrapper">
-
-                        <summary class="icon-action profile-menu-trigger"
-                                 title="My Account"
-                                 aria-label="My Account">
-
-                            @if (!string.IsNullOrWhiteSpace(profileImageUrl))
-                            {
-                                <img src="@profileImageUrl"
-                                     alt="Profile"
-                                     class="navbar-profile-avatar" />
-                            }
-                            else
-                            {
-                                <i data-lucide="user-round"></i>
-                            }
-
-                        </summary>
-
-                        <div class="profile-menu">
-
-                            <a asp-page="/Account" class="profile-menu-link">
-                                <i data-lucide="user-round"></i>
-                                <span>My Profile</span>
-                            </a>
-
-                            <a asp-page="/MyOrders" class="profile-menu-link">
-                                <i data-lucide="package"></i>
-                                <span>My Orders</span>
-                            </a>
-
-                            <a asp-page="/Cart" class="profile-menu-link">
-                                <i data-lucide="shopping-cart"></i>
-                                <span>My Cart</span>
-                            </a>
-
-                            <a asp-page="/MySupport" class="profile-menu-link">
-                                <i data-lucide="headset"></i>
-                                <span>My Support</span>
-                            </a>
-
-                            <form method="post"
-                                  asp-page="/Index"
-                                  asp-page-handler="Logout">
-
-                                <button type="submit"
-                                        class="profile-menu-link logout-link">
-
-                                    <i data-lucide="log-out"></i>
-                                    <span>Logout</span>
-
-                                </button>
-
-                            </form>
-
-                        </div>
-
-                    </details>
-
-                    @if (!string.IsNullOrWhiteSpace(userName))
                     {
-                        <span class="account-name">@userName</span>
+                        <!-- CUSTOMER ACCOUNT -->
+                        <details class="profile-menu-wrapper">
+
+                            <summary class="icon-action profile-menu-trigger"
+                            title="My Account"
+                            aria-label="My Account">
+
+                                @if (!string.IsNullOrWhiteSpace(profileImageUrl))
+                                {
+                                    <img src="@profileImageUrl"
+                                    alt="Profile"
+                                    class="navbar-profile-avatar" />
+                                }
+                                else
+                                {
+                                    <i data-lucide="user-round"></i>
+                                }
+
+                            </summary>
+
+                            <div class="profile-menu">
+
+                                <a asp-page="/Account" class="profile-menu-link">
+                                    <i data-lucide="user-round"></i>
+                                    <span>My Profile</span>
+                                </a>
+
+                                <a asp-page="/MyOrders" class="profile-menu-link">
+                                    <i data-lucide="package"></i>
+                                    <span>My Orders</span>
+                                </a>
+
+                                <a asp-page="/Cart" class="profile-menu-link">
+                                    <i data-lucide="shopping-cart"></i>
+                                    <span>My Cart</span>
+                                </a>
+
+                                <a asp-page="/MySupport" class="profile-menu-link">
+                                    <i data-lucide="headset"></i>
+                                    <span>My Support</span>
+                                </a>
+
+                                <form method="post"
+                                asp-page="/Index"
+                                asp-page-handler="Logout">
+
+                                    <button type="submit"
+                                    class="profile-menu-link logout-link">
+
+                                        <i data-lucide="log-out"></i>
+                                        <span>Logout</span>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </details>
+
+                        @if (!string.IsNullOrWhiteSpace(userName))
+                        {
+                            <span class="account-name">@userName</span>
+                        }
                     }
-                }
-                else if (isAdmin)
-                {
-                    <!-- ADMIN ACCOUNT -->
-                    <details class="profile-menu-wrapper">
-
-                        <summary class="icon-action profile-menu-trigger"
-                                 title="My Account"
-                                 aria-label="My Account">
-
-                            @if (!string.IsNullOrWhiteSpace(profileImageUrl))
-                            {
-                                <img src="@profileImageUrl"
-                                     alt="Profile"
-                                     class="navbar-profile-avatar" />
-                            }
-                            else
-                            {
-                                <i data-lucide="user-round"></i>
-                            }
-
-                        </summary>
-
-                        <div class="profile-menu">
-
-                            <a asp-page="/Dashboard" class="profile-menu-link">
-                                <i data-lucide="layout-dashboard"></i>
-                                <span>My Dashboard</span>
-                            </a>
-
-                            <form method="post"
-                                  asp-page="/Index"
-                                  asp-page-handler="Logout">
-
-                                <button type="submit"
-                                        class="profile-menu-link logout-link">
-
-                                    <i data-lucide="log-out"></i>
-                                    <span>Logout</span>
-
-                                </button>
-
-                            </form>
-
-                        </div>
-
-                    </details>
-
-                    @if (!string.IsNullOrWhiteSpace(userName))
+                    else if (isAdmin)
                     {
-                        <span class="account-name">@userName</span>
+                        <!-- ADMIN ACCOUNT -->
+                        <details class="profile-menu-wrapper">
+
+                            <summary class="icon-action profile-menu-trigger"
+                            title="My Account"
+                            aria-label="My Account">
+
+                                @if (!string.IsNullOrWhiteSpace(profileImageUrl))
+                                {
+                                    <img src="@profileImageUrl"
+                                    alt="Profile"
+                                    class="navbar-profile-avatar" />
+                                }
+                                else
+                                {
+                                    <i data-lucide="user-round"></i>
+                                }
+
+                            </summary>
+
+                            <div class="profile-menu">
+
+                                <a asp-page="/Dashboard" class="profile-menu-link">
+                                    <i data-lucide="layout-dashboard"></i>
+                                    <span>My Dashboard</span>
+                                </a>
+
+                                <form method="post"
+                                asp-page="/Index"
+                                asp-page-handler="Logout">
+
+                                    <button type="submit"
+                                    class="profile-menu-link logout-link">
+
+                                        <i data-lucide="log-out"></i>
+                                        <span>Logout</span>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </details>
+
+                        @if (!string.IsNullOrWhiteSpace(userName))
+                        {
+                            <span class="account-name">@userName</span>
+                        }
                     }
-                }
-                else
-                {
-                    <!-- GUEST LOGIN -->
-                    <a asp-page="/LoginPage"
-                       class="login-monkey-link"
-                       title="Login">
+                    else
+                    {
+                        <!-- GUEST LOGIN -->
+                        <button type="button"
+                        class="login-monkey-link"
+                        id="openLoginPopup"
+                        title="Login"
+                        aria-label="Open login popup">
 
-                        <img src="~/images/Animated Monkey King Jump Sequence-2.gif"
-                             asp-append-version="true"
-                             alt="Login"
-                             class="login-monkey" />
+                            <img src="~/images/Animated Monkey King Jump Sequence-2.gif"
+                            asp-append-version="true"
+                            alt="Login"
+                            class="login-monkey" />
 
-                        <span>Login</span>
+                            <span>Login</span>
 
-                    </a>
-                }
+                        </button>
+                    }
+
+                <!-- DARK MODE TOGGLE -->
+                <button type="button"
+                        id="storeThemeToggle"
+                        class="icon-action theme-toggle"
+                        title="Switch to dark mode"
+                        aria-label="Switch to dark mode">
+
+                    <i data-lucide="moon"></i>
+
+                </button>
 
                 <!-- CART -->
                 <a asp-page="/Cart"
@@ -494,11 +514,159 @@
 
     </footer>
 
+
+
+    <!-- =========================================
+     NOYA HOME LOGIN POPUP
+========================================= -->
+
+    <div class="home-login-modal"
+         id="homeLoginModal"
+         hidden
+         aria-hidden="true">
+
+        <div class="home-login-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="popupLoginTitle">
+
+            <!-- CLOSE BUTTON -->
+            <button type="button"
+                    class="home-login-close"
+                    id="closeLoginPopup"
+                    aria-label="Close login popup">
+
+                &times;
+
+            </button>
+
+            <!-- EXISTING BLUE LOGIN DESIGN -->
+            <div class="auth-card">
+
+                <div class="auth-heading">
+
+                    <h1 id="popupLoginTitle">
+                        Welcome Back
+                    </h1>
+
+                    <p>
+                        Sign in to your NOYA account and continue
+                        shopping with confidence.
+                    </p>
+
+                </div>
+
+                <div id="popupLoginError"
+                     class="auth-message auth-error"
+                     role="alert"
+                     hidden></div>
+
+                <!-- LOGIN FORM -->
+                <form method="post"
+                      asp-page="/LoginPage"
+                      id="popupLoginForm"
+                      class="auth-form">
+
+                    <div class="auth-field-group">
+
+                        <label for="popupEmail">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="popupEmail"
+                               name="Email"
+                               class="auth-field"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required />
+
+                    </div>
+
+                    <div class="auth-field-group">
+
+                        <label for="popupPassword">
+                            Password
+                        </label>
+
+                        <div class="auth-password">
+
+                            <input type="password"
+                                   id="popupPassword"
+                                   name="Password"
+                                   class="auth-field"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required />
+
+                            <button type="button"
+                                    class="auth-toggle"
+                                    data-target="popupPassword">
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="auth-options">
+
+                        <label>
+
+                            <input type="checkbox"
+                                   name="RememberMe"
+                                   value="true" />
+
+                            Remember me
+
+                        </label>
+
+                        <a asp-page="/VerifyPassword">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+                    <button type="submit"
+                            id="popupLoginSubmit"
+                            class="auth-button">
+
+                        Sign In
+
+                    </button>
+
+                </form>
+
+                <!-- REGISTER LINK -->
+                <div class="auth-footer">
+
+                    New to NOYA?
+
+                    <a asp-page="/RegistrationPage"
+                       class="auth-link">
+
+                        Create an account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
     <!-- PAGE SCRIPTS -->
     @await RenderSectionAsync("Scripts", required: false)
 
     <!-- LUCIDE ICONS -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="~/js/home-login-popup.js"
+        asp-append-version="true"></script>
 
     <script>
             document.addEventListener("DOMContentLoaded", function () {

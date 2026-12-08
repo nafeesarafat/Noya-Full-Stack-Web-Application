@@ -4,25 +4,34 @@
 @{
     ViewData["Title"] = "Create Account";
     Layout = "_AuthLayout";
+
     var maxDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
 }
 
-<div class="auth-card">
+<div class="auth-card registration-card">
 
+    <!-- BACK BUTTON -->
     <a asp-page="/LoginPage"
        class="auth-back"
        aria-label="Back to login">
+
         &#8249;
+
     </a>
 
+    <!-- HEADING -->
     <div class="auth-heading">
+
         <h1>Create Account</h1>
+
         <p>
             Join NOYA today and enjoy a seamless
             shopping experience.
         </p>
+
     </div>
 
+    <!-- ERROR MESSAGE -->
     @if (!string.IsNullOrEmpty(Model.Message))
     {
         <div class="auth-message auth-error" role="alert">
@@ -30,17 +39,23 @@
         </div>
     }
 
-    <div asp-validation-summary="All"
+    <div asp-validation-summary="ModelOnly"
          class="validation-summary-errors">
     </div>
 
+    <!-- REGISTRATION FORM -->
     <form method="post"
           enctype="multipart/form-data"
           class="auth-form">
 
+        @Html.AntiForgeryToken()
+
         <!-- FULL NAME -->
         <div class="auth-field-group">
-            <label asp-for="FullName">Full Name</label>
+
+            <label asp-for="FullName">
+                Full Name
+            </label>
 
             <input asp-for="FullName"
                    class="auth-field"
@@ -50,11 +65,15 @@
                    required />
 
             <span asp-validation-for="FullName"></span>
+
         </div>
 
         <!-- EMAIL -->
         <div class="auth-field-group">
-            <label asp-for="Email">Email Address</label>
+
+            <label asp-for="Email">
+                Email Address
+            </label>
 
             <input asp-for="Email"
                    type="email"
@@ -64,12 +83,15 @@
                    required />
 
             <span asp-validation-for="Email"></span>
+
         </div>
 
         <!-- PHONE -->
         <div class="auth-field-group">
+
             <label asp-for="PhoneNumber">
-                Phone Number <span>(Optional)</span>
+                Phone Number
+                <span>(Optional)</span>
             </label>
 
             <input asp-for="PhoneNumber"
@@ -80,12 +102,15 @@
                    maxlength="20" />
 
             <span asp-validation-for="PhoneNumber"></span>
+
         </div>
 
         <!-- DATE OF BIRTH -->
         <div class="auth-field-group">
+
             <label asp-for="DateOfBirth">
-                Date of Birth <span>(Optional)</span>
+                Date of Birth
+                <span>(Optional)</span>
             </label>
 
             <input asp-for="DateOfBirth"
@@ -94,29 +119,44 @@
                    max="@maxDate" />
 
             <span asp-validation-for="DateOfBirth"></span>
+
         </div>
 
         <!-- GENDER -->
         <div class="auth-gender">
-            <label asp-for="Gender">Gender</label>
+
+            <label asp-for="Gender">
+                Gender
+            </label>
 
             <select asp-for="Gender"
                     class="auth-field"
                     required>
 
-                <option value="">Select your gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
+                <option value="">
+                    Select your gender
+                </option>
+
+                <option value="Male">
+                    Male
+                </option>
+
+                <option value="Female">
+                    Female
+                </option>
 
             </select>
 
             <span asp-validation-for="Gender"></span>
+
         </div>
 
         <!-- PROFILE IMAGE -->
         <div class="auth-field-group">
+
             <label asp-for="ProfileImage">
-                Profile Picture <span>(Optional)</span>
+                Profile Picture
+                <span>(Optional)</span>
             </label>
 
             <input asp-for="ProfileImage"
@@ -125,11 +165,15 @@
                    accept="image/jpeg,image/png,image/webp" />
 
             <span asp-validation-for="ProfileImage"></span>
+
         </div>
 
         <!-- PASSWORD -->
         <div class="auth-field-group">
-            <label asp-for="Password">Password</label>
+
+            <label asp-for="Password">
+                Password
+            </label>
 
             <div class="auth-password">
 
@@ -146,47 +190,53 @@
                 <button type="button"
                         class="auth-toggle"
                         data-target="registerPassword">
+
                     Show
+
                 </button>
 
             </div>
 
             <span asp-validation-for="Password"></span>
+
         </div>
 
         <!-- SUBMIT -->
-        <button type="submit" class="auth-button">
+        <button type="submit"
+                class="auth-button">
+
             Create Account
+
         </button>
 
     </form>
 
+    <!-- FOOTER -->
     <div class="auth-footer">
+
         Already have an account?
-        <a asp-page="/LoginPage" class="auth-link">
+
+        <a asp-page="/LoginPage"
+           class="auth-link">
+
             Sign In
+
         </a>
+
     </div>
 
 </div>
 
+@section Styles {
+
+    <link rel="stylesheet"
+          href="~/css/auth-registration.css"
+          asp-append-version="true" />
+
+}
+
 @section Scripts {
+
     <partial name="_ValidationScriptsPartial" />
 
-    <script>
-        document.querySelectorAll(".auth-toggle").forEach(button => {
-            button.addEventListener("click", function () {
-                const password = document.getElementById(
-                    this.dataset.target
-                );
-
-                if (!password) return;
-
-                const showPassword = password.type === "password";
-
-                password.type = showPassword ? "text" : "password";
-                this.textContent = showPassword ? "Hide" : "Show";
-            });
-        });
-    </script>
 }

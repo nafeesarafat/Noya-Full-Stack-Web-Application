@@ -1,0 +1,1305 @@
+﻿
+/* =====================================================================
+   NOYA CUSTOMER DARK MODE
+   File: wwwroot/css/store-dark-mode.css
+
+   HOW IT WORKS
+   - The existing store-dark-mode.js toggles  body.noya-dark-mode.
+     Every rule below is scoped under that class, so Light Mode is
+     never touched.
+   - Section 1 defines design tokens (--dm-*). Every component rule
+     below uses those tokens, so the palette lives in ONE place.
+   - Rules are component-specific. There are no global
+     span / p / a / button / div colour overrides.
+   - Page backgrounds, cards and inputs are restyled together, so
+     light text is never placed on a light surface.
+   - !important is kept only where an existing light-mode rule itself
+     uses !important (header profile menu, login-monkey button).
+
+   LOAD ORDER
+   This file must be linked AFTER every other store stylesheet
+   (see _StoreLayout.cshtml: after store-contact.css).
+
+   SECTIONS
+    1. Tokens
+    2. Page surfaces and text
+    3. Header, navigation, dropdowns, search
+    4. Buttons
+    5. Form controls
+    6. Product, category, brand and gaming cards
+    7. Listing pages (products, categories, brands, search)
+    8. Product details and reviews
+    9. Cart and checkout
+   10. Orders (list, table, details)
+   11. Account and profile
+   12. Support (My Support page + support widgets)
+   13. Contact page
+   14. Footer and mobile navigation
+   15. Theme toggle button and transitions
+===================================================================== */
+
+
+/* =====================================================================
+   1. TOKENS
+===================================================================== */
+
+body.noya-dark-mode {
+    color-scheme: dark;
+    /* Surfaces */
+    --dm-bg: #0b0b0b;
+    --dm-bg-2: #121212;
+    --dm-card: #181818;
+    --dm-elevated: #202020;
+    --dm-input: #141414;
+    /* Text */
+    --dm-text: #f5f5f5;
+    --dm-text-2: #b0b0b0;
+    --dm-muted: #858585;
+    /* Lines */
+    --dm-border: #303030;
+    --dm-border-strong: #3d3d3d;
+    /* NOYA brand accent (same purple as light mode: --purple #6848ff) */
+    --dm-accent: #6848ff;
+    --dm-accent-hover: #7b5fff;
+    --dm-accent-text: #a99bff;
+    --dm-accent-soft: rgba(104, 72, 255, .18);
+    /* Account / product green used by the light theme (#159b66 family) */
+    --dm-green: #34d399;
+    --dm-green-soft: rgba(52, 211, 153, .14);
+    /* Status colours */
+    --dm-red: #ff8f8f;
+    --dm-red-soft: rgba(255, 99, 99, .13);
+    --dm-amber: #f5c15a;
+    --dm-amber-soft: rgba(245, 185, 66, .14);
+    --dm-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+    /* Bridge: existing light-theme variables, re-pointed for dark.
+       (--muted is intentionally NOT redefined: store-about.css uses
+       its own --muted, which must stay untouched.) */
+    --text: var(--dm-text);
+    --border: var(--dm-border);
+    --surface: var(--dm-card);
+    --soft-bg: var(--dm-bg-2);
+    --purple-light: var(--dm-accent-soft);
+    --shadow: var(--dm-shadow);
+    /* Bridge: variables defined in store-order-details.css */
+    --noya-primary: #3aa07a;
+    --noya-primary-hover: #4bb58d;
+    --noya-text: var(--dm-text);
+    --noya-muted: var(--dm-text-2);
+    --noya-border: var(--dm-border);
+    --noya-surface: var(--dm-card);
+    --noya-background: var(--dm-bg);
+    --noya-soft: var(--dm-elevated);
+}
+
+
+/* =====================================================================
+   2. PAGE SURFACES AND TEXT
+===================================================================== */
+
+body.store-body.noya-dark-mode {
+    background: var(--dm-bg);
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode main {
+    background: var(--dm-bg);
+    color: var(--dm-text);
+}
+
+/* Page wrappers that carry their own light background */
+body.noya-dark-mode .shopping-shell,
+body.noya-dark-mode .account-page,
+body.noya-dark-mode .my-orders-page,
+body.noya-dark-mode .category-page,
+body.noya-dark-mode .products-section,
+body.noya-dark-mode .brands-section,
+body.noya-dark-mode .category-section {
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
+}
+
+/* Headings and section titles that use a hard-coded dark colour */
+body.noya-dark-mode .section-heading h2,
+body.noya-dark-mode .shopping-title-row h1,
+body.noya-dark-mode .shopping-heading h1,
+body.noya-dark-mode .account-heading h1,
+body.noya-dark-mode .orders-heading-content h1,
+body.noya-dark-mode .category-page-heading h1,
+body.noya-dark-mode .category-page-heading h2,
+body.noya-dark-mode .empty-products h3 {
+    color: var(--dm-text);
+}
+
+/* Secondary descriptive text */
+body.noya-dark-mode .section-heading p,
+body.noya-dark-mode .category-page-heading p,
+body.noya-dark-mode .account-heading p,
+body.noya-dark-mode .empty-products p,
+body.noya-dark-mode .shopping-heading p {
+    color: var(--dm-text-2);
+}
+
+/* Breadcrumbs */
+body.noya-dark-mode .shopping-breadcrumb,
+body.noya-dark-mode .orders-breadcrumb {
+    color: var(--dm-text-2);
+}
+
+    body.noya-dark-mode .shopping-breadcrumb a:hover,
+    body.noya-dark-mode .orders-breadcrumb a:hover {
+        color: var(--dm-accent-text);
+    }
+
+    body.noya-dark-mode .orders-breadcrumb span {
+        color: var(--dm-text);
+    }
+
+body.noya-dark-mode .shopping-eyebrow,
+body.noya-dark-mode .category-eyebrow {
+    color: var(--dm-accent-text);
+}
+
+body.noya-dark-mode .account-heading .shopping-eyebrow {
+    color: var(--dm-green);
+}
+
+/* Empty state */
+body.noya-dark-mode .empty-products {
+    color: var(--dm-text-2);
+}
+
+/* Alerts (generic store alerts) */
+body.noya-dark-mode .store-alert,
+body.noya-dark-mode .shopping-alert,
+body.noya-dark-mode .error-notice,
+body.noya-dark-mode .orders-alert,
+body.noya-dark-mode .customer-order-error,
+body.noya-dark-mode .account-page .shopping-alert {
+    color: var(--dm-red);
+    background: var(--dm-red-soft);
+    border-color: rgba(255, 99, 99, .3);
+}
+
+body.noya-dark-mode .shopping-success,
+body.noya-dark-mode .success-notice,
+body.noya-dark-mode .account-page .shopping-success {
+    color: #6ee7a8;
+    background: var(--dm-green-soft);
+    border-color: rgba(52, 211, 153, .3);
+}
+
+
+/* =====================================================================
+   3. HEADER, NAVIGATION, DROPDOWNS, SEARCH
+   (Existing, approved look preserved. !important is kept here only
+   because store-header.css itself uses !important for the profile
+   menu.)
+===================================================================== */
+
+body.noya-dark-mode .store-header {
+    background: rgba(12, 12, 12, .97) !important;
+    border-bottom: 1px solid #262626;
+}
+
+body.noya-dark-mode .nav-link {
+    color: #ededed !important;
+}
+
+    body.noya-dark-mode .nav-link:hover {
+        color: #fff !important;
+        background: #252525 !important;
+    }
+
+    body.noya-dark-mode .nav-link.active {
+        background: #f1f1f1 !important;
+        color: #111 !important;
+    }
+
+body.noya-dark-mode .account-name,
+body.noya-dark-mode .login-monkey-link {
+    color: var(--dm-text);
+}
+
+/* Header icon buttons */
+body.noya-dark-mode .icon-action {
+    background: #191919;
+    color: #fff;
+    border-color: #383838;
+}
+
+    body.noya-dark-mode .icon-action:hover {
+        background: #292929;
+        color: #fff;
+    }
+
+/* Dropdowns */
+body.noya-dark-mode .nav-dropdown-menu,
+body.noya-dark-mode .profile-menu,
+body.noya-dark-mode .header-actions .profile-menu {
+    background: #171717 !important;
+    border-color: #333 !important;
+}
+
+body.noya-dark-mode .dropdown-item,
+body.noya-dark-mode .profile-menu-link,
+body.noya-dark-mode .header-actions .profile-menu-link {
+    color: #eee !important;
+}
+
+    body.noya-dark-mode .dropdown-item:hover,
+    body.noya-dark-mode .profile-menu-link:hover,
+    body.noya-dark-mode .header-actions .profile-menu-link:hover {
+        background: #303030 !important;
+        color: #fff !important;
+    }
+
+body.noya-dark-mode .dropdown-all {
+    border-bottom-color: #333;
+}
+
+body.noya-dark-mode .header-actions .profile-menu .logout-link {
+    color: #ff8f8f !important;
+}
+
+    body.noya-dark-mode .header-actions .profile-menu .logout-link:hover {
+        background: rgba(255, 99, 99, .14) !important;
+        color: #ffb0b0 !important;
+    }
+
+/* Header search */
+body.noya-dark-mode .header-search {
+    background: #202020;
+}
+
+    body.noya-dark-mode .header-search input {
+        background: transparent;
+        color: #fff;
+    }
+
+        body.noya-dark-mode .header-search input::placeholder {
+            color: #999;
+        }
+
+    body.noya-dark-mode .header-search svg,
+    body.noya-dark-mode .header-search button {
+        color: #ddd;
+    }
+
+
+/* =====================================================================
+   4. BUTTONS
+===================================================================== */
+
+/* ---- Primary button (Shop Now, empty-state CTAs, promo banners) ----
+   ROOT CAUSE FIXED: the old dark rule  body.noya-dark-mode a { color }
+   (specificity 0,1,2) beat  .primary-button { color }  (0,1,0), so the
+   WHITE button got light-grey text/icon. The hover rule did the same
+   with #8fc5ff. These rules restore dark text on the white pill and
+   add an accessible hover and focus state. Layout, href and the light
+   sweep animation are untouched. */
+
+body.noya-dark-mode .primary-button {
+    background: #f5f5f5;
+    color: #0b0b0b;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .35);
+}
+
+    body.noya-dark-mode .primary-button:hover {
+        background: #ffffff;
+        color: #0b0b0b;
+        box-shadow: 0 10px 28px rgba(104, 72, 255, .35);
+    }
+
+    body.noya-dark-mode .primary-button:focus-visible {
+        outline: 2px solid var(--dm-accent-text);
+        outline-offset: 3px;
+    }
+
+    body.noya-dark-mode .primary-button i,
+    body.noya-dark-mode .primary-button svg {
+        color: #0b0b0b;
+    }
+
+/* "View all" pills */
+body.noya-dark-mode .view-all-link {
+    background: var(--dm-elevated);
+    color: var(--dm-text);
+    border: 1px solid var(--dm-border);
+}
+
+    body.noya-dark-mode .view-all-link:hover {
+        background: var(--dm-accent-soft);
+        color: var(--dm-accent-text);
+        border-color: var(--dm-accent);
+    }
+
+/* Add to cart (colours kept; only text colour made explicit) */
+body.noya-dark-mode .add-cart-button {
+    color: #fff;
+}
+
+/* Product "details" link: green outline pill */
+body.noya-dark-mode .product-details-link {
+    background: transparent;
+    color: var(--dm-green);
+    border-color: var(--dm-green);
+}
+
+    body.noya-dark-mode .product-details-link:hover {
+        background: var(--dm-green);
+        color: #04140d;
+    }
+
+/* Wishlist heart */
+body.noya-dark-mode .wishlist-button {
+    background: rgba(24, 24, 24, .85);
+    color: #f5f5f5;
+}
+
+    body.noya-dark-mode .wishlist-button:hover {
+        color: #ff6b94;
+    }
+
+/* Secondary / ghost buttons used on cart, orders, password */
+body.noya-dark-mode .continue-shopping,
+body.noya-dark-mode .password-content .secondary-button,
+body.noya-dark-mode .order-back-button,
+body.noya-dark-mode .order-view-btn {
+    background: var(--dm-elevated);
+    color: var(--dm-text);
+    border: 1px solid var(--dm-border-strong);
+}
+
+    body.noya-dark-mode .continue-shopping:hover,
+    body.noya-dark-mode .password-content .secondary-button:hover,
+    body.noya-dark-mode .order-back-button:hover,
+    body.noya-dark-mode .order-view-btn:hover {
+        background: var(--dm-accent-soft);
+        color: var(--dm-accent-text);
+        border-color: var(--dm-accent);
+    }
+
+
+/* =====================================================================
+   5. FORM CONTROLS
+   Scoped to real component classes (not bare input/textarea), so the
+   login popup (.auth-field) and the header search keep their own look.
+===================================================================== */
+
+body.noya-dark-mode .contact-input,
+body.noya-dark-mode .account-field input,
+body.noya-dark-mode .account-field select,
+body.noya-dark-mode .account-field textarea,
+body.noya-dark-mode .account-content .account-form .account-field select.account-gender-select,
+body.noya-dark-mode .checkout-field input,
+body.noya-dark-mode .checkout-field select,
+body.noya-dark-mode .checkout-field textarea,
+body.noya-dark-mode .cart-quantity-form input,
+body.noya-dark-mode .product-filters input,
+body.noya-dark-mode .product-filters select,
+body.noya-dark-mode .noya-review-form-card textarea,
+body.noya-dark-mode .noya-review-form-card select,
+body.noya-dark-mode .noya-review-form-card input[type="text"] {
+    background-color: var(--dm-input);
+    color: var(--dm-text);
+    border-color: var(--dm-border-strong);
+}
+
+    body.noya-dark-mode .contact-input::placeholder,
+    body.noya-dark-mode .account-field input::placeholder,
+    body.noya-dark-mode .account-field textarea::placeholder,
+    body.noya-dark-mode .checkout-field input::placeholder,
+    body.noya-dark-mode .checkout-field textarea::placeholder,
+    body.noya-dark-mode .product-filters input::placeholder,
+    body.noya-dark-mode .noya-review-form-card textarea::placeholder {
+        color: var(--dm-muted);
+        opacity: 1;
+    }
+
+    body.noya-dark-mode .contact-input:focus,
+    body.noya-dark-mode .account-field input:focus,
+    body.noya-dark-mode .account-field select:focus,
+    body.noya-dark-mode .checkout-field input:focus,
+    body.noya-dark-mode .checkout-field select:focus,
+    body.noya-dark-mode .checkout-field textarea:focus,
+    body.noya-dark-mode .product-filters input:focus,
+    body.noya-dark-mode .product-filters select:focus,
+    body.noya-dark-mode .noya-review-form-card textarea:focus {
+        border-color: var(--dm-accent);
+        box-shadow: 0 0 0 3px var(--dm-accent-soft);
+        outline: none;
+    }
+
+    /* Read-only fields */
+    body.noya-dark-mode .account-field input[readonly] {
+        background-color: var(--dm-bg-2);
+        color: var(--dm-text-2);
+    }
+
+    /* Dropdown option lists */
+    body.noya-dark-mode .account-field select option,
+    body.noya-dark-mode .checkout-field select option,
+    body.noya-dark-mode .product-filters select option,
+    body.noya-dark-mode .account-content .account-form .account-field select.account-gender-select option {
+        background: var(--dm-card);
+        color: var(--dm-text);
+    }
+
+    /* Browser autofill (Chrome/Edge/Safari) */
+    body.noya-dark-mode .contact-input:-webkit-autofill,
+    body.noya-dark-mode .account-field input:-webkit-autofill,
+    body.noya-dark-mode .checkout-field input:-webkit-autofill {
+        -webkit-text-fill-color: var(--dm-text);
+        caret-color: var(--dm-text);
+        box-shadow: 0 0 0 1000px var(--dm-input) inset;
+    }
+
+/* Labels */
+body.noya-dark-mode .contact-form-group label,
+body.noya-dark-mode .account-field label,
+body.noya-dark-mode .checkout-field label,
+body.noya-dark-mode .noya-review-label,
+body.noya-dark-mode .account-profile-avatar-info label {
+    color: var(--dm-text);
+}
+
+/* File input */
+body.noya-dark-mode .account-profile-avatar-info input[type="file"] {
+    background: var(--dm-input);
+    border-color: var(--dm-border-strong);
+    color: var(--dm-text-2);
+}
+
+    body.noya-dark-mode .account-profile-avatar-info input[type="file"]:hover {
+        background: var(--dm-elevated);
+    }
+
+    body.noya-dark-mode .account-profile-avatar-info input[type="file"]::file-selector-button {
+        background: var(--dm-green-soft);
+        color: var(--dm-green);
+    }
+
+        body.noya-dark-mode .account-profile-avatar-info input[type="file"]::file-selector-button:hover {
+            background: rgba(52, 211, 153, .24);
+        }
+
+
+/* =====================================================================
+   6. PRODUCT, CATEGORY, BRAND AND GAMING CARDS
+===================================================================== */
+
+body.noya-dark-mode .product-card,
+body.noya-dark-mode .category-card,
+body.noya-dark-mode .brand-card,
+body.noya-dark-mode .gaming-product-card {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .product-information,
+body.noya-dark-mode .gaming-product-info {
+    background: var(--dm-card);
+}
+
+/* Image areas: keep photos untouched. Only the empty backdrop changes
+   (no filter is applied to <img>). */
+body.noya-dark-mode .product-image,
+body.noya-dark-mode .category-image,
+body.noya-dark-mode .category-page .category-image {
+    background: linear-gradient(145deg, #202020, #181818);
+}
+
+body.noya-dark-mode .gaming-product-image {
+    background: var(--dm-card);
+}
+
+body.noya-dark-mode .product-information h3,
+body.noya-dark-mode .product-name,
+body.noya-dark-mode .product-price,
+body.noya-dark-mode .category-card > span,
+body.noya-dark-mode .brand-name,
+body.noya-dark-mode .brand-logo-fallback,
+body.noya-dark-mode .gaming-product-info h3 {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .product-description,
+body.noya-dark-mode .product-category {
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .product-no-image {
+    color: var(--dm-muted);
+}
+
+body.noya-dark-mode .product-stock {
+    color: var(--dm-green);
+}
+
+    body.noya-dark-mode .product-stock.out-of-stock {
+        color: var(--dm-red);
+    }
+
+body.noya-dark-mode .gaming-product-bottom strong {
+    color: var(--dm-green);
+}
+
+body.noya-dark-mode .gaming-product-bottom {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .category-card:hover,
+body.noya-dark-mode .category-page .category-card:hover {
+    border-color: var(--dm-accent);
+}
+
+
+/* =====================================================================
+   7. LISTING PAGES (products, categories, brands, search)
+===================================================================== */
+
+body.noya-dark-mode .category-page .category-card > span {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .product-filters {
+    color: var(--dm-text);
+}
+
+
+/* =====================================================================
+   8. PRODUCT DETAILS AND REVIEWS
+===================================================================== */
+
+body.noya-dark-mode .product-details-image {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .product-details-price,
+body.noya-dark-mode .product-details-stock {
+    color: var(--dm-green);
+}
+
+body.noya-dark-mode .product-details-description {
+    border-top-color: var(--dm-border);
+}
+
+    body.noya-dark-mode .product-details-description p,
+    body.noya-dark-mode .product-details-meta {
+        color: var(--dm-text-2);
+    }
+
+body.noya-dark-mode .noya-reviews-section {
+    border-top-color: var(--dm-border);
+}
+
+body.noya-dark-mode .noya-reviews-header h2,
+body.noya-dark-mode .noya-review-total strong,
+body.noya-dark-mode .noya-review-form-card h3,
+body.noya-dark-mode .noya-review-customer strong,
+body.noya-dark-mode .noya-empty-reviews h3 {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .noya-review-form-card,
+body.noya-dark-mode .noya-review-item,
+body.noya-dark-mode .noya-empty-reviews {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .noya-review-comment {
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .noya-review-avatar {
+    background: var(--dm-elevated);
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .noya-verified {
+    color: var(--dm-green);
+}
+
+body.noya-dark-mode .noya-review-message {
+    background: var(--dm-green-soft);
+    border-color: rgba(52, 211, 153, .3);
+    color: #6ee7a8;
+}
+
+
+/* =====================================================================
+   9. CART AND CHECKOUT
+===================================================================== */
+
+body.noya-dark-mode .cart-panel,
+body.noya-dark-mode .shopping-summary,
+body.noya-dark-mode .checkout-card,
+body.noya-dark-mode .order-details-card,
+body.noya-dark-mode .checkout-steps,
+body.noya-dark-mode .shopping-card {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .shopping-empty-modern {
+    background: linear-gradient(140deg, var(--dm-card), var(--dm-bg-2));
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .cart-product-row,
+body.noya-dark-mode .cart-continue-bottom,
+body.noya-dark-mode .ordered-product-row {
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .cart-product-photo,
+body.noya-dark-mode .checkout-product-image,
+body.noya-dark-mode .ordered-product-icon {
+    background: var(--dm-elevated);
+}
+
+body.noya-dark-mode .summary-detail strong,
+body.noya-dark-mode .summary-grand-total,
+body.noya-dark-mode .cart-item-total strong,
+body.noya-dark-mode .checkout-product-info strong,
+body.noya-dark-mode .checkout-product-price,
+body.noya-dark-mode .order-summary-products strong,
+body.noya-dark-mode .shopping-card h3 {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .summary-divider {
+    background: var(--dm-border);
+}
+
+body.noya-dark-mode .summary-payment,
+body.noya-dark-mode .order-summary-payment {
+    background: var(--dm-accent-soft);
+}
+
+    /* Purple accents: lighter shade for contrast on dark */
+    body.noya-dark-mode .summary-heading > svg,
+    body.noya-dark-mode .summary-grand-total strong,
+    body.noya-dark-mode .payment-selected-label,
+    body.noya-dark-mode .checkout-back-link,
+    body.noya-dark-mode .order-detail-item .order-amount,
+    body.noya-dark-mode .order-view-button,
+    body.noya-dark-mode .ordered-product-total,
+    body.noya-dark-mode .order-summary-payment > svg,
+    body.noya-dark-mode .shopping-card > span {
+        color: var(--dm-accent-text);
+    }
+
+body.noya-dark-mode .cart-items-count,
+body.noya-dark-mode .orders-total-count,
+body.noya-dark-mode .order-icon,
+body.noya-dark-mode .order-status-badge,
+body.noya-dark-mode .checkout-heading-icon,
+body.noya-dark-mode .purple-icon,
+body.noya-dark-mode .empty-cart-icon,
+body.noya-dark-mode .shopping-card-icon,
+body.noya-dark-mode .delivery-address-icon,
+body.noya-dark-mode .cart-quantity-form button {
+    background: var(--dm-accent-soft);
+    color: var(--dm-accent-text);
+}
+
+body.noya-dark-mode .green-icon {
+    background: var(--dm-green-soft);
+    color: var(--dm-green);
+}
+
+/* Checkout steps */
+body.noya-dark-mode .checkout-step > span {
+    background: var(--dm-elevated);
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .checkout-step.completed > span,
+body.noya-dark-mode .checkout-step.active > span {
+    background: var(--dm-accent-soft);
+    color: var(--dm-accent-text);
+}
+
+body.noya-dark-mode .payment-option {
+    background: var(--dm-bg-2);
+    border-color: var(--dm-border-strong);
+}
+
+body.noya-dark-mode .payment-method-icon {
+    background: var(--dm-elevated);
+    color: var(--dm-accent-text);
+}
+
+
+/* =====================================================================
+   10. ORDERS
+===================================================================== */
+
+/* Cards on My Orders page */
+body.noya-dark-mode .orders-summary-card,
+body.noya-dark-mode .orders-table-section,
+body.noya-dark-mode .orders-empty-state,
+body.noya-dark-mode .orders-overview-card,
+body.noya-dark-mode .orders-section,
+body.noya-dark-mode .order-modern-card {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .orders-summary-icon,
+body.noya-dark-mode .orders-empty-icon,
+body.noya-dark-mode .orders-count {
+    background: var(--dm-elevated);
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .orders-summary-card strong,
+body.noya-dark-mode .orders-table-heading h2,
+body.noya-dark-mode .orders-empty-state h2,
+body.noya-dark-mode .order-number,
+body.noya-dark-mode .order-total,
+body.noya-dark-mode .order-detail-item strong {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .orders-table-heading,
+body.noya-dark-mode .orders-table th,
+body.noya-dark-mode .orders-table td,
+body.noya-dark-mode .order-modern-details {
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .orders-table thead {
+    background: var(--dm-bg-2);
+}
+
+body.noya-dark-mode .orders-table th {
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .orders-table td {
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .orders-table tbody tr:hover {
+    background: var(--dm-elevated);
+}
+
+/* Status badges (My Orders table + Customer Order Details) */
+body.noya-dark-mode .order-status,
+body.noya-dark-mode .customer-order-status {
+    background: var(--dm-elevated);
+    color: var(--dm-text-2);
+}
+
+    body.noya-dark-mode .order-status.delivered,
+    body.noya-dark-mode .order-status.completed,
+    body.noya-dark-mode .customer-order-status.delivered,
+    body.noya-dark-mode .customer-order-status.completed {
+        background: var(--dm-green-soft);
+        color: #6ee7a8;
+    }
+
+    body.noya-dark-mode .order-status.cancelled,
+    body.noya-dark-mode .order-status.failed,
+    body.noya-dark-mode .customer-order-status.cancelled,
+    body.noya-dark-mode .customer-order-status.failed {
+        background: var(--dm-red-soft);
+        color: var(--dm-red);
+    }
+
+    body.noya-dark-mode .order-status.pending,
+    body.noya-dark-mode .order-status.processing,
+    body.noya-dark-mode .order-status.confirmed,
+    body.noya-dark-mode .order-status.shipped,
+    body.noya-dark-mode .order-status.packed,
+    body.noya-dark-mode .customer-order-status.pending,
+    body.noya-dark-mode .customer-order-status.processing,
+    body.noya-dark-mode .customer-order-status.confirmed,
+    body.noya-dark-mode .customer-order-status.shipped,
+    body.noya-dark-mode .customer-order-status.packed {
+        background: var(--dm-amber-soft);
+        color: var(--dm-amber);
+    }
+
+/* Order details (checkout summary page) */
+body.noya-dark-mode .order-details-banner {
+    background: linear-gradient(110deg, var(--dm-accent-soft), var(--dm-card));
+    border-color: rgba(104, 72, 255, .35);
+}
+
+body.noya-dark-mode .order-details-banner-status {
+    border-top-color: rgba(104, 72, 255, .35);
+}
+
+body.noya-dark-mode .delivery-address-box,
+body.noya-dark-mode .payment-information-row {
+    background: var(--dm-bg-2);
+    border-color: var(--dm-border);
+}
+
+/* Customer order details page: most colours come from the
+   --noya-* variables bridged in section 1. Only hard-coded ones here. */
+body.noya-dark-mode .order-back-link,
+body.noya-dark-mode .customer-continue-shopping {
+    color: var(--dm-text-2);
+}
+
+    body.noya-dark-mode .order-back-link:hover,
+    body.noya-dark-mode .customer-continue-shopping:hover {
+        color: var(--dm-accent-text);
+    }
+
+body.noya-dark-mode .customer-order-card-heading,
+body.noya-dark-mode .customer-order-item {
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .customer-order-card-icon,
+body.noya-dark-mode .customer-order-product-icon,
+body.noya-dark-mode .customer-shipping-icon,
+body.noya-dark-mode .customer-help-icon {
+    background: var(--dm-elevated);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .customer-order-product-info h3,
+body.noya-dark-mode .customer-shipping-address strong,
+body.noya-dark-mode .customer-summary-row > strong {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .customer-shipping-address {
+    background: var(--dm-bg-2);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .customer-summary-divider {
+    background: var(--dm-border);
+}
+
+body.noya-dark-mode .customer-summary-total span {
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .customer-all-orders-btn {
+    color: #fff;
+}
+
+
+/* =====================================================================
+   11. ACCOUNT AND PROFILE
+===================================================================== */
+
+body.noya-dark-mode .account-sidebar,
+body.noya-dark-mode .account-content {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .account-user,
+body.noya-dark-mode .account-logout,
+body.noya-dark-mode .account-section-heading {
+    border-color: var(--dm-border);
+}
+
+    body.noya-dark-mode .account-user strong,
+    body.noya-dark-mode .account-section-heading h2,
+    body.noya-dark-mode .account-content .account-customer-code > div > strong {
+        color: var(--dm-text);
+    }
+
+body.noya-dark-mode .account-nav-link {
+    color: var(--dm-text-2);
+}
+
+    body.noya-dark-mode .account-nav-link:hover,
+    body.noya-dark-mode .account-nav-link.active {
+        background: var(--dm-green-soft);
+        color: var(--dm-green);
+    }
+
+body.noya-dark-mode .account-logout button:hover {
+    background: var(--dm-red-soft);
+}
+
+body.noya-dark-mode .account-heading-icon {
+    background: var(--dm-green-soft);
+    border-color: rgba(52, 211, 153, .3);
+    color: var(--dm-green);
+}
+
+body.noya-dark-mode .account-section-heading > svg {
+    color: var(--dm-green);
+}
+
+body.noya-dark-mode .account-profile-avatar-wrapper,
+body.noya-dark-mode .account-content .account-customer-code {
+    background: var(--dm-bg-2);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .account-profile-avatar {
+    border-color: var(--dm-card);
+    background: var(--dm-elevated);
+}
+
+body.noya-dark-mode .account-profile-avatar-wrapper > i[data-lucide="user-round"] {
+    background: var(--dm-green-soft);
+}
+
+body.noya-dark-mode .account-content .account-customer-code .customer-code-badge {
+    background: var(--dm-green-soft);
+    color: var(--dm-green);
+}
+
+
+/* =====================================================================
+   12. SUPPORT
+===================================================================== */
+
+/* ---- My Support page ---- */
+body.noya-dark-mode .support-ticket-card,
+body.noya-dark-mode .support-empty {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .support-ticket-header {
+    border-bottom-color: var(--dm-border);
+}
+
+    body.noya-dark-mode .support-ticket-header h2,
+    body.noya-dark-mode .support-empty h2,
+    body.noya-dark-mode .support-customer-message strong {
+        color: var(--dm-text);
+    }
+
+body.noya-dark-mode .support-customer-message {
+    background: var(--dm-bg-2);
+    border-color: var(--dm-border);
+}
+
+    body.noya-dark-mode .support-customer-message p,
+    body.noya-dark-mode .support-ticket-date {
+        color: var(--dm-text-2);
+    }
+
+body.noya-dark-mode .support-ticket-status {
+    background: var(--dm-elevated);
+    color: var(--dm-text-2);
+}
+
+    body.noya-dark-mode .support-ticket-status.resolved,
+    body.noya-dark-mode .support-ticket-status.closed {
+        background: var(--dm-green-soft);
+        color: #6ee7a8;
+    }
+
+    body.noya-dark-mode .support-ticket-status.pending,
+    body.noya-dark-mode .support-ticket-status.inprogress {
+        background: var(--dm-amber-soft);
+        color: var(--dm-amber);
+    }
+
+body.noya-dark-mode .support-admin-reply {
+    background: var(--dm-green-soft);
+    border-color: rgba(52, 211, 153, .3);
+}
+
+    body.noya-dark-mode .support-admin-reply p {
+        color: #c9f1d3;
+    }
+
+body.noya-dark-mode .support-reply-heading {
+    color: #6ee7a8;
+}
+
+body.noya-dark-mode .support-waiting-reply {
+    background: var(--dm-amber-soft);
+    color: var(--dm-amber);
+}
+
+/* ---- Support widget: panel used by store-support.css (.noya-support-*) ---- */
+body.noya-dark-mode .noya-support-notification {
+    border-color: var(--dm-bg);
+}
+
+body.noya-dark-mode .noya-support-panel {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+    box-shadow: var(--dm-shadow);
+}
+
+body.noya-dark-mode .noya-support-welcome h4 {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .noya-support-welcome p {
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .noya-support-action {
+    background: var(--dm-elevated);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+    body.noya-dark-mode .noya-support-action:hover {
+        background: var(--dm-accent-soft);
+        color: var(--dm-accent-text);
+    }
+
+    body.noya-dark-mode .noya-support-action > i:first-child {
+        color: var(--dm-accent-text);
+    }
+
+    body.noya-dark-mode .noya-support-action strong {
+        color: inherit;
+    }
+
+    body.noya-dark-mode .noya-support-action small {
+        color: var(--dm-text-2);
+    }
+
+body.noya-dark-mode .noya-support-footer {
+    border-top-color: var(--dm-border);
+    color: var(--dm-text-2);
+}
+
+/* ---- Support widget: panel used by store-support-widget.css (.noya-chat-*) ---- */
+body.noya-dark-mode .noya-chat-badge {
+    border-color: var(--dm-bg);
+}
+
+body.noya-dark-mode .noya-chat-panel {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .noya-chat-content {
+    background: var(--dm-card);
+}
+
+body.noya-dark-mode .noya-chat-welcome h4,
+body.noya-dark-mode .noya-chat-ticket strong {
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .noya-chat-welcome p,
+body.noya-dark-mode .noya-chat-ticket p {
+    color: var(--dm-text-2);
+}
+
+body.noya-dark-mode .noya-chat-content input,
+body.noya-dark-mode .noya-chat-content textarea {
+    background: var(--dm-input);
+    color: var(--dm-text);
+    border-color: var(--dm-border-strong);
+}
+
+    body.noya-dark-mode .noya-chat-content input::placeholder,
+    body.noya-dark-mode .noya-chat-content textarea::placeholder {
+        color: var(--dm-muted);
+    }
+
+body.noya-dark-mode .noya-chat-ticket {
+    background: var(--dm-elevated);
+    border-color: var(--dm-border);
+}
+
+body.noya-dark-mode .noya-chat-reply {
+    background: var(--dm-green-soft);
+    border-color: rgba(52, 211, 153, .3);
+}
+
+    body.noya-dark-mode .noya-chat-reply strong,
+    body.noya-dark-mode .noya-chat-reply p {
+        color: #c9f1d3;
+    }
+
+body.noya-dark-mode #noyaSupportStatus {
+    color: #6ee7a8;
+}
+
+body.noya-dark-mode .noya-chat-footer {
+    border-top-color: var(--dm-border);
+    color: var(--dm-text-2);
+}
+
+
+/* =====================================================================
+   13. CONTACT PAGE
+   Light mode: store-contact.css (unchanged). Dark mode: this section.
+   ROOT CAUSE FIXED: the old dark file forced every h1/h2/h3/p/label/
+   span to light text with !important and forced every <input> to a
+   black background, but never darkened .contact-page, .contact-hero,
+   .contact-form-card, .contact-note (all hard-coded #fff / #f8f9fb).
+   Result: light text on white, black inputs on a white card.
+===================================================================== */
+
+body.noya-dark-mode .contact-page {
+    background: var(--dm-bg);
+    color: var(--dm-text);
+}
+
+/* Hero */
+body.noya-dark-mode .contact-hero {
+    background: radial-gradient(ellipse at 50% 0%, rgba(104, 72, 255, .14), transparent 60%), var(--dm-bg-2);
+    border-bottom-color: var(--dm-border);
+}
+
+    body.noya-dark-mode .contact-hero h1,
+    body.noya-dark-mode .contact-info h2,
+    body.noya-dark-mode .contact-form-heading h2,
+    body.noya-dark-mode .contact-info-item h3 {
+        color: var(--dm-text);
+    }
+
+    body.noya-dark-mode .contact-hero p,
+    body.noya-dark-mode .contact-info-description,
+    body.noya-dark-mode .contact-form-heading p,
+    body.noya-dark-mode .contact-info-item p {
+        color: var(--dm-text-2);
+    }
+
+body.noya-dark-mode .contact-eyebrow,
+body.noya-dark-mode .contact-section-label {
+    color: var(--dm-accent-text);
+}
+
+/* Information column */
+body.noya-dark-mode .contact-icon {
+    background: var(--dm-elevated);
+    border: 1px solid var(--dm-border);
+    color: var(--dm-text);
+}
+
+body.noya-dark-mode .contact-info-item a {
+    color: var(--dm-text);
+}
+
+    body.noya-dark-mode .contact-info-item a:hover {
+        color: var(--dm-accent-text);
+    }
+
+body.noya-dark-mode .contact-note {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+    color: var(--dm-text-2);
+}
+
+    body.noya-dark-mode .contact-note i {
+        color: var(--dm-accent-text);
+    }
+
+/* Form card */
+body.noya-dark-mode .contact-form-card {
+    background: var(--dm-card);
+    border-color: var(--dm-border);
+    box-shadow: var(--dm-shadow);
+}
+
+/* Inputs, labels, placeholders and focus: see section 5 */
+
+body.noya-dark-mode .contact-validation,
+body.noya-dark-mode .contact-form .text-danger,
+body.noya-dark-mode .contact-form .field-validation-error {
+    color: var(--dm-red);
+}
+
+/* Submit button */
+body.noya-dark-mode .contact-submit-btn {
+    background: var(--dm-accent);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(104, 72, 255, .28);
+}
+
+    body.noya-dark-mode .contact-submit-btn:hover {
+        background: var(--dm-accent-hover);
+        color: #fff;
+    }
+
+    body.noya-dark-mode .contact-submit-btn:focus-visible {
+        outline: 2px solid var(--dm-accent-text);
+        outline-offset: 3px;
+    }
+
+body.noya-dark-mode .contact-privacy-note {
+    color: var(--dm-muted);
+}
+
+/* Alerts */
+body.noya-dark-mode .contact-alert-success {
+    background: var(--dm-green-soft);
+    color: #6ee7a8;
+    border-color: rgba(52, 211, 153, .3);
+}
+
+body.noya-dark-mode .contact-alert-error {
+    background: var(--dm-red-soft);
+    color: var(--dm-red);
+    border-color: rgba(255, 99, 99, .3);
+}
+
+
+/* =====================================================================
+   14. FOOTER AND MOBILE NAVIGATION
+   The footer already has a dark design of its own (--footer-* tokens).
+   Only its background and top border are adjusted. Link colours and
+   the lime hover are left exactly as designed.
+===================================================================== */
+
+body.noya-dark-mode .store-footer.noya-heritage-footer {
+    --footer-bg: #080808;
+    border-top: 1px solid #292929;
+}
+
+body.noya-dark-mode .mobile-navigation {
+    background: #111 !important;
+    border-color: #333 !important;
+}
+
+    body.noya-dark-mode .mobile-navigation a {
+        color: #eee !important;
+    }
+
+
+/* =====================================================================
+   15. THEME TOGGLE BUTTON AND TRANSITIONS
+===================================================================== */
+
+.theme-toggle {
+    cursor: pointer;
+}
+
+    .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+    }
+
+body.noya-dark-mode .theme-toggle:focus-visible {
+    outline: 2px solid var(--dm-accent-text);
+    outline-offset: 2px;
+}
+
+body.noya-dark-mode,
+body.noya-dark-mode .contact-page,
+body.noya-dark-mode .contact-form-card,
+body.noya-dark-mode .product-card,
+body.noya-dark-mode .brand-card,
+body.noya-dark-mode .support-ticket-card,
+body.noya-dark-mode .store-header {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.noya-dark-mode,
+    body.noya-dark-mode * {
+        transition: none !important;
+    }
+}

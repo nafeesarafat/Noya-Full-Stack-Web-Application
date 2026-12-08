@@ -1,30 +1,19 @@
-﻿
-document.addEventListener("DOMContentLoaded", function () {
+/* =========================================================
+   NOYA AUTH PAGE INTERACTIONS
+   Event delegation supports all auth forms and password fields.
+========================================================= */
+document.addEventListener("click", function (event) {
+    const toggle = event.target.closest(".auth-toggle");
+    if (!toggle) return;
 
-    const toggleButtons =
-        document.querySelectorAll(".auth-toggle");
+    const targetId = toggle.getAttribute("data-target");
+    if (!targetId) return;
 
-    toggleButtons.forEach(function (button) {
+    const input = document.getElementById(targetId);
+    if (!input || !input.matches("input")) return;
 
-        button.addEventListener("click", function () {
-
-            const input = document.getElementById(
-                button.dataset.target
-            );
-
-            if (!input) return;
-
-            if (input.type === "password") {
-                input.type = "text";
-                button.textContent = "Hide";
-            }
-            else {
-                input.type = "password";
-                button.textContent = "Show";
-            }
-
-        });
-
-    });
-
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    toggle.textContent = show ? "Hide" : "Show";
+    toggle.setAttribute("aria-pressed", show ? "true" : "false");
 });

@@ -1,5 +1,4 @@
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using NewProject.UI.Services;
 
 namespace NewProject.UI.Pages;
@@ -28,6 +27,8 @@ public class VerifyPasswordModel : AuthPageModel
             new { Email });
 
         Step = ok ? "verify" : "email";
+        if (!ok && string.IsNullOrWhiteSpace(Message))
+            Message = "We could not send a reset code. Check the email and try again.";
 
         return Page();
     }
@@ -40,6 +41,8 @@ public class VerifyPasswordModel : AuthPageModel
             new { Email, Code });
 
         Step = ok ? "reset" : "verify";
+        if (!ok && string.IsNullOrWhiteSpace(Message))
+            Message = "The verification code is invalid or expired. Please try again.";
 
         return Page();
     }
@@ -62,6 +65,9 @@ public class VerifyPasswordModel : AuthPageModel
 
         if (ok)
             return RedirectToPage("/LoginPage");
+
+        if (string.IsNullOrWhiteSpace(Message))
+            Message = "Password reset failed. Check your code and try again.";
 
         return Page();
     }

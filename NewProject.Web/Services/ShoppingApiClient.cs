@@ -348,6 +348,54 @@ public class ShoppingApiClient
         await EnsureSuccess(response, ct);
     }
 
+
+    // GET UNREAD SUPPORT COUNT
+    public async Task<int> GetSupportUnreadCountAsync(
+        string token,
+        CancellationToken ct = default)
+    {
+        using var request = Create(
+            HttpMethod.Get,
+            "api/support/unread-count",
+            token);
+
+        using var response = await _http.SendAsync(
+            request, ct);
+
+        await EnsureSuccess(response, ct);
+
+        var result = await response.Content
+            .ReadFromJsonAsync<SupportUnreadResponse>(
+                cancellationToken: ct);
+
+        return result?.Count ?? 0;
+    }
+
+    // MARK SUPPORT NOTIFICATIONS AS READ
+    public async Task MarkSupportNotificationsReadAsync(
+        string token,
+        CancellationToken ct = default)
+    {
+        using var request = Create(
+            HttpMethod.Put,
+            "api/support/mark-read",
+            token);
+
+        using var response = await _http.SendAsync(
+            request, ct);
+
+        await EnsureSuccess(response, ct);
+    }
+
+    public class SupportUnreadResponse
+    {
+        public int Count { get; set; }
+    }
+
+
+
+
+
     // JWT REQUEST HELPER
     private static HttpRequestMessage Create(
         HttpMethod method,

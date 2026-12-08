@@ -1,0 +1,40 @@
+/* =========================================================
+   NOYA REGISTRATION PAGE
+   Registration-specific layout and field styling
+========================================================= */
+.registration-card {
+    width: min(100%, 540px);
+    min-height: 0;
+    height: auto;
+    margin: 25px auto;
+    padding: 42px 55px 40px;
+    overflow: visible;
+}
+.registration-card .auth-heading { padding-top: 105px; margin-bottom: 28px; }
+.registration-card .auth-form { max-width: 390px; gap: 14px; }
+.registration-card .auth-field-group { margin: 0; }
+.registration-card .auth-field-group:first-of-type::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E");
+}
+.registration-card input[type="date"] { color-scheme: dark; cursor: pointer; }
+.registration-card input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+.registration-card input[type="file"] { height: auto !important; min-height: 44px; padding-top: 8px !important; padding-bottom: 8px !important; color: rgba(255,255,255,.9) !important; font-size: 12px; }
+.registration-card input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 12px;
+    color: #fff;
+    background: #06458f;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 5px;
+    cursor: pointer;
+}
+.registration-card .auth-gender { margin: 0; }
+.registration-card .auth-gender select { color: #fff !important; color-scheme: dark; }
+.registration-card .auth-gender select option { color: #172033; background: #fff; }
+.registration-card .auth-password .auth-field { padding-right: 68px !important; }
+.registration-card .auth-footer { margin-top: 25px; }
+@media (max-width: 576px) {
+    .registration-card { width: 100%; margin: 8px auto; padding: 38px 23px 32px; }
+    .registration-card .auth-heading { padding-top: 100px; margin-bottom: 25px; }
+    .registration-card .auth-form { max-width: 100%; }
+}
