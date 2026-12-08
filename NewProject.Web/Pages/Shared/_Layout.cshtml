@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/NewProject.Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/css/auth-login.css"
+          asp-append-version="true" />
 </head>
 <body>
     <header>
@@ -48,7 +51,96 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-
+    <script src="~/js/home-login-popup.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+
+
+    <!-- HOME LOGIN POPUP -->
+    <div class="home-login-modal"
+         id="homeLoginModal"
+         hidden
+         aria-hidden="true">
+
+        <div class="home-login-dialog">
+
+            <button type="button"
+                    class="home-login-close"
+                    id="closeLoginPopup"
+                    aria-label="Close login popup">
+                &times;
+            </button>
+
+            <!-- Existing BLUE LOGIN CARD -->
+            <div class="auth-card">
+
+                <div class="auth-heading">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to your NOYA account and continue shopping with confidence.</p>
+                </div>
+
+                <form method="post" action="/login" class="auth-form">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="auth-field-group">
+                        <label for="popupEmail">Email Address</label>
+
+                        <input type="email"
+                               id="popupEmail"
+                               name="Email"
+                               class="auth-field"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required />
+                    </div>
+
+                    <div class="auth-field-group">
+                        <label for="popupPassword">Password</label>
+
+                        <div class="auth-password">
+                            <input type="password"
+                                   id="popupPassword"
+                                   name="Password"
+                                   class="auth-field"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required />
+
+                            <button type="button"
+                                    class="auth-toggle"
+                                    data-target="popupPassword">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-options">
+                        <label>
+                            <input type="checkbox"
+                                   name="RememberMe"
+                                   value="true" />
+                            Remember me
+                        </label>
+
+                        <a href="/VerifyPassword">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign In
+                    </button>
+
+                </form>
+
+                <div class="auth-footer">
+                    New to NOYA?
+                    <a href="/RegistrationPage" class="auth-link">
+                        Create an account
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
 </body>
 </html>

@@ -1,45 +1,28 @@
 
-/* ==========================================
-   NOYA LOGIN PAGE - DESIGN 08
-   Dark Premium / Orange Red Theme
-========================================== */
-
-:root {
-    --auth-bg: #101113;
-    --auth-card: #17191d;
-    --auth-input: #24272d;
-    --auth-border: #353941;
-    --auth-white: #ffffff;
-    --auth-muted: #a5a8b0;
-    --auth-orange: #ff642f;
-    --auth-red: #ed2947;
-}
-
-/* PAGE BACKGROUND */
-
-body:has(.auth-card) {
-    min-height: 100vh;
-    margin: 0;
-    background: radial-gradient( circle at 15% 20%, rgba(255, 91, 43, 0.10), transparent 35% ), radial-gradient( circle at 85% 80%, rgba(237, 41, 71, 0.09), transparent 35% ), linear-gradient(135deg, #08090b, #17191d 55%, #090a0c);
-    color: var(--auth-white);
-    font-family: "Inter", "Segoe UI", sans-serif;
-}
-
-/* LOGIN CARD */
+/* =========================================
+   NOYA - BLUE CUSTOMER LOGIN DESIGN
+   Reference-based Login UI
+========================================= */
 
 .auth-card {
     position: relative;
-    width: min(100% - 36px, 470px);
-    margin: 55px auto;
-    padding: 58px 48px 42px;
-    background: rgba(23, 25, 29, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 24px;
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 50px rgba(255, 90, 40, 0.04);
-    color: var(--auth-white);
+    width: min(100%, 520px);
+    min-height: 650px;
+    margin: 30px auto;
+    padding: 65px 55px 45px;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient( circle at 5% 5%, rgba(255, 255, 255, 0.38), transparent 35% ), radial-gradient( circle at 100% 0%, rgba(0, 65, 150, 0.30), transparent 40% ), radial-gradient( circle at 50% 100%, rgba(0, 43, 112, 0.65), transparent 65% ), linear-gradient( 135deg, #91bdf0 0%, #5594d8 45%, #1760ad 100% );
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 20px 55px rgba(0, 35, 90, 0.20);
+    color: #ffffff;
+    overflow: hidden;
 }
 
-/* BACK BUTTON */
+/* =========================================
+   BACK BUTTON
+========================================= */
 
 .auth-back {
     position: absolute;
@@ -50,276 +33,388 @@ body:has(.auth-card) {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--auth-muted);
-    font-size: 27px;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 300;
     text-decoration: none;
     border-radius: 50%;
     transition: 0.25s ease;
 }
 
     .auth-back:hover {
-        color: var(--auth-orange);
-        background: rgba(255, 255, 255, 0.07);
+        background: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        transform: translateX(-3px);
     }
 
-/* HEADING */
+/* =========================================
+   USER ICON + HEADING
+========================================= */
 
 .auth-heading {
+    position: relative;
     text-align: center;
-    margin-bottom: 34px;
+    padding-top: 110px;
+    margin-bottom: 38px;
 }
+
+    /* Circular user icon background */
+
+    .auth-heading::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 96px;
+        height: 96px;
+        background: #06458f;
+        border-radius: 50%;
+    }
+
+    /* User icon */
+
+    .auth-heading::after {
+        content: "";
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 52px;
+        height: 52px;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='white' stroke-width='2.5'%3E%3Ccircle cx='32' cy='19' r='11'/%3E%3Cpath d='M8 57c2-14 11-22 24-22s22 8 24 22H8Z'/%3E%3C/svg%3E");
+    }
 
     .auth-heading h1 {
         margin: 0 0 10px;
-        color: #fff;
-        font-size: 34px;
-        font-weight: 750;
-        letter-spacing: -1.3px;
+        color: #ffffff;
+        font-size: 25px;
+        font-weight: 300;
+        line-height: 1.4;
+        letter-spacing: 5px;
+        text-transform: uppercase;
     }
 
     .auth-heading p {
-        max-width: 330px;
+        max-width: 350px;
         margin: 0 auto;
-        color: var(--auth-muted);
-        font-size: 13px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 12px;
+        font-weight: 300;
         line-height: 1.7;
+        letter-spacing: 0.5px;
     }
 
-/* ERROR MESSAGE */
-
-.auth-message {
-    padding: 13px 16px;
-    margin-bottom: 22px;
-    border-radius: 10px;
-    font-size: 13px;
-}
-
-.auth-error {
-    color: #ff9292;
-    background: rgba(255, 65, 65, 0.10);
-    border: 1px solid rgba(255, 65, 65, 0.22);
-}
-
-/* FORM */
+/* =========================================
+   FORM
+========================================= */
 
 .auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    width: 100%;
+    max-width: 370px;
+    margin: 0 auto;
 }
 
 .auth-field-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+    position: relative;
+    width: 100%;
+    margin-bottom: 28px;
 }
 
-    .auth-field-group label {
-        color: #e8e9ec;
-        font-size: 13px;
-        font-weight: 600;
+    /* Keep labels accessible but visually hidden */
+
+    .auth-field-group > label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 
-/* INPUT FIELDS */
+/* Input fields */
 
 .auth-field {
+    display: block;
     width: 100%;
-    height: 53px;
-    box-sizing: border-box;
-    padding: 0 19px;
-    color: #fff;
-    background: var(--auth-input);
-    border: 1px solid var(--auth-border);
-    border-radius: 50px;
+    height: 42px;
+    padding: 8px 5px 8px 48px;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 0;
     outline: none;
-    font-size: 13px;
-    transition: all 0.25s ease;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
     .auth-field::placeholder {
-        color: #9296a0;
+        color: rgba(255, 255, 255, 0.88);
+        opacity: 1;
     }
 
     .auth-field:focus {
-        border-color: var(--auth-orange);
-        background: #292c32;
-        box-shadow: 0 0 0 3px rgba(255, 100, 47, 0.10);
+        border-bottom-color: #ffffff;
+        box-shadow: 0 2px 0 rgba(255, 255, 255, 0.25);
     }
 
-/* PASSWORD */
+/* Email icon */
+
+.auth-field-group:first-child::before {
+    content: "\f0e0";
+    position: absolute;
+    left: 2px;
+    bottom: 11px;
+    color: #ffffff;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+/* =========================================
+   PASSWORD FIELD
+========================================= */
 
 .auth-password {
     position: relative;
-    display: flex;
-    align-items: center;
+    width: 100%;
 }
 
+    .auth-password::before {
+        content: "\f023";
+        position: absolute;
+        left: 2px;
+        bottom: 11px;
+        color: #ffffff;
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        font-size: 18px;
+        pointer-events: none;
+    }
+
     .auth-password .auth-field {
-        padding-right: 75px;
+        padding-right: 55px;
     }
 
 .auth-toggle {
     position: absolute;
-    right: 17px;
-    border: none;
+    right: 5px;
+    bottom: 9px;
+    padding: 3px 0;
+    color: rgba(255, 255, 255, 0.9);
     background: transparent;
-    color: #aeb1b9;
-    font-size: 12px;
-    font-weight: 600;
+    border: none;
+    outline: none;
+    font-size: 11px;
+    font-weight: 500;
     cursor: pointer;
-    transition: 0.2s ease;
 }
 
     .auth-toggle:hover {
-        color: var(--auth-orange);
+        color: #ffffff;
     }
 
-/* VALIDATION */
+/* =========================================
+   VALIDATION
+========================================= */
 
-.auth-field-group span.field-validation-error {
-    color: #ff7777;
+.auth-field-group span[data-valmsg-for] {
+    display: block;
+    margin-top: 6px;
+    color: #fff1f1;
     font-size: 11px;
-    padding-left: 14px;
 }
 
-/* REMEMBER / FORGOT PASSWORD */
+.auth-field.input-validation-error {
+    border-bottom-color: #ffb4b4;
+}
+
+/* =========================================
+   REMEMBER ME + FORGOT PASSWORD
+========================================= */
 
 .auth-options {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-top: -3px;
-    font-size: 12px;
+    gap: 12px;
+    margin: 12px 0 32px;
 }
 
     .auth-options label {
-        display: flex;
+        display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #d2d4da;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 12px;
+        font-weight: 400;
         cursor: pointer;
     }
 
     .auth-options input[type="checkbox"] {
-        width: 15px;
-        height: 15px;
-        accent-color: var(--auth-orange);
+        width: 13px;
+        height: 13px;
+        margin: 0;
+        accent-color: #06458f;
         cursor: pointer;
     }
 
     .auth-options a {
-        color: var(--auth-orange);
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 12px;
+        font-style: italic;
+        font-weight: 400;
         text-decoration: none;
-        font-weight: 600;
+        white-space: nowrap;
         transition: 0.2s ease;
     }
 
         .auth-options a:hover {
-            color: #ff9270;
+            color: #ffffff;
             text-decoration: underline;
         }
 
-/* SIGN IN BUTTON */
+/* =========================================
+   LOGIN BUTTON
+========================================= */
 
 .auth-button {
-    position: relative;
+    display: block;
     width: 100%;
-    height: 53px;
-    margin-top: 5px;
+    height: 52px;
+    padding: 12px;
+    color: #ffffff;
+    background: #06458f;
     border: none;
-    border-radius: 50px;
-    color: #fff;
-    background: linear-gradient( 105deg, #ff762d 0%, #ff4d35 50%, #e92348 100% );
+    border-radius: 0;
+    font-family: inherit;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
     cursor: pointer;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(239, 58, 55, 0.17);
-    transition: all 0.3s ease;
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
     .auth-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 30px rgba(239, 58, 55, 0.30);
-        filter: brightness(1.08);
+        color: #ffffff;
+        background: #033873;
+        box-shadow: 0 8px 20px rgba(0, 35, 90, 0.20);
     }
 
     .auth-button:active {
-        transform: scale(0.985);
+        transform: scale(0.99);
     }
 
-    .auth-button:disabled {
-        opacity: 0.65;
-        cursor: not-allowed;
-        transform: none;
-    }
+/* =========================================
+   ERROR MESSAGE
+========================================= */
 
-/* FOOTER */
+.auth-message {
+    width: 100%;
+    max-width: 370px;
+    margin: 0 auto 22px;
+    padding: 11px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    border-radius: 3px;
+}
+
+.auth-error {
+    color: #ffffff;
+    background: rgba(150, 20, 30, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
 
 .auth-footer {
     margin-top: 32px;
-    text-align: center;
-    color: var(--auth-muted);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 12px;
+    font-weight: 300;
+    text-align: center;
 }
 
 .auth-link {
-    color: var(--auth-orange);
-    font-weight: 700;
+    margin-left: 4px;
+    color: #ffffff;
+    font-weight: 600;
     text-decoration: none;
+    transition: 0.2s ease;
 }
 
     .auth-link:hover {
-        color: #ff9474;
+        color: #ffffff;
         text-decoration: underline;
     }
 
-/* VALIDATION SUMMARY */
-
-.auth-card .validation-summary-errors {
-    padding: 12px 16px;
-    margin-bottom: 18px;
-    color: #ff9292;
-    background: rgba(255, 65, 65, 0.09);
-    border: 1px solid rgba(255, 65, 65, 0.20);
-    border-radius: 10px;
-    font-size: 12px;
-}
-
-    .auth-card .validation-summary-errors ul {
-        margin: 0;
-        padding-left: 18px;
-    }
-
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 576px) {
 
     .auth-card {
-        width: calc(100% - 30px);
-        margin: 25px auto;
-        padding: 55px 25px 35px;
-        border-radius: 19px;
+        width: calc(100% - 24px);
+        min-height: 620px;
+        margin: 12px auto;
+        padding: 65px 25px 35px;
     }
 
-    .auth-heading h1 {
-        font-size: 29px;
+    .auth-heading {
+        padding-top: 105px;
+        margin-bottom: 35px;
     }
 
-    .auth-heading p {
-        font-size: 12px;
-    }
+        .auth-heading::before {
+            width: 88px;
+            height: 88px;
+        }
 
-    .auth-field {
-        height: 50px;
-    }
+        .auth-heading::after {
+            top: 18px;
+            width: 50px;
+            height: 50px;
+        }
 
-    .auth-button {
-        height: 51px;
+        .auth-heading h1 {
+            font-size: 21px;
+            letter-spacing: 3px;
+        }
+
+        .auth-heading p {
+            font-size: 11px;
+        }
+
+    .auth-form {
+        max-width: 100%;
     }
 
     .auth-options {
+        gap: 8px;
+    }
+
+        .auth-options label,
+        .auth-options a {
+            font-size: 11px;
+        }
+
+    .auth-footer {
         font-size: 11px;
     }
 }
@@ -327,12 +422,267 @@ body:has(.auth-card) {
 @media (max-width: 360px) {
 
     .auth-card {
-        padding-left: 19px;
-        padding-right: 19px;
+        padding-right: 18px;
+        padding-left: 18px;
     }
 
     .auth-options {
         align-items: flex-start;
-        flex-direction: column;
+    }
+
+    .auth-heading h1 {
+        font-size: 18px;
+        letter-spacing: 2px;
     }
 }
+
+
+/* =========================================
+   FINAL LOGIN OVERRIDES
+========================================= */
+
+.auth-card {
+    width: 100%;
+    max-width: 520px;
+    min-height: 650px;
+    margin: 0;
+    padding: 65px 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+/* Remove old form flex spacing */
+
+.auth-form {
+    display: block;
+    gap: 0;
+    max-width: 370px;
+}
+
+/* Input field spacing */
+
+.auth-field-group {
+    display: block;
+    margin-bottom: 28px;
+}
+
+/* Keep options on one line */
+
+.auth-options {
+    flex-wrap: nowrap;
+    margin: 12px 0 32px;
+}
+
+/* Footer */
+
+.auth-footer {
+    margin-top: 32px;
+}
+
+/* Full viewport responsive layout */
+
+@media (max-width: 576px) {
+
+    .auth-wrapper {
+        padding: 15px;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 520px;
+        min-height: 620px;
+        padding: 65px 25px 35px;
+    }
+
+    .auth-form {
+        max-width: 100%;
+    }
+
+    .auth-options {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .auth-options {
+        gap: 7px;
+    }
+}
+
+
+/* =========================================
+   NOYA LOGIN - FINAL DESIGN FIX
+========================================= */
+
+/* 1. Remove unwanted back button */
+
+.auth-card .auth-back {
+    display: none !important;
+}
+
+/* 2. Fix login form width */
+
+.auth-card .auth-form {
+    width: 100%;
+    max-width: 370px;
+    margin: 0 auto;
+}
+
+/* 3. Remove white input backgrounds */
+
+.auth-card .auth-field-group .auth-field,
+.auth-card .auth-password .auth-field {
+    width: 100% !important;
+    height: 42px !important;
+    padding: 8px 5px 8px 48px !important;
+    color: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid rgba(255,255,255,.85) !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* 4. Fix Chrome autofill background */
+
+.auth-card .auth-field:-webkit-autofill,
+.auth-card .auth-field:-webkit-autofill:hover,
+.auth-card .auth-field:-webkit-autofill:focus,
+.auth-card .auth-field:-webkit-autofill:active {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    background-color: transparent !important;
+    transition: background-color 99999s ease-out 0s;
+    caret-color: #ffffff;
+}
+
+/* 5. Placeholder */
+
+.auth-card .auth-field::placeholder {
+    color: rgba(255,255,255,.9) !important;
+    opacity: 1;
+}
+
+/* 6. Remove broken Font Awesome icons */
+
+.auth-card .auth-field-group:first-child::before,
+.auth-card .auth-password::before {
+    font-family: inherit !important;
+    font-weight: normal !important;
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    color: transparent !important;
+}
+
+/* Email SVG icon */
+
+.auth-card .auth-field-group:first-child::before {
+    content: "" !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Crect x='2' y='4' width='20' height='16' rx='1'/%3E%3Cpath d='m3 5 9 8 9-8'/%3E%3C/svg%3E");
+}
+
+/* Password SVG icon */
+
+.auth-card .auth-password::before {
+    content: "" !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 9V7a5 5 0 0 1 10 0v2h2v13H5V9h2zm2 0h6V7a3 3 0 0 0-6 0v2zm3 4a2 2 0 0 0-1 3.73V19h2v-2.27A2 2 0 0 0 12 13z'/%3E%3C/svg%3E");
+}
+
+/* 7. Password toggle */
+
+.auth-card .auth-toggle {
+    color: #ffffff !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    padding: 4px 0 !important;
+}
+
+/* 8. Remember me checkbox */
+
+.auth-card .auth-options input[type="checkbox"] {
+    appearance: auto;
+    accent-color: #06458f;
+    width: 13px;
+    height: 13px;
+}
+
+/* 9. Login button */
+
+.auth-card .auth-button {
+    width: 100%;
+    height: 52px;
+    background: #06458f !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+/* 10. Focus state */
+
+.auth-card .auth-field:focus {
+    border-bottom: 2px solid #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* 11. Responsive */
+
+@media(max-width: 576px) {
+    .auth-card .auth-form {
+        max-width: 100%;
+    }
+
+    .auth-card .auth-field-group .auth-field {
+        font-size: 14px;
+    }
+}
+
+
+
+/* Rounded login card */
+
+.auth-card {
+    border-radius: 24px !important;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 40, 100, 0.22);
+}
+
+    /* Rounded login button */
+
+    .auth-card .auth-button {
+        border-radius: 8px !important;
+    }
+
+    /* Rounded error message */
+
+    .auth-card .auth-message {
+        border-radius: 8px;
+    }
+
+/* Mobile */
+
+@media (max-width: 576px) {
+    .auth-card {
+        border-radius: 20px !important;
+    }
+}
+

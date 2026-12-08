@@ -38,22 +38,26 @@ body {
    PAGE BACKGROUND
 ========================= */
 
+
+/* AUTH PAGE LAYOUT */
+
 .auth-body {
     min-height: 100vh;
-    color: var(--auth-text);
-    background: radial-gradient(circle at 12% 15%, rgba(34, 168, 121, .12), transparent 30%), radial-gradient(circle at 88% 85%, rgba(65, 190, 135, .10), transparent 30%), linear-gradient(135deg, #f7faf8 0%, #edf5f0 100%);
+    margin: 0;
+    background: #f3f5f8;
 }
 
 .auth-wrapper {
+    position: relative;
     width: 100%;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 45px 20px;
-    position: relative;
+    padding: 30px 20px;
     overflow: hidden;
 }
+
 
     /* Decorative background shapes */
 

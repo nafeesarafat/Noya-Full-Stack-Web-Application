@@ -3,36 +3,27 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - NOYA</title>
 
-    <title>@ViewData["Title"]  NOYA Admin</title>
-
-    <!-- Authentication CSS -->
     <link rel="stylesheet"
           href="~/css/auth.css"
           asp-append-version="true" />
 
-    <link rel="stylesheet"
-      href="~/css/Admin/admin-profile.css"
-      asp-append-version="true" />
-
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body class="auth-body">
 
     <main class="auth-wrapper">
-
         @RenderBody()
-
     </main>
 
     <script src="~/js/auth.js"
             asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-    @await RenderSectionAsync("Styles", required: false)
 
 </body>
 </html>
