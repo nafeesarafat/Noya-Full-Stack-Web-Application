@@ -25,9 +25,9 @@ public class AdminCustomersController : ControllerBase
             User.FindFirstValue(ClaimTypes.NameIdentifier),
             out var id) ? id : 0;
 
-    // =========================================
+     
     // ALL CUSTOMERS
-    // =========================================
+     
 
     [HttpGet]
     public async Task<IActionResult> GetCustomers(
@@ -101,9 +101,9 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // CUSTOMER STATISTICS
-    // =========================================
+     
 
     [HttpGet("statistics")]
     public async Task<IActionResult> Statistics(
@@ -141,9 +141,9 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // CUSTOMER DETAILS
-    // =========================================
+     
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetCustomer(
@@ -243,9 +243,80 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-    // =========================================
+    // UPDATE CUSTOMER
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> UpdateCustomer(
+        int id,
+        CustomerUpdateRequest request,
+        CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(request.FullName))
+            return BadRequest(new { message = "Full name is required." });
+
+        if (string.IsNullOrWhiteSpace(request.Email))
+            return BadRequest(new { message = "Email is required." });
+
+        var customer = await _db.Users
+            .FirstOrDefaultAsync(u =>
+                u.Id == id &&
+                u.Role == "Customer" &&
+                !u.IsDeleted, ct);
+
+        if (customer == null)
+            return NotFound(new { message = "Customer not found." });
+
+        var fullName = request.FullName.Trim();
+        var email = request.Email.Trim().ToLowerInvariant();
+
+        if (fullName.Length < 2 || fullName.Length > 100)
+            return BadRequest(new { message = "Full name must be between 2 and 100 characters." });
+
+        if (email.Length > 256)
+            return BadRequest(new { message = "Email is too long." });
+
+        if (await _db.Users.AnyAsync(u =>
+            u.Id != id &&
+            u.Email.ToLower() == email &&
+            !u.IsDeleted, ct))
+        {
+            return Conflict(new { message = "Email is already in use." });
+        }
+
+        if (request.DateOfBirth.HasValue &&
+            request.DateOfBirth.Value.Date > DateTime.UtcNow.Date)
+        {
+            return BadRequest(new { message = "Date of birth cannot be in the future." });
+        }
+
+        var gender = string.IsNullOrWhiteSpace(request.Gender)
+            ? null
+            : request.Gender.Trim();
+
+        if (gender != null && gender != "Male" && gender != "Female" && gender != "Other")
+            return BadRequest(new { message = "Please select a valid gender." });
+
+        customer.FullName = fullName;
+        customer.Email = email;
+        customer.PhoneNumber = string.IsNullOrWhiteSpace(request.PhoneNumber)
+            ? null
+            : request.PhoneNumber.Trim();
+        customer.DateOfBirth = request.DateOfBirth?.Date;
+        customer.Gender = gender;
+        customer.IsActive = request.IsActive;
+        customer.UpdatedAtUtc = DateTime.UtcNow;
+
+        AddActivity("Customer Updated", "Customers",
+            $"Updated customer {customer.Email}");
+
+        await _db.SaveChangesAsync(ct);
+
+        return Ok(new { message = "Customer information updated successfully." });
+    }
+
+
     // BLOCK CUSTOMER
-    // =========================================
+     
 
     [HttpPut("{id:int}/block")]
     public async Task<IActionResult> BlockCustomer(
@@ -284,9 +355,9 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // UNBLOCK CUSTOMER
-    // =========================================
+     
 
     [HttpPut("{id:int}/unblock")]
     public async Task<IActionResult> UnblockCustomer(
@@ -325,9 +396,9 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // CUSTOMER GROUPS
-    // =========================================
+     
 
     [HttpGet("groups")]
     public async Task<IActionResult> GetGroups(
@@ -455,9 +526,9 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // ADD CUSTOMER TO GROUP
-    // =========================================
+     
 
     [HttpPost("groups/{groupId:int}/members")]
     public async Task<IActionResult> AddMember(
@@ -535,9 +606,9 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // ALL CUSTOMER REVIEWS
-    // =========================================
+     
 
     [HttpGet("reviews")]
     public async Task<IActionResult> GetReviews(
@@ -576,9 +647,9 @@ public class AdminCustomersController : ControllerBase
         return Ok(reviews);
     }
 
-    // =========================================
+     
     // REVIEW MODERATION
-    // =========================================
+     
 
     [HttpPut("reviews/{id:int}/status")]
     public async Task<IActionResult> UpdateReviewStatus(
@@ -649,4 +720,14 @@ public class GroupMemberRequest
 public class ReviewStatusRequest
 {
     public string Status { get; set; } = "";
+}
+
+public class CustomerUpdateRequest
+{
+    public string FullName { get; set; } = "";
+    public string Email { get; set; } = "";
+    public string? PhoneNumber { get; set; }
+    public DateTime? DateOfBirth { get; set; }
+    public string? Gender { get; set; }
+    public bool IsActive { get; set; } = true;
 }

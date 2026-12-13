@@ -21,9 +21,9 @@ public class ProductsController : ControllerBase
         _db = db;
     }
 
-    // =====================================================
+      
     // ADMIN: GET ALL PRODUCTS
-    // =====================================================
+      
 
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<AdminProductResponse>>>
@@ -39,9 +39,9 @@ public class ProductsController : ControllerBase
         return Ok(products.Select(ToAdminResponse).ToList());
     }
 
-    // =====================================================
+      
     // PUBLIC: GET ACTIVE PRODUCTS
-    // =====================================================
+      
 
     [AllowAnonymous]
     [HttpGet("/api/products")]
@@ -95,10 +95,10 @@ public class ProductsController : ControllerBase
         return Ok(products.Select(ToResponse).ToList());
     }
 
-    // =====================================================
+      
     // PUBLIC: GET SINGLE PRODUCT
     // Increments ViewCount atomically.
-    // =====================================================
+      
 
     [AllowAnonymous]
     [HttpGet("/api/products/{id:int}")]
@@ -135,9 +135,9 @@ public class ProductsController : ControllerBase
         return Ok(ToResponse(product!));
     }
 
-    // =====================================================
+      
     // ADMIN: GET SINGLE PRODUCT
-    // =====================================================
+      
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<AdminProductResponse>>
@@ -160,9 +160,9 @@ public class ProductsController : ControllerBase
         return Ok(ToAdminResponse(product));
     }
 
-    // =====================================================
+      
     // ADMIN: CREATE PRODUCT
-    // =====================================================
+      
 
     [HttpPost]
     public async Task<ActionResult<AdminProductResponse>>
@@ -270,9 +270,9 @@ public class ProductsController : ControllerBase
             ToAdminResponse(product));
     }
 
-    // =====================================================
+      
     // ADMIN: UPDATE PRODUCT
-    // =====================================================
+      
 
     [HttpPut("{id:int}")]
     public async Task<ActionResult<AdminProductResponse>>
@@ -385,9 +385,9 @@ public class ProductsController : ControllerBase
         return Ok(ToAdminResponse(product));
     }
 
-    // =====================================================
+      
     // ADMIN: DELETE PRODUCT
-    // =====================================================
+      
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(
@@ -412,9 +412,9 @@ public class ProductsController : ControllerBase
         return NoContent();
     }
 
-    // =====================================================
+      
     // VALIDATION HELPERS
-    // =====================================================
+      
 
     private async Task<bool> CatalogIsValid(
         int categoryId,
@@ -446,9 +446,9 @@ public class ProductsController : ControllerBase
         return true;
     }
 
-    // =====================================================
+      
     // SLUG GENERATOR
-    // =====================================================
+      
 
     private static string GenerateSlug(string value)
     {
@@ -481,9 +481,9 @@ public class ProductsController : ControllerBase
         return slug.Trim('-');
     }
 
-    // =====================================================
+      
     // RESPONSE MAPPING
-    // =====================================================
+      
 
     private static ProductResponse ToResponse(Product p)
     {

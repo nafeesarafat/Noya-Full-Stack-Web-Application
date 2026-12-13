@@ -27,6 +27,11 @@ public class AppDbContext : DbContext
     public DbSet<SupportMessage> SupportMessages => Set<SupportMessage>();
     public DbSet<Notification> Notifications => Set<Notification>();
 
+    public DbSet<SupportConversation> SupportConversations
+    => Set<SupportConversation>();
+
+    public DbSet<SupportChatMessage> SupportChatMessages
+        => Set<SupportChatMessage>();
     // USER MANAGEMENT
     public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
@@ -322,6 +327,58 @@ public class AppDbContext : DbContext
                 .HasDefaultValue("New");
         });
 
+        // SUPPORT CONVERSATIONS
+        modelBuilder.Entity<SupportConversation>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+
+            entity.HasIndex(x => x.CustomerId)
+                .IsUnique();
+
+            entity.HasIndex(x => x.UpdatedAtUtc);
+
+            entity.Property(x => x.Subject)
+                .HasMaxLength(150);
+
+            entity.Property(x => x.Status)
+                .HasMaxLength(30)
+                .HasDefaultValue("New");
+
+            entity.HasOne(x => x.Customer)
+                .WithMany()
+                .HasForeignKey(x => x.CustomerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(x => x.Messages)
+                .WithOne(x => x.Conversation)
+                .HasForeignKey(x => x.ConversationId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // SUPPORT CHAT MESSAGES
+        modelBuilder.Entity<SupportChatMessage>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+
+            entity.HasIndex(x => new
+            {
+                x.ConversationId,
+                x.SentAtUtc
+            });
+
+            entity.Property(x => x.SenderRole)
+                .HasMaxLength(20)
+                .IsRequired();
+
+            entity.Property(x => x.Content)
+                .HasMaxLength(4000)
+                .IsRequired();
+
+            entity.HasOne(x => x.Sender)
+                .WithMany()
+                .HasForeignKey(x => x.SenderUserId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
         // NOTIFICATIONS
         modelBuilder.Entity<Notification>(entity =>
         {
@@ -529,6 +586,9 @@ public class AppDbContext : DbContext
                 x.ShipmentId,
                 x.CreatedAtUtc
             });
+
+
+
         });
     }
 }

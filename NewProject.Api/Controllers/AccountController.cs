@@ -25,9 +25,9 @@ public class AccountController : ControllerBase
         _profileImages = profileImages;
     }
 
-    // =========================================
+     
     // GET CUSTOMER PROFILE
-    // =========================================
+     
 
     [HttpGet("me")]
     public async Task<IActionResult> GetProfile(
@@ -53,9 +53,9 @@ public class AccountController : ControllerBase
         return Ok(ToProfileResponse(user));
     }
 
-    // =========================================
+     
     // UPDATE CUSTOMER PROFILE
-    // =========================================
+     
 
     [HttpPut("me")]
     public async Task<IActionResult> UpdateProfile(
@@ -133,9 +133,9 @@ public class AccountController : ControllerBase
         return Ok(ToProfileResponse(user));
     }
 
-    // =========================================
+     
     // GET AUTHENTICATED USER ID
-    // =========================================
+     
 
     private int GetUserId()
     {
@@ -151,9 +151,9 @@ public class AccountController : ControllerBase
         return id;
     }
 
-    // =========================================
+     
     // PROFILE RESPONSE MAPPING
-    // =========================================
+     
 
     private static CustomerProfileResponse ToProfileResponse(
         NewProject.Api.Models.User user)

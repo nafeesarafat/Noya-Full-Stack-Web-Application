@@ -37,10 +37,10 @@ public class AdminOrdersController : ControllerBase
         "Returned"
     };
 
-    // =========================================
+     
     // GET ALL ORDERS
     // GET api/admin/orders
-    // =========================================
+     
 
     [HttpGet]
     public async Task<IActionResult> GetOrders(
@@ -107,9 +107,9 @@ public class AdminOrdersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // ORDER STATISTICS
-    // =========================================
+     
 
     [HttpGet("statistics")]
     public async Task<IActionResult> Statistics(
@@ -161,9 +161,9 @@ public class AdminOrdersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // ORDER DETAILS
-    // =========================================
+     
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetOrder(
@@ -231,9 +231,9 @@ public class AdminOrdersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // UPDATE ORDER STATUS
-    // =========================================
+     
 
     [HttpPut("{id:int}/status")]
     public async Task<IActionResult> UpdateStatus(
@@ -386,9 +386,9 @@ public class AdminOrdersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // AVAILABLE SHIPPING METHODS
-    // =========================================
+     
 
     [HttpGet("shipping-methods")]
     public async Task<IActionResult> GetShippingMethods(
@@ -403,9 +403,9 @@ public class AdminOrdersController : ControllerBase
         return Ok(methods);
     }
 
-    // =========================================
+     
     // CREATE SHIPMENT
-    // =========================================
+     
 
     [HttpPost("{id:int}/shipment")]
     public async Task<IActionResult> CreateShipment(
@@ -496,9 +496,9 @@ public class AdminOrdersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // UPDATE SHIPMENT TRACKING
-    // =========================================
+     
 
     [HttpPut("shipment/{shipmentId:int}/tracking")]
     public async Task<IActionResult> UpdateTracking(
@@ -633,9 +633,9 @@ public class AdminOrdersController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // TRACKING HISTORY
-    // =========================================
+     
 
     [HttpGet("shipment/{shipmentId:int}/history")]
     public async Task<IActionResult> TrackingHistory(
@@ -651,9 +651,9 @@ public class AdminOrdersController : ControllerBase
         return Ok(history);
     }
 
-    // =========================================
+     
     // REFUND REQUESTS
-    // =========================================
+     
 
     [HttpGet("refunds")]
     public async Task<IActionResult> GetRefunds(
@@ -742,9 +742,9 @@ public class AdminOrdersController : ControllerBase
     }
 }
 
-// =========================================
+ 
 // REQUEST DTOs
-// =========================================
+ 
 
 public class UpdateOrderStatusRequest
 {

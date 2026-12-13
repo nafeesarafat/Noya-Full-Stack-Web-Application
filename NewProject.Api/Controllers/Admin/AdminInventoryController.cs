@@ -25,9 +25,9 @@ public class AdminInventoryController : ControllerBase
             User.FindFirstValue(ClaimTypes.NameIdentifier),
             out var id) ? id : 0;
 
-    // =========================================
+     
     // OVERVIEW
-    // =========================================
+     
 
     [HttpGet("overview")]
     public async Task<IActionResult> Overview(
@@ -66,9 +66,9 @@ public class AdminInventoryController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // PRODUCT STOCK LIST
-    // =========================================
+     
 
     [HttpGet("products")]
     public async Task<IActionResult> GetProducts(
@@ -150,9 +150,9 @@ public class AdminInventoryController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // STOCK ADJUSTMENT
-    // =========================================
+     
 
     [HttpPost("adjust")]
     public async Task<IActionResult> AdjustStock(
@@ -267,9 +267,9 @@ public class AdminInventoryController : ControllerBase
         });
     }
 
-    // =========================================
+     
     // STOCK HISTORY
-    // =========================================
+     
 
     [HttpGet("history")]
     public async Task<IActionResult> GetHistory(

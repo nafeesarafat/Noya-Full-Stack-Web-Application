@@ -124,4 +124,127 @@ public class AdminDashboardController : ControllerBase
         });
     }
 
+
+
+
+    [HttpGet("order-analytics")]
+    public async Task<IActionResult> GetOrderAnalytics(
+        [FromQuery] int months = 12,
+        CancellationToken ct = default)
+    {
+        // Keep the requested range within safe limits.
+        months = Math.Clamp(months, 3, 24);
+
+        var now = DateTime.UtcNow;
+
+        var currentMonth = new DateTime(
+            now.Year,
+            now.Month,
+            1,
+            0, 0, 0,
+            DateTimeKind.Utc);
+
+        var startMonth = currentMonth.AddMonths(-(months - 1));
+
+        // Fetch only the fields needed for analytics.
+        // Status is the current order status.
+        var orders = await _db.Orders
+            .AsNoTracking()
+            .Where(o => o.CreatedAtUtc < currentMonth.AddMonths(1))
+            .Select(o => new
+            {
+                o.CreatedAtUtc,
+                o.Status
+            })
+            .ToListAsync(ct);
+
+
+        var result = new List<object>();
+
+        // Current summary statistics.
+        // These are independent of the selected chart period.
+        var allTimeTotalOrders = orders.Count;
+
+        var currentMonthOrders = orders.Count(o =>
+            o.CreatedAtUtc >= currentMonth &&
+            o.CreatedAtUtc < currentMonth.AddMonths(1));
+
+        var currentPendingOrders = orders.Count(o =>
+            string.Equals(
+                o.Status,
+                "Pending",
+                StringComparison.OrdinalIgnoreCase));
+
+        var currentCompletedOrders = orders.Count(o =>
+            string.Equals(
+                o.Status,
+                "Delivered",
+                StringComparison.OrdinalIgnoreCase)
+            ||
+            string.Equals(
+                o.Status,
+                "Completed",
+                StringComparison.OrdinalIgnoreCase));
+
+        // Historical cumulative count before displayed period.
+        var cumulativeOrders = orders.Count(
+            o => o.CreatedAtUtc < startMonth);
+
+
+        for (var i = 0; i < months; i++)
+        {
+            var monthStart = startMonth.AddMonths(i);
+            var nextMonth = monthStart.AddMonths(1);
+
+            var monthOrders = orders
+                .Where(o =>
+                    o.CreatedAtUtc >= monthStart &&
+                    o.CreatedAtUtc < nextMonth)
+                .ToList();
+
+            var monthlyOrders = monthOrders.Count;
+
+            var pendingOrders = monthOrders.Count(o =>
+                string.Equals(
+                    o.Status,
+                    "Pending",
+                    StringComparison.OrdinalIgnoreCase));
+
+            var completedOrders = monthOrders.Count(o =>
+                string.Equals(
+                    o.Status,
+                    "Delivered",
+                    StringComparison.OrdinalIgnoreCase)
+                ||
+                string.Equals(
+                    o.Status,
+                    "Completed",
+                    StringComparison.OrdinalIgnoreCase));
+
+            cumulativeOrders += monthlyOrders;
+
+
+            result.Add(new
+            {
+                // Historical chart data
+                Month = monthStart.ToString("MMM"),
+                Year = monthStart.Year,
+
+                MonthlyOrders = monthlyOrders,
+                TotalOrders = cumulativeOrders,
+                PendingOrders = pendingOrders,
+                CompletedOrders = completedOrders,
+
+                // Current summary card data
+                CurrentMonthOrders = currentMonthOrders,
+                AllTimeTotalOrders = allTimeTotalOrders,
+                CurrentPendingOrders = currentPendingOrders,
+                CurrentCompletedOrders = currentCompletedOrders
+            });
+
+        }
+
+        return Ok(result);
+    }
+
 }

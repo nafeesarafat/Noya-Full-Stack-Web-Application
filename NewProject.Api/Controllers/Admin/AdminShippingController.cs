@@ -57,8 +57,7 @@ public class AdminShippingController : ControllerBase
             Name = request.Name.Trim(),
             Description = request.Description?.Trim() ?? "",
             BaseCharge = request.BaseCharge,
-            EstimatedDeliveryDays =
-                request.EstimatedDeliveryDays,
+            EstimatedDeliveryDays = request.EstimatedDeliveryDays,
             IsActive = request.IsActive
         };
 
@@ -106,10 +105,9 @@ public class AdminShippingController : ControllerBase
         return Ok(method);
     }
 
-    // =========================================
+   
     // SHIPPING ZONES
-    // =========================================
-
+   
     [HttpGet("zones")]
     public async Task<IActionResult> GetZones(
         CancellationToken ct)
@@ -171,9 +169,9 @@ public class AdminShippingController : ControllerBase
         return Ok(zone);
     }
 
-    // =========================================
+     
     // DELIVERY CHARGES
-    // =========================================
+     
 
     [HttpGet("charges")]
     public async Task<IActionResult> GetCharges(
@@ -364,9 +362,9 @@ public class AdminShippingController : ControllerBase
     }
 }
 
-// =============================================
+ 
 // REQUEST DTOs
-// =============================================
+  
 
 public class ShippingMethodRequest
 {

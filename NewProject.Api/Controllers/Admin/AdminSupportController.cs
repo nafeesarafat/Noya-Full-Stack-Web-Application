@@ -1,4 +1,5 @@
 
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,10 @@ public class AdminSupportController : ControllerBase
     {
         _db = db;
     }
+
+    // =========================================
+    // OLD SUPPORT SYSTEM - PRESERVED
+    // =========================================
 
     [HttpGet]
     public async Task<IActionResult> GetMessages(
@@ -80,20 +85,15 @@ public class AdminSupportController : ControllerBase
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetMessage(
-        int id,
-        CancellationToken ct)
+        int id, CancellationToken ct)
     {
         var message = await _db.SupportMessages
             .AsNoTracking()
             .FirstOrDefaultAsync(x => x.Id == id, ct);
 
-        if (message == null)
-            return NotFound(new
-            {
-                message = "Support message not found."
-            });
-
-        return Ok(message);
+        return message == null
+            ? NotFound()
+            : Ok(message);
     }
 
     [HttpPut("{id:int}/reply")]
@@ -131,10 +131,7 @@ public class AdminSupportController : ControllerBase
             await _db.SaveChangesAsync(ct);
         }
 
-        return Ok(new
-        {
-            message = "Reply saved successfully."
-        });
+        return Ok(new { message = "Reply saved successfully." });
     }
 
     [HttpPut("{id:int}/status")]
@@ -145,17 +142,11 @@ public class AdminSupportController : ControllerBase
     {
         string[] validStatuses =
         {
-            "New",
-            "InProgress",
-            "Replied",
-            "Closed"
+            "New", "InProgress", "Replied", "Closed"
         };
 
         if (!validStatuses.Contains(request.Status))
-            return BadRequest(new
-            {
-                message = "Invalid support status."
-            });
+            return BadRequest(new { message = "Invalid status." });
 
         var message = await _db.SupportMessages
             .FirstOrDefaultAsync(x => x.Id == id, ct);
@@ -167,22 +158,207 @@ public class AdminSupportController : ControllerBase
 
         await _db.SaveChangesAsync(ct);
 
+        return Ok(new { message = "Status updated." });
+    }
+
+    // =========================================
+    // MESSENGER ADMIN INBOX
+    // =========================================
+
+    // CONVERSATION LIST
+
+    [HttpGet("chat")]
+    public async Task<IActionResult> GetConversations(
+        [FromQuery] string? search,
+        CancellationToken ct)
+    {
+        try
+        {
+            var query = _db.SupportConversations
+                .AsNoTracking()
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+
+                query = query.Where(x =>
+                    x.Customer.FullName.Contains(search) ||
+                    x.Customer.Email.Contains(search));
+            }
+
+            var conversations = await query
+                .OrderByDescending(x => x.UpdatedAtUtc)
+                .Select(x => new
+                {
+                    x.Id,
+
+                    CustomerName = x.Customer.FullName,
+                    CustomerEmail = x.Customer.Email,
+                    CustomerAvatar = x.Customer.ProfileImage,
+
+                    x.Status,
+                    x.UpdatedAtUtc,
+
+                    UnreadCount = x.Messages.Count(m =>
+                        m.SenderRole == "Customer" &&
+                        !m.IsReadByAdmin),
+
+                    LastMessage = x.Messages
+                        .OrderByDescending(m => m.SentAtUtc)
+                        .Select(m => m.Content)
+                        .FirstOrDefault(),
+
+                    LastSenderRole = x.Messages
+                        .OrderByDescending(m => m.SentAtUtc)
+                        .Select(m => m.SenderRole)
+                        .FirstOrDefault()
+                })
+                .ToListAsync(ct);
+
+            return Ok(new
+            {
+                Total = conversations.Count,
+                Unread = conversations.Sum(x => x.UnreadCount),
+                Conversations = conversations
+            });
+        }
+        catch (Exception ex)
+        {
+            // Log actual server-side exception.
+            HttpContext.RequestServices
+                .GetRequiredService<ILogger<AdminSupportController>>()
+                .LogError(ex, "Failed to load admin support conversations.");
+
+            return StatusCode(500, new
+            {
+                message = "Unable to load support conversations."
+            });
+        }
+    }
+
+
+    // OPEN CONVERSATION AND MARK CUSTOMER MESSAGES READ
+
+    [HttpGet("chat/{id:int}")]
+    public async Task<IActionResult> GetConversation(
+        int id,
+        CancellationToken ct)
+    {
+        var conversation = await _db.SupportConversations
+            .Include(x => x.Customer)
+            .Include(x => x.Messages)
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+
+        if (conversation == null)
+            return NotFound();
+
+        foreach (var message in conversation.Messages.Where(
+            x => x.SenderRole == "Customer" &&
+                 !x.IsReadByAdmin))
+        {
+            message.IsReadByAdmin = true;
+        }
+
+        await _db.SaveChangesAsync(ct);
+
         return Ok(new
         {
-            message = "Support status updated."
+            conversation.Id,
+            CustomerName = conversation.Customer.FullName,
+            CustomerEmail = conversation.Customer.Email,
+            CustomerAvatar = conversation.Customer.ProfileImage,
+            conversation.Status,
+
+            Messages = conversation.Messages
+                .OrderBy(x => x.SentAtUtc)
+                .Select(x => new
+                {
+                    x.Id,
+                    x.Content,
+                    x.SenderRole,
+                    x.SentAtUtc,
+                    x.IsReadByAdmin,
+                    x.IsReadByCustomer
+                })
+        });
+    }
+
+    // ADMIN SENDS REPLY
+    // Status changes automatically to Replied.
+
+    [HttpPost("chat/{id:int}/reply")]
+    public async Task<IActionResult> SendReply(
+        int id,
+        AdminChatReplyRequest request,
+        CancellationToken ct)
+    {
+        if (!ModelState.IsValid)
+            return ValidationProblem(ModelState);
+
+        var conversation = await _db.SupportConversations
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+
+        if (conversation == null)
+            return NotFound();
+
+        var now = DateTime.UtcNow;
+
+        var message = new SupportChatMessage
+        {
+            ConversationId = conversation.Id,
+            SenderUserId = null,
+            SenderRole = "Admin",
+            Content = request.Content.Trim(),
+            SentAtUtc = now,
+            IsReadByAdmin = true,
+            IsReadByCustomer = false
+        };
+
+        conversation.Status = "Replied";
+        conversation.UpdatedAtUtc = now;
+
+        _db.SupportChatMessages.Add(message);
+
+        await _db.SaveChangesAsync(ct);
+
+        _db.Notifications.Add(new Notification
+        {
+            UserId = conversation.CustomerId,
+            Title = "New NOYA Support reply",
+            Message = "Our support team has replied to your conversation.",
+            Type = "Support",
+            CreatedAtUtc = now
+        });
+
+        await _db.SaveChangesAsync(ct);
+
+        return Ok(new
+        {
+            success = true,
+            messageId = message.Id,
+            status = conversation.Status,
+            sentAtUtc = message.SentAtUtc
         });
     }
 }
 
 public class SupportReplyRequest
 {
-    [System.ComponentModel.DataAnnotations.Required]
-    [System.ComponentModel.DataAnnotations.StringLength(4000)]
+    [Required]
+    [StringLength(4000)]
     public string Reply { get; set; } = "";
 }
 
 public class SupportStatusRequest
 {
-    [System.ComponentModel.DataAnnotations.Required]
+    [Required]
     public string Status { get; set; } = "";
+}
+
+public class AdminChatReplyRequest
+{
+    [Required]
+    [StringLength(4000, MinimumLength = 1)]
+    public string Content { get; set; } = "";
 }
