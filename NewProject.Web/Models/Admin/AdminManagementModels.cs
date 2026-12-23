@@ -11,7 +11,6 @@ public class OrderStatistics
     public int Shipped { get; set; }
     public int Delivered { get; set; }
     public int Cancelled { get; set; }
-    public int Returned { get; set; }
     public decimal Revenue { get; set; }
 }
 
@@ -47,19 +46,6 @@ public class ShippingMethodDto
     public string Description { get; set; } = "";
     public decimal BaseCharge { get; set; }
     public int EstimatedDeliveryDays { get; set; }
-}
-
-public class RefundDto
-{
-    public int Id { get; set; }
-    public int OrderId { get; set; }
-    public string? OrderNumber { get; set; }
-    public string? CustomerName { get; set; }
-    public decimal Amount { get; set; }
-    public string Reason { get; set; } = "";
-    public string Status { get; set; } = "";
-    public string? AdminNote { get; set; }
-    public DateTime RequestedAtUtc { get; set; }
 }
 
 public class InventoryOverview
@@ -150,15 +136,6 @@ public class AdminCustomerRow
     public int TotalReviews { get; set; }
 }
 
-public class CustomerGroupDto
-{
-    public int Id { get; set; }
-    public string Name { get; set; } = "";
-    public string Description { get; set; } = "";
-    public DateTime CreatedAtUtc { get; set; }
-    public int MemberCount { get; set; }
-}
-
 public class CustomerReviewDto
 {
     public int Id { get; set; }
@@ -180,7 +157,6 @@ public class CustomerDetailResponse
     public int TotalReviews { get; set; }
     public List<CustomerOrderRow> Orders { get; set; } = [];
     public List<CustomerReviewDto> Reviews { get; set; } = [];
-    public List<CustomerGroupDto> Groups { get; set; } = [];
 }
 
 public class CustomerDetail

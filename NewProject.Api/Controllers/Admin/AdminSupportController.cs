@@ -21,147 +21,6 @@ public class AdminSupportController : ControllerBase
     }
 
     // =========================================
-    // OLD SUPPORT SYSTEM - PRESERVED
-    // =========================================
-
-    [HttpGet]
-    public async Task<IActionResult> GetMessages(
-        [FromQuery] string? status,
-        [FromQuery] string? search,
-        [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 20,
-        CancellationToken ct = default)
-    {
-        page = Math.Max(1, page);
-        pageSize = Math.Clamp(pageSize, 1, 100);
-
-        var query = _db.SupportMessages
-            .AsNoTracking()
-            .AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(status))
-            query = query.Where(x => x.Status == status);
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            search = search.Trim();
-
-            query = query.Where(x =>
-                x.Name.Contains(search) ||
-                x.Email.Contains(search) ||
-                x.Subject.Contains(search));
-        }
-
-        var total = await query.CountAsync(ct);
-
-        var messages = await query
-            .OrderByDescending(x => x.CreatedAtUtc)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .Select(x => new
-            {
-                x.Id,
-                x.UserId,
-                x.Name,
-                x.Email,
-                x.Subject,
-                x.Message,
-                x.Type,
-                x.Status,
-                x.AdminReply,
-                x.CreatedAtUtc,
-                x.RepliedAtUtc
-            })
-            .ToListAsync(ct);
-
-        return Ok(new
-        {
-            Total = total,
-            Page = page,
-            PageSize = pageSize,
-            Messages = messages
-        });
-    }
-
-    [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetMessage(
-        int id, CancellationToken ct)
-    {
-        var message = await _db.SupportMessages
-            .AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Id == id, ct);
-
-        return message == null
-            ? NotFound()
-            : Ok(message);
-    }
-
-    [HttpPut("{id:int}/reply")]
-    public async Task<IActionResult> Reply(
-        int id,
-        SupportReplyRequest request,
-        CancellationToken ct)
-    {
-        if (!ModelState.IsValid)
-            return ValidationProblem(ModelState);
-
-        var message = await _db.SupportMessages
-            .FirstOrDefaultAsync(x => x.Id == id, ct);
-
-        if (message == null)
-            return NotFound();
-
-        message.AdminReply = request.Reply.Trim();
-        message.Status = "Replied";
-        message.RepliedAtUtc = DateTime.UtcNow;
-
-        await _db.SaveChangesAsync(ct);
-
-        if (message.UserId.HasValue)
-        {
-            _db.Notifications.Add(new Notification
-            {
-                UserId = message.UserId,
-                Title = "Support reply received",
-                Message = $"Our support team replied to: {message.Subject}",
-                Type = "Support",
-                CreatedAtUtc = DateTime.UtcNow
-            });
-
-            await _db.SaveChangesAsync(ct);
-        }
-
-        return Ok(new { message = "Reply saved successfully." });
-    }
-
-    [HttpPut("{id:int}/status")]
-    public async Task<IActionResult> UpdateStatus(
-        int id,
-        SupportStatusRequest request,
-        CancellationToken ct)
-    {
-        string[] validStatuses =
-        {
-            "New", "InProgress", "Replied", "Closed"
-        };
-
-        if (!validStatuses.Contains(request.Status))
-            return BadRequest(new { message = "Invalid status." });
-
-        var message = await _db.SupportMessages
-            .FirstOrDefaultAsync(x => x.Id == id, ct);
-
-        if (message == null)
-            return NotFound();
-
-        message.Status = request.Status;
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new { message = "Status updated." });
-    }
-
-    // =========================================
     // MESSENGER ADMIN INBOX
     // =========================================
 
@@ -183,8 +42,11 @@ public class AdminSupportController : ControllerBase
                 search = search.Trim();
 
                 query = query.Where(x =>
-                    x.Customer.FullName.Contains(search) ||
-                    x.Customer.Email.Contains(search));
+                    (x.Customer != null &&
+                     (x.Customer.FullName.Contains(search) ||
+                      x.Customer.Email.Contains(search))) ||
+                    (x.GuestName != null && x.GuestName.Contains(search)) ||
+                    (x.GuestEmail != null && x.GuestEmail.Contains(search)));
             }
 
             var conversations = await query
@@ -193,9 +55,15 @@ public class AdminSupportController : ControllerBase
                 {
                     x.Id,
 
-                    CustomerName = x.Customer.FullName,
-                    CustomerEmail = x.Customer.Email,
-                    CustomerAvatar = x.Customer.ProfileImage,
+                    CustomerName = x.Customer != null
+                        ? x.Customer.FullName
+                        : x.GuestName ?? "Guest customer",
+                    CustomerEmail = x.Customer != null
+                        ? x.Customer.Email
+                        : x.GuestEmail ?? "",
+                    CustomerAvatar = x.Customer != null
+                        ? x.Customer.ProfileImage
+                        : null,
 
                     x.Status,
                     x.UpdatedAtUtc,
@@ -265,9 +133,16 @@ public class AdminSupportController : ControllerBase
         return Ok(new
         {
             conversation.Id,
-            CustomerName = conversation.Customer.FullName,
-            CustomerEmail = conversation.Customer.Email,
-            CustomerAvatar = conversation.Customer.ProfileImage,
+            CustomerName = conversation.Customer != null
+                ? conversation.Customer.FullName
+                : conversation.GuestName ?? "Guest customer",
+            CustomerEmail = conversation.Customer != null
+                ? conversation.Customer.Email
+                : conversation.GuestEmail ?? "",
+            CustomerAvatar = conversation.Customer != null
+                ? conversation.Customer.ProfileImage
+                : null,
+            conversation.Subject,
             conversation.Status,
 
             Messages = conversation.Messages
@@ -282,6 +157,26 @@ public class AdminSupportController : ControllerBase
                     x.IsReadByCustomer
                 })
         });
+    }
+
+    [HttpDelete("chat/{id:int}")]
+    public async Task<IActionResult> DeleteConversation(
+        int id,
+        CancellationToken ct)
+    {
+        if (id <= 0)
+            return BadRequest(new { message = "Invalid conversation." });
+
+        var conversation = await _db.SupportConversations
+            .FirstOrDefaultAsync(x => x.Id == id, ct);
+
+        if (conversation == null)
+            return NotFound(new { message = "Conversation not found." });
+
+        _db.SupportConversations.Remove(conversation);
+        await _db.SaveChangesAsync(ct);
+
+        return NoContent();
     }
 
     // ADMIN SENDS REPLY
@@ -320,16 +215,17 @@ public class AdminSupportController : ControllerBase
 
         _db.SupportChatMessages.Add(message);
 
-        await _db.SaveChangesAsync(ct);
-
-        _db.Notifications.Add(new Notification
+        if (conversation.CustomerId.HasValue)
         {
-            UserId = conversation.CustomerId,
-            Title = "New NOYA Support reply",
-            Message = "Our support team has replied to your conversation.",
-            Type = "Support",
-            CreatedAtUtc = now
-        });
+            _db.Notifications.Add(new Notification
+            {
+                UserId = conversation.CustomerId,
+                Title = "New NOYA Support reply",
+                Message = "Our support team has replied to your conversation.",
+                Type = "Support",
+                CreatedAtUtc = now
+            });
+        }
 
         await _db.SaveChangesAsync(ct);
 

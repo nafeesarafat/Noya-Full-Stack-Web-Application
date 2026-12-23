@@ -29,27 +29,16 @@ public class CustomersModel : PageModel
 
     public CustomerListResponse Result { get; set; } = new();
 
-    public List<CustomerGroupDto> Groups { get; set; } = [];
-
     public List<CustomerReviewDto> Reviews { get; set; } = [];
 
     [BindProperty]
     public int CustomerId { get; set; }
 
     [BindProperty]
-    public int GroupId { get; set; }
-
-    [BindProperty]
     public int ReviewId { get; set; }
 
     [BindProperty]
     public string ReviewStatus { get; set; } = "";
-
-    [BindProperty]
-    public string GroupName { get; set; } = "";
-
-    [BindProperty]
-    public string GroupDescription { get; set; } = "";
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -68,68 +57,6 @@ public class CustomersModel : PageModel
     public async Task<IActionResult> OnPostUnblockAsync(CancellationToken ct)
     {
         return await UpdateCustomerStatusAsync("unblock", "Customer unblocked successfully.", ct);
-    }
-
-    public async Task<IActionResult> OnPostCreateGroupAsync(CancellationToken ct)
-    {
-        if (!IsAdmin())
-            return Redirect("/login");
-
-        try
-        {
-            await _api.PostAsync(
-                "api/admin/customers/groups",
-                new { Name = GroupName, Description = GroupDescription },
-                GetToken(), ct);
-
-            TempData["SuccessMessage"] = "Customer group created.";
-        }
-        catch (HttpRequestException ex)
-        {
-            TempData["ErrorMessage"] = ex.Message;
-        }
-
-        return Redirect("/admin/customers?Tab=groups");
-    }
-
-    public async Task<IActionResult> OnPostDeleteGroupAsync(int id, CancellationToken ct)
-    {
-        if (!IsAdmin())
-            return Redirect("/login");
-
-        try
-        {
-            await _api.DeleteAsync($"api/admin/customers/groups/{id}", GetToken(), ct);
-            TempData["SuccessMessage"] = "Customer group deleted.";
-        }
-        catch (HttpRequestException ex)
-        {
-            TempData["ErrorMessage"] = ex.Message;
-        }
-
-        return Redirect("/admin/customers?Tab=groups");
-    }
-
-    public async Task<IActionResult> OnPostAddMemberAsync(CancellationToken ct)
-    {
-        if (!IsAdmin())
-            return RedirectToPage("/LoginPage");
-
-        try
-        {
-            await _api.PostAsync(
-                $"api/admin/customers/groups/{GroupId}/members",
-                new { UserId = CustomerId },
-                GetToken(), ct);
-
-            TempData["SuccessMessage"] = "Customer added to group.";
-        }
-        catch (HttpRequestException ex)
-        {
-            TempData["ErrorMessage"] = ex.Message;
-        }
-
-        return Redirect("/admin/customers?Tab=groups");
     }
 
     public async Task<IActionResult> OnPostReviewAsync(CancellationToken ct)
@@ -192,11 +119,6 @@ public class CustomersModel : PageModel
 
             switch (Tab.ToLowerInvariant())
             {
-                case "groups":
-                    Groups = await _api.GetAsync<List<CustomerGroupDto>>(
-                        "api/admin/customers/groups", token, ct);
-                    break;
-
                 case "reviews":
                     Reviews = await _api.GetAsync<List<CustomerReviewDto>>(
                         "api/admin/customers/reviews", token, ct);

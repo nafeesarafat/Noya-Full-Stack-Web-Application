@@ -31,3 +31,42 @@ public class RecentOrderItem
 
     public DateTime CreatedAtUtc { get; set; }
 }
+
+
+
+public class OrderAnalyticsData
+{
+    public List<OrderAnalyticsItem> Daily { get; set; } = [];
+
+    public List<OrderAnalyticsItem> Monthly { get; set; } = [];
+
+    public List<OrderAnalyticsItem> SixMonths { get; set; } = [];
+
+    public List<OrderAnalyticsItem> Yearly { get; set; } = [];
+
+    public OrderAnalyticsSummary Summary { get; set; } = new();
+}
+
+public class OrderAnalyticsItem
+{
+    public DateTime PeriodStart { get; set; }
+
+    public string Label { get; set; } = "";
+
+    public int Orders { get; set; }
+
+    public int PendingOrders { get; set; }
+
+    public int CompletedOrders { get; set; }
+}
+
+public class OrderAnalyticsSummary
+{
+    public int CurrentMonthOrders { get; set; }
+
+    public int AllTimeTotalOrders { get; set; }
+
+    public int CurrentPendingOrders { get; set; }
+
+    public int CurrentCompletedOrders { get; set; }
+}

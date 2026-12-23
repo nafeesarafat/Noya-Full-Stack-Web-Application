@@ -119,6 +119,155 @@
 
 </section>
 
+<!-- NOYA ORDER ANALYTICS -->
+
+<section class="noya-order-analytics" id="order-analytics">
+
+    <div class="noya-analytics-header">
+
+        <div>
+            <h2>Order Analytics</h2>
+            <p>Track your store's order performance over time</p>
+        </div>
+
+        <div class="noya-analytics-period">
+            <i class="fa-regular fa-calendar"></i>
+
+            <select id="noyaAnalyticsPeriod"
+                    aria-label="Analytics time period">
+
+                <option value="daily" selected>Daily (Last 30 Days)</option>
+                <option value="monthly">Monthly (Last 12 Months)</option>
+                <option value="sixMonths">Last 6 Months</option>
+                <option value="yearly">Yearly (Last 5 Years)</option>
+
+            </select>
+        </div>
+
+    </div>
+
+    <!-- FOUR ANALYTICS PARAMETERS -->
+
+    <div class="noya-analytics-summary">
+
+        <div class="noya-analytics-item">
+            <span class="noya-analytics-dot monthly"></span>
+            <span class="noya-analytics-label">Monthly Orders</span>
+            <strong id="noyaMonthlyValue">0</strong>
+        </div>
+
+        <div class="noya-analytics-item">
+            <span class="noya-analytics-dot total"></span>
+            <span class="noya-analytics-label">Total Orders</span>
+            <strong id="noyaTotalValue">0</strong>
+        </div>
+
+        <div class="noya-analytics-item">
+            <span class="noya-analytics-dot pending"></span>
+            <span class="noya-analytics-label">Pending Orders</span>
+            <strong id="noyaPendingValue">0</strong>
+        </div>
+
+        <div class="noya-analytics-item">
+            <span class="noya-analytics-dot completed"></span>
+            <span class="noya-analytics-label">Completed Orders</span>
+            <strong id="noyaCompletedValue">0</strong>
+        </div>
+
+    </div>
+
+    <!-- GRAPH -->
+
+    <div class="noya-analytics-chart-container">
+
+        <div class="noya-analytics-chart-heading">
+
+            <div>
+                <h3>Order Performance</h3>
+                <span id="noyaAnalyticsChartDescription">Daily order distribution</span>
+            </div>
+
+            <div class="noya-chart-legend">
+
+                <span>
+                    <i class="monthly"></i>
+                    Orders
+                </span>
+
+                <span>
+                    <i class="pending"></i>
+                    Pending
+                </span>
+
+                <span>
+                    <i class="completed"></i>
+                    Completed
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="noya-chart-wrapper">
+
+            <svg id="noyaOrderChart"
+                 viewBox="0 0 1000 340"
+                 preserveAspectRatio="none"
+                 role="img"
+                 aria-label="Order, pending and completed order trends">
+
+                <defs>
+
+                    <linearGradient id="monthlyGradient"
+                                    x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%"
+                              stop-color="#25A9E0"
+                              stop-opacity=".22" />
+                        <stop offset="100%"
+                              stop-color="#25A9E0"
+                              stop-opacity="0" />
+                    </linearGradient>
+
+                </defs>
+
+                <g id="noyaChartGrid"></g>
+                <g id="noyaChartAreas"></g>
+                <g id="noyaChartLines"></g>
+                <g id="noyaChartNodes"></g>
+                <g id="noyaChartLabels"></g>
+
+            </svg>
+
+            <div id="noyaChartTooltip"
+                 class="noya-chart-tooltip"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+        </div>
+
+        <div id="noyaChartEmpty"
+             class="noya-chart-empty"
+             hidden>
+            No order analytics available.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END NOYA ORDER ANALYTICS -->
+
+<script id="noyaOrderAnalyticsData" type="application/json">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.OrderAnalytics))
+</script>
+
+<script src="~/js/Admin/noya-order-analytics.js"
+        asp-append-version="true">
+</script>
+
+
 <!-- RECENT ORDERS -->
 
 <section class="sn-panel sn-table-panel"

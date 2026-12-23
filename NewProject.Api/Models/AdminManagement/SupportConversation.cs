@@ -8,12 +8,18 @@ public class SupportConversation
 {
     public int Id { get; set; }
 
-    public int CustomerId { get; set; }
+    public int? CustomerId { get; set; }
 
-    public User Customer { get; set; } = null!;
+    public User? Customer { get; set; }
 
     [MaxLength(150)]
     public string Subject { get; set; } = "NOYA Support";
+
+    [MaxLength(150)]
+    public string? GuestName { get; set; }
+
+    [MaxLength(256)]
+    public string? GuestEmail { get; set; }
 
     [MaxLength(30)]
     public string Status { get; set; } = "New";

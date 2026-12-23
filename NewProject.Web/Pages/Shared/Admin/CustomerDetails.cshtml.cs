@@ -16,6 +16,24 @@ public class CustomerDetailsModel : PageModel
 
     public CustomerDetailResponse Result { get; set; } = new();
 
+    [BindProperty]
+    public string FullName { get; set; } = "";
+
+    [BindProperty]
+    public string Email { get; set; } = "";
+
+    [BindProperty]
+    public string? PhoneNumber { get; set; }
+
+    [BindProperty]
+    public DateTime? DateOfBirth { get; set; }
+
+    [BindProperty]
+    public string? Gender { get; set; }
+
+    [BindProperty]
+    public bool IsActive { get; set; } = true;
+
     public async Task<IActionResult> OnGetAsync(
         int id,
         CancellationToken ct)
@@ -39,6 +57,56 @@ public class CustomerDetailsModel : PageModel
             return Redirect("/admin/customers");
         }
 
+        LoadEditFields();
+
         return Page();
+    }
+
+    public async Task<IActionResult> OnPostUpdateAsync(
+        int id,
+        CancellationToken ct)
+    {
+        var token = HttpContext.Session.GetString("AuthToken");
+
+        if (string.IsNullOrWhiteSpace(token) ||
+            HttpContext.Session.GetString("UserRole") != "Admin")
+        {
+            return RedirectToPage("/LoginPage");
+        }
+
+        try
+        {
+            await _api.PutAsync(
+                $"api/admin/customers/{id}",
+                new
+                {
+                    FullName,
+                    Email,
+                    PhoneNumber,
+                    DateOfBirth,
+                    Gender,
+                    IsActive
+                },
+                token,
+                ct);
+
+            TempData["SuccessMessage"] = "Customer information updated successfully.";
+        }
+        catch (HttpRequestException ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+        }
+
+        return RedirectToPage(new { id });
+    }
+
+    private void LoadEditFields()
+    {
+        FullName = Result.Customer.FullName;
+        Email = Result.Customer.Email;
+        PhoneNumber = Result.Customer.PhoneNumber;
+        DateOfBirth = Result.Customer.DateOfBirth;
+        Gender = Result.Customer.Gender;
+        IsActive = Result.Customer.IsActive;
     }
 }

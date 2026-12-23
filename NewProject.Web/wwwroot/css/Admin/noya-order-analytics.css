@@ -1,0 +1,408 @@
+﻿
+/* ==========================================
+   NOYA ORDER ANALYTICS
+   Premium White Dashboard Chart
+========================================== */
+
+.noya-order-analytics {
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 22px;
+    background: #ffffff !important;
+    color: #172033;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .045);
+    /* Allow tooltip to escape the chart card. */
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.noya-analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+    .noya-analytics-header h2 {
+        margin: 0 0 5px;
+        color: #172033;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .noya-analytics-header p {
+        margin: 0;
+        color: #8792a2;
+        font-size: 12px;
+    }
+
+/* ==========================================
+   PERIOD SELECTOR
+========================================== */
+
+.noya-analytics-period {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: #ffffff;
+    border: 1px solid #e6eaf0;
+    border-radius: 7px;
+    color: #667085;
+}
+
+    .noya-analytics-period select {
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: #344054;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+        .noya-analytics-period select:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.noya-analytics-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.noya-analytics-item {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 10px 1fr;
+    column-gap: 9px;
+    row-gap: 7px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+.noya-analytics-dot {
+    width: 9px;
+    height: 9px;
+    margin-top: 3px;
+    border-radius: 50%;
+    grid-row: span 2;
+    flex-shrink: 0;
+}
+
+    .noya-analytics-dot.monthly,
+    .noya-chart-legend .monthly {
+        background: #25a9e0;
+    }
+
+    .noya-analytics-dot.total,
+    .noya-chart-legend .total {
+        background: #9675e8;
+    }
+
+    .noya-analytics-dot.pending,
+    .noya-chart-legend .pending {
+        background: #f59e0b;
+    }
+
+    .noya-analytics-dot.completed,
+    .noya-chart-legend .completed {
+        background: #16b978;
+    }
+
+.noya-analytics-label {
+    color: #7b8494;
+    font-size: 11px;
+}
+
+.noya-analytics-item strong {
+    color: #172033;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -.7px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   CHART PANEL
+========================================== */
+
+.noya-analytics-chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 15px 10px;
+    background: #ffffff;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+.noya-analytics-chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+    .noya-analytics-chart-heading h3 {
+        margin: 0 0 4px;
+        color: #263247;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .noya-analytics-chart-heading span {
+        color: #929baa;
+        font-size: 10px;
+    }
+
+/* ==========================================
+   LEGEND
+========================================== */
+
+.noya-chart-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+    .noya-chart-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #687386;
+        font-size: 10px;
+    }
+
+    .noya-chart-legend i {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+/* ==========================================
+   CHART WRAPPER
+========================================== */
+
+.noya-chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    min-width: 0;
+    overflow: visible;
+}
+
+#noyaOrderChart {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+    /* ==========================================
+   GRID
+========================================== */
+
+    #noyaOrderChart .chart-grid-line {
+        stroke: #edf0f4;
+        stroke-width: 1;
+    }
+
+    #noyaOrderChart .chart-axis-label {
+        fill: #929baa;
+        font-size: 12px;
+        font-family: inherit;
+    }
+
+    /* ==========================================
+   LINES
+========================================== */
+
+    #noyaOrderChart .chart-line {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+    }
+
+    #noyaOrderChart .chart-area {
+        stroke: none;
+        pointer-events: none;
+    }
+
+    /* ==========================================
+   NODES
+========================================== */
+
+    #noyaOrderChart .chart-node {
+        stroke: #ffffff;
+        stroke-width: 2.5;
+        cursor: pointer;
+        transition: r .15s ease, stroke-width .15s ease;
+    }
+
+        #noyaOrderChart .chart-node:hover,
+        #noyaOrderChart .chart-node:focus {
+            stroke-width: 3.5;
+            outline: none;
+        }
+
+        #noyaOrderChart .chart-node:focus-visible {
+            stroke: #172033;
+            stroke-width: 3;
+        }
+
+/* ==========================================
+   TOOLTIP
+========================================== */
+
+.noya-chart-tooltip {
+    position: absolute;
+    z-index: 100;
+    display: block;
+    width: max-content;
+    min-width: 170px;
+    max-width: min(230px, calc(100% - 16px));
+    padding: 12px 14px;
+    background: #172033;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .20);
+    font-size: 11px;
+    line-height: 1.8;
+    pointer-events: none;
+    /* Position is fully controlled by JavaScript. */
+    transform: none;
+    box-sizing: border-box;
+}
+
+    .noya-chart-tooltip[hidden] {
+        display: none !important;
+    }
+
+    .noya-chart-tooltip > strong {
+        display: block;
+        margin-bottom: 7px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .noya-chart-tooltip .noya-tooltip-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        white-space: nowrap;
+    }
+
+        .noya-chart-tooltip .noya-tooltip-row span {
+            font-size: 11px;
+        }
+
+        .noya-chart-tooltip .noya-tooltip-row strong {
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.noya-chart-empty {
+    padding: 35px;
+    color: #8792a2;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE: TABLET
+========================================== */
+
+@media (max-width: 900px) {
+    .noya-analytics-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .noya-chart-wrapper {
+        height: 280px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE: MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+    .noya-order-analytics {
+        padding: 14px;
+    }
+
+    .noya-analytics-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .noya-analytics-summary {
+        gap: 8px;
+    }
+
+    .noya-analytics-item {
+        padding: 11px;
+    }
+
+        .noya-analytics-item strong {
+            font-size: 19px;
+        }
+
+    .noya-analytics-chart-container {
+        padding: 12px 7px;
+    }
+
+    .noya-chart-wrapper {
+        height: 230px;
+    }
+
+    .noya-analytics-chart-heading {
+        align-items: flex-start;
+    }
+
+    .noya-chart-legend {
+        gap: 9px;
+    }
+
+        .noya-chart-legend span {
+            font-size: 9px;
+        }
+
+    #noyaOrderChart .chart-axis-label {
+        font-size: 11px;
+    }
+}

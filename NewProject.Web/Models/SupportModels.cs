@@ -40,5 +40,10 @@ public class SupportMessageListDto
     public int Total { get; set; }
     public int Page { get; set; }
     public int PageSize { get; set; }
+    public int NewCount { get; set; }
+    public int InProgressCount { get; set; }
+    public int RepliedCount { get; set; }
+    public int ClosedCount { get; set; }
+
     public List<SupportMessageDto> Messages { get; set; } = [];
 }

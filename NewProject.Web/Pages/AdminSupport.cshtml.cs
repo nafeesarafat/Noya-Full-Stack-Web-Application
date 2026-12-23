@@ -6,6 +6,7 @@ using NewProject.UI.Services;
 
 namespace NewProject.UI.Pages;
 
+[IgnoreAntiforgeryToken]
 public class AdminSupportModel : PageModel
 {
     private readonly AdminManagementApiClient _api;
@@ -15,19 +16,7 @@ public class AdminSupportModel : PageModel
         _api = api;
     }
 
-    public SupportMessageListDto Result { get; set; } = new();
-
-    [BindProperty]
-    public int MessageId { get; set; }
-
-    [BindProperty]
-    public string Reply { get; set; } = "";
-
-    [BindProperty]
-    public string NewStatus { get; set; } = "";
-
-    [BindProperty(SupportsGet = true)]
-    public string? Status { get; set; }
+    public SupportConversationListDto Result { get; set; } = new();
 
     public string? ErrorMessage { get; set; }
 
@@ -44,91 +33,147 @@ public class AdminSupportModel : PageModel
         if (!IsAdmin)
             return RedirectToPage("/LoginPage");
 
-        await LoadMessagesAsync(ct);
-
-        return Page();
-    }
-
-    public async Task<IActionResult> OnPostReplyAsync(
-        CancellationToken ct)
-    {
-        if (!IsAdmin)
-            return RedirectToPage("/LoginPage");
-
-        if (MessageId <= 0 ||
-            string.IsNullOrWhiteSpace(Reply))
-        {
-            TempData["ErrorMessage"] =
-                "A valid message and reply are required.";
-
-            return RedirectToPage(new { Status });
-        }
-
         try
         {
-            await _api.PutAsync(
-                $"api/admin/support/{MessageId}/reply",
-                new { Reply },
-                Token,
-                ct);
-
-            TempData["SuccessMessage"] =
-                "Reply saved successfully.";
-        }
-        catch (HttpRequestException ex)
-        {
-            TempData["ErrorMessage"] = ex.Message;
-        }
-
-        return RedirectToPage(new { Status });
-    }
-
-    public async Task<IActionResult> OnPostStatusAsync(
-        CancellationToken ct)
-    {
-        if (!IsAdmin)
-            return RedirectToPage("/LoginPage");
-
-        try
-        {
-            await _api.PutAsync(
-                $"api/admin/support/{MessageId}/status",
-                new { Status = NewStatus },
-                Token,
-                ct);
-
-            TempData["SuccessMessage"] =
-                "Message status updated.";
-        }
-        catch (HttpRequestException ex)
-        {
-            TempData["ErrorMessage"] = ex.Message;
-        }
-
-        return RedirectToPage(new { Status });
-    }
-
-    private async Task LoadMessagesAsync(
-        CancellationToken ct)
-    {
-        try
-        {
-            var url = "api/admin/support?page=1&pageSize=100";
-
-            if (!string.IsNullOrWhiteSpace(Status))
-            {
-                url += "&status=" +
-                    Uri.EscapeDataString(Status);
-            }
-
-            Result = await _api.GetAsync<SupportMessageListDto>(
-                url,
+            Result = await _api.GetAsync<SupportConversationListDto>(
+                "api/admin/support/chat",
                 Token,
                 ct);
         }
         catch (HttpRequestException ex)
         {
             ErrorMessage = ex.Message;
+        }
+
+        return Page();
+    }
+
+    // GET ONE CONVERSATION
+
+    public async Task<IActionResult> OnGetConversationAsync(
+        int id,
+        CancellationToken ct)
+    {
+        if (!IsAdmin)
+            return Unauthorized();
+
+        if (id <= 0)
+            return BadRequest();
+
+        try
+        {
+            var result =
+                await _api.GetAsync<SupportConversationDto>(
+                    $"api/admin/support/chat/{id}",
+                    Token,
+                    ct);
+
+            return new JsonResult(result);
+        }
+        catch (HttpRequestException ex)
+        {
+            return StatusCode(502, new
+            {
+                message = ex.Message
+            });
+        }
+    }
+
+    public async Task<IActionResult> OnPostDeleteAsync(
+        int id,
+        CancellationToken ct)
+    {
+        if (!IsAdmin)
+            return Unauthorized();
+
+        if (id <= 0)
+            return BadRequest(new { message = "Invalid conversation." });
+
+        try
+        {
+            await _api.DeleteAsync(
+                $"api/admin/support/chat/{id}",
+                Token,
+                ct);
+
+            return new JsonResult(new
+            {
+                success = true,
+                message = "Conversation deleted."
+            });
+        }
+        catch (HttpRequestException ex)
+        {
+            return StatusCode(502, new { message = ex.Message });
+        }
+    }
+
+    // ADMIN REPLY
+
+    public async Task<IActionResult> OnPostReplyAsync(
+        int id,
+        [FromBody] SendSupportChatMessageDto request,
+        CancellationToken ct)
+    {
+        if (!IsAdmin)
+            return Unauthorized();
+
+        if (id <= 0 ||
+            string.IsNullOrWhiteSpace(request.Content))
+        {
+            return BadRequest(new
+            {
+                message = "Please enter a message."
+            });
+        }
+
+        try
+        {
+            await _api.PostAsync(
+                $"api/admin/support/chat/{id}/reply",
+                request,
+                Token,
+                ct);
+
+            return new JsonResult(new
+            {
+                success = true,
+                message = "Reply sent successfully."
+            });
+        }
+        catch (HttpRequestException ex)
+        {
+            return StatusCode(502, new
+            {
+                message = ex.Message
+            });
+        }
+    }
+
+    // REFRESH INBOX
+
+    public async Task<IActionResult> OnGetInboxAsync(
+        CancellationToken ct)
+    {
+        if (!IsAdmin)
+            return Unauthorized();
+
+        try
+        {
+            var result =
+                await _api.GetAsync<SupportConversationListDto>(
+                    "api/admin/support/chat",
+                    Token,
+                    ct);
+
+            return new JsonResult(result);
+        }
+        catch (HttpRequestException ex)
+        {
+            return StatusCode(502, new
+            {
+                message = ex.Message
+            });
         }
     }
 }

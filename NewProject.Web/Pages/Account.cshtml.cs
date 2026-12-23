@@ -36,9 +36,9 @@ public class AccountModel : PageModel
     private string? Token =>
         HttpContext.Session.GetString("AuthToken");
 
-    // =========================================
+     
     // GET PROFILE
-    // =========================================
+     
 
     public async Task<IActionResult> OnGetAsync(
         CancellationToken ct)
@@ -63,9 +63,9 @@ public class AccountModel : PageModel
         }
     }
 
-    // =========================================
+     
     // UPDATE PROFILE
-    // =========================================
+     
 
     public async Task<IActionResult> OnPostAsync(
         CancellationToken ct)
@@ -129,9 +129,9 @@ public class AccountModel : PageModel
         }
     }
 
-    // =========================================
+     
     // LOAD PROFILE INFORMATION
-    // =========================================
+     
 
     private void LoadProfile(CustomerProfileDto profile)
     {
@@ -154,9 +154,9 @@ public class AccountModel : PageModel
         UpdatedAtUtc = profile.UpdatedAtUtc;
     }
 
-    // =========================================
+     
     // RELOAD PROFILE
-    // =========================================
+     
 
     private async Task ReloadProfileAsync(
         CancellationToken ct)
@@ -167,9 +167,9 @@ public class AccountModel : PageModel
         LoadProfile(profile);
     }
 
-    // =========================================
+     
     // LOGOUT
-    // =========================================
+     
 
     public IActionResult OnPostLogout()
     {

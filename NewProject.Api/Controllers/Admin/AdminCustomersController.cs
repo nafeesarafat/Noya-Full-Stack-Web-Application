@@ -213,20 +213,6 @@ public class AdminCustomersController : ControllerBase
             })
             .ToListAsync(ct);
 
-        var groups = await _db.CustomerGroupMembers
-            .AsNoTracking()
-            .Where(x => x.UserId == id)
-            .Join(
-                _db.CustomerGroups,
-                member => member.CustomerGroupId,
-                group => group.Id,
-                (member, group) => new
-                {
-                    group.Id,
-                    group.Name
-                })
-            .ToListAsync(ct);
-
         var validOrders = orders.Where(o =>
             o.Status != "Cancelled" &&
             o.Status != "Returned");
@@ -238,8 +224,7 @@ public class AdminCustomersController : ControllerBase
             TotalSpent = validOrders.Sum(o => o.TotalAmount),
             TotalReviews = reviews.Count,
             Orders = orders,
-            Reviews = reviews,
-            Groups = groups
+            Reviews = reviews
         });
     }
 
@@ -396,215 +381,6 @@ public class AdminCustomersController : ControllerBase
         });
     }
 
-     
-    // CUSTOMER GROUPS
-     
-
-    [HttpGet("groups")]
-    public async Task<IActionResult> GetGroups(
-        CancellationToken ct)
-    {
-        var groups = await _db.CustomerGroups
-            .AsNoTracking()
-            .OrderBy(x => x.Name)
-            .Select(x => new
-            {
-                x.Id,
-                x.Name,
-                x.Description,
-                x.CreatedAtUtc,
-
-                MemberCount = _db.CustomerGroupMembers.Count(
-                    m => m.CustomerGroupId == x.Id)
-            })
-            .ToListAsync(ct);
-
-        return Ok(groups);
-    }
-
-    [HttpPost("groups")]
-    public async Task<IActionResult> CreateGroup(
-        CustomerGroupRequest request,
-        CancellationToken ct)
-    {
-        if (string.IsNullOrWhiteSpace(request.Name))
-            return BadRequest(new
-            {
-                message = "Group name is required."
-            });
-
-        var name = request.Name.Trim();
-
-        if (await _db.CustomerGroups.AnyAsync(
-            x => x.Name == name, ct))
-        {
-            return Conflict(new
-            {
-                message = "Group name already exists."
-            });
-        }
-
-        var group = new CustomerGroup
-        {
-            Name = name,
-            Description = request.Description?.Trim() ?? ""
-        };
-
-        _db.CustomerGroups.Add(group);
-
-        AddActivity("Customer Group Created", "Customers",
-            $"Created group {name}");
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new
-        {
-            message = "Customer group created.",
-            group.Id,
-            group.Name
-        });
-    }
-
-    [HttpPut("groups/{id:int}")]
-    public async Task<IActionResult> UpdateGroup(
-        int id,
-        CustomerGroupRequest request,
-        CancellationToken ct)
-    {
-        if (string.IsNullOrWhiteSpace(request.Name))
-            return BadRequest(new
-            {
-                message = "Group name is required."
-            });
-
-        var group = await _db.CustomerGroups
-            .FirstOrDefaultAsync(x => x.Id == id, ct);
-
-        if (group == null)
-            return NotFound();
-
-        var name = request.Name.Trim();
-
-        if (await _db.CustomerGroups.AnyAsync(
-            x => x.Id != id && x.Name == name, ct))
-        {
-            return Conflict(new
-            {
-                message = "Group name already exists."
-            });
-        }
-
-        group.Name = name;
-        group.Description = request.Description?.Trim() ?? "";
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new
-        {
-            message = "Group updated."
-        });
-    }
-
-    [HttpDelete("groups/{id:int}")]
-    public async Task<IActionResult> DeleteGroup(
-        int id,
-        CancellationToken ct)
-    {
-        var group = await _db.CustomerGroups
-            .FirstOrDefaultAsync(x => x.Id == id, ct);
-
-        if (group == null)
-            return NotFound();
-
-        _db.CustomerGroups.Remove(group);
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new
-        {
-            message = "Group deleted."
-        });
-    }
-
-     
-    // ADD CUSTOMER TO GROUP
-     
-
-    [HttpPost("groups/{groupId:int}/members")]
-    public async Task<IActionResult> AddMember(
-        int groupId,
-        GroupMemberRequest request,
-        CancellationToken ct)
-    {
-        var groupExists = await _db.CustomerGroups
-            .AnyAsync(x => x.Id == groupId, ct);
-
-        if (!groupExists)
-            return NotFound(new
-            {
-                message = "Customer group not found."
-            });
-
-        var customerExists = await _db.Users
-            .AnyAsync(u =>
-                u.Id == request.UserId &&
-                u.Role == "Customer" &&
-                !u.IsDeleted, ct);
-
-        if (!customerExists)
-            return NotFound(new
-            {
-                message = "Customer not found."
-            });
-
-        var exists = await _db.CustomerGroupMembers
-            .AnyAsync(x =>
-                x.CustomerGroupId == groupId &&
-                x.UserId == request.UserId, ct);
-
-        if (exists)
-            return Conflict(new
-            {
-                message = "Customer is already in this group."
-            });
-
-        _db.CustomerGroupMembers.Add(new CustomerGroupMember
-        {
-            CustomerGroupId = groupId,
-            UserId = request.UserId
-        });
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new
-        {
-            message = "Customer added to group."
-        });
-    }
-
-    [HttpDelete("groups/{groupId:int}/members/{userId:int}")]
-    public async Task<IActionResult> RemoveMember(
-        int groupId,
-        int userId,
-        CancellationToken ct)
-    {
-        var member = await _db.CustomerGroupMembers
-            .FirstOrDefaultAsync(x =>
-                x.CustomerGroupId == groupId &&
-                x.UserId == userId, ct);
-
-        if (member == null)
-            return NotFound();
-
-        _db.CustomerGroupMembers.Remove(member);
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new
-        {
-            message = "Customer removed from group."
-        });
-    }
 
      
     // ALL CUSTOMER REVIEWS
@@ -703,18 +479,6 @@ public class AdminCustomersController : ControllerBase
             Description = description
         });
     }
-}
-
-public class CustomerGroupRequest
-{
-    public string Name { get; set; } = "";
-
-    public string? Description { get; set; }
-}
-
-public class GroupMemberRequest
-{
-    public int UserId { get; set; }
 }
 
 public class ReviewStatusRequest

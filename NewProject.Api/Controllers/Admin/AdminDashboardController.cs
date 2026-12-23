@@ -129,28 +129,31 @@ public class AdminDashboardController : ControllerBase
 
     [HttpGet("order-analytics")]
     public async Task<IActionResult> GetOrderAnalytics(
-        [FromQuery] int months = 12,
         CancellationToken ct = default)
     {
-        // Keep the requested range within safe limits.
-        months = Math.Clamp(months, 3, 24);
-
         var now = DateTime.UtcNow;
-
+        var today = now.Date;
+        var tomorrow = today.AddDays(1);
         var currentMonth = new DateTime(
-            now.Year,
-            now.Month,
-            1,
-            0, 0, 0,
-            DateTimeKind.Utc);
+            now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+        var firstYear = new DateTime(
+            now.Year - 4, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
-        var startMonth = currentMonth.AddMonths(-(months - 1));
+        var orders = _db.Orders.AsNoTracking();
+        var allTimeTotalOrders = await orders.CountAsync(ct);
+        var currentMonthOrders = await orders.CountAsync(o =>
+            o.CreatedAtUtc >= currentMonth &&
+            o.CreatedAtUtc < currentMonth.AddMonths(1), ct);
+        var currentPendingOrders = await orders.CountAsync(o =>
+            o.Status.ToLower() == "pending", ct);
+        var currentCompletedOrders = await orders.CountAsync(o =>
+            o.Status.ToLower() == "delivered" ||
+            o.Status.ToLower() == "completed", ct);
 
-        // Fetch only the fields needed for analytics.
-        // Status is the current order status.
-        var orders = await _db.Orders
-            .AsNoTracking()
-            .Where(o => o.CreatedAtUtc < currentMonth.AddMonths(1))
+        var chartOrders = await orders
+            .Where(o =>
+                o.CreatedAtUtc >= firstYear &&
+                o.CreatedAtUtc < tomorrow)
             .Select(o => new
             {
                 o.CreatedAtUtc,
@@ -158,93 +161,68 @@ public class AdminDashboardController : ControllerBase
             })
             .ToListAsync(ct);
 
-
-        var result = new List<object>();
-
-        // Current summary statistics.
-        // These are independent of the selected chart period.
-        var allTimeTotalOrders = orders.Count;
-
-        var currentMonthOrders = orders.Count(o =>
-            o.CreatedAtUtc >= currentMonth &&
-            o.CreatedAtUtc < currentMonth.AddMonths(1));
-
-        var currentPendingOrders = orders.Count(o =>
-            string.Equals(
-                o.Status,
-                "Pending",
-                StringComparison.OrdinalIgnoreCase));
-
-        var currentCompletedOrders = orders.Count(o =>
-            string.Equals(
-                o.Status,
-                "Delivered",
-                StringComparison.OrdinalIgnoreCase)
-            ||
-            string.Equals(
-                o.Status,
-                "Completed",
-                StringComparison.OrdinalIgnoreCase));
-
-        // Historical cumulative count before displayed period.
-        var cumulativeOrders = orders.Count(
-            o => o.CreatedAtUtc < startMonth);
-
-
-        for (var i = 0; i < months; i++)
+        List<object> BuildBuckets(
+            DateTime firstBucket,
+            int bucketCount,
+            Func<DateTime, DateTime> nextBucket,
+            string labelFormat)
         {
-            var monthStart = startMonth.AddMonths(i);
-            var nextMonth = monthStart.AddMonths(1);
+            var result = new List<object>(bucketCount);
 
-            var monthOrders = orders
-                .Where(o =>
-                    o.CreatedAtUtc >= monthStart &&
-                    o.CreatedAtUtc < nextMonth)
-                .ToList();
-
-            var monthlyOrders = monthOrders.Count;
-
-            var pendingOrders = monthOrders.Count(o =>
-                string.Equals(
-                    o.Status,
-                    "Pending",
-                    StringComparison.OrdinalIgnoreCase));
-
-            var completedOrders = monthOrders.Count(o =>
-                string.Equals(
-                    o.Status,
-                    "Delivered",
-                    StringComparison.OrdinalIgnoreCase)
-                ||
-                string.Equals(
-                    o.Status,
-                    "Completed",
-                    StringComparison.OrdinalIgnoreCase));
-
-            cumulativeOrders += monthlyOrders;
-
-
-            result.Add(new
+            for (var i = 0; i < bucketCount; i++)
             {
-                // Historical chart data
-                Month = monthStart.ToString("MMM"),
-                Year = monthStart.Year,
+                var bucketStart = firstBucket;
+                for (var step = 0; step < i; step++)
+                    bucketStart = nextBucket(bucketStart);
 
-                MonthlyOrders = monthlyOrders,
-                TotalOrders = cumulativeOrders,
-                PendingOrders = pendingOrders,
-                CompletedOrders = completedOrders,
+                var bucketEnd = nextBucket(bucketStart);
+                var bucketOrders = chartOrders
+                    .Where(o =>
+                        o.CreatedAtUtc >= bucketStart &&
+                        o.CreatedAtUtc < bucketEnd)
+                    .ToList();
 
-                // Current summary card data
+                result.Add(new
+                {
+                    PeriodStart = bucketStart,
+                    Label = bucketStart.ToString(
+                        labelFormat,
+                        System.Globalization.CultureInfo.InvariantCulture),
+                    Orders = bucketOrders.Count,
+                    PendingOrders = bucketOrders.Count(o =>
+                        string.Equals(o.Status, "Pending", StringComparison.OrdinalIgnoreCase)),
+                    CompletedOrders = bucketOrders.Count(o =>
+                        string.Equals(o.Status, "Delivered", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(o.Status, "Completed", StringComparison.OrdinalIgnoreCase))
+                });
+            }
+
+            return result;
+        }
+
+        var daily = BuildBuckets(today.AddDays(-29), 30,
+            date => date.AddDays(1), "MMM d");
+        var monthly = BuildBuckets(currentMonth.AddMonths(-11), 12,
+            date => date.AddMonths(1), "MMM yy");
+        var sixMonths = BuildBuckets(currentMonth.AddMonths(-5), 6,
+            date => date.AddMonths(1), "MMM");
+        var yearly = BuildBuckets(firstYear, 5,
+            date => date.AddYears(1), "yyyy");
+
+        return Ok(new
+        {
+            Daily = daily,
+            Monthly = monthly,
+            SixMonths = sixMonths,
+            Yearly = yearly,
+            Summary = new
+            {
                 CurrentMonthOrders = currentMonthOrders,
                 AllTimeTotalOrders = allTimeTotalOrders,
                 CurrentPendingOrders = currentPendingOrders,
                 CurrentCompletedOrders = currentCompletedOrders
-            });
-
-        }
-
-        return Ok(result);
+            }
+        });
     }
 
 }

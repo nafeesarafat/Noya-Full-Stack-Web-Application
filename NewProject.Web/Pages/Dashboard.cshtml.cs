@@ -28,6 +28,8 @@ public class DashboardModel : PageModel
 
     public List<ProductDto> Products { get; private set; }
         = [];
+    public OrderAnalyticsData OrderAnalytics { get; private set; }
+        = new();
 
     public InventorySummaryDto InventorySummary { get; private set; }
         = new();
@@ -66,7 +68,11 @@ public class DashboardModel : PageModel
 
             InventorySummary = await _dashboardApi
                 .GetInventorySummaryAsync(token, ct);
+
+            OrderAnalytics = await _dashboardApi
+                .GetOrderAnalyticsAsync(token, ct);
         }
+
         catch (HttpRequestException ex)
         {
             ErrorMessage = ex.Message;

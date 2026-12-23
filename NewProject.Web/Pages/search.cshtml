@@ -120,6 +120,12 @@
 
                             </div>
 
+                            <a asp-page="/ProductDetails"
+                               asp-route-id="@product.Id"
+                               class="product-details-link">
+                                View Details
+                            </a>
+
                             <form method="post"
                                   asp-page-handler="AddToCart"
                                   asp-route-productId="@product.Id">

@@ -47,13 +47,7 @@ public class AppDbContext : DbContext
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     // CUSTOMERS
-    public DbSet<CustomerGroup> CustomerGroups => Set<CustomerGroup>();
-    public DbSet<CustomerGroupMember> CustomerGroupMembers => Set<CustomerGroupMember>();
     public DbSet<CustomerReview> CustomerReviews => Set<CustomerReview>();
-
-    // REFUNDS
-    public DbSet<RefundRequest> RefundRequests => Set<RefundRequest>();
-
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -333,7 +327,8 @@ public class AppDbContext : DbContext
             entity.HasKey(x => x.Id);
 
             entity.HasIndex(x => x.CustomerId)
-                .IsUnique();
+                .IsUnique()
+                .HasFilter("[CustomerId] IS NOT NULL");
 
             entity.HasIndex(x => x.UpdatedAtUtc);
 
@@ -499,35 +494,6 @@ public class AppDbContext : DbContext
             entity.HasIndex(x => x.ProductId);
         });
 
-        // CUSTOMER GROUPS
-        modelBuilder.Entity<CustomerGroup>(entity =>
-        {
-            entity.HasKey(x => x.Id);
-            entity.HasIndex(x => x.Name).IsUnique();
-        });
-
-        // CUSTOMER GROUP MEMBERS
-        modelBuilder.Entity<CustomerGroupMember>(entity =>
-        {
-            entity.HasKey(x => x.Id);
-
-            entity.HasIndex(x => new
-            {
-                x.CustomerGroupId,
-                x.UserId
-            }).IsUnique();
-
-            entity.HasOne<CustomerGroup>()
-                .WithMany()
-                .HasForeignKey(x => x.CustomerGroupId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            entity.HasOne<User>()
-                .WithMany()
-                .HasForeignKey(x => x.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
-        });
-
         // CUSTOMER REVIEWS
         modelBuilder.Entity<CustomerReview>(entity =>
         {
@@ -548,27 +514,6 @@ public class AppDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasIndex(x => x.CreatedAtUtc);
-        });
-
-        // REFUND REQUESTS
-        modelBuilder.Entity<RefundRequest>(entity =>
-        {
-            entity.HasKey(x => x.Id);
-
-            entity.Property(x => x.Amount)
-                .HasPrecision(18, 2);
-
-            entity.HasOne<Order>()
-                .WithMany()
-                .HasForeignKey(x => x.OrderId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasOne<User>()
-                .WithMany()
-                .HasForeignKey(x => x.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasIndex(x => x.Status);
         });
 
         // SHIPMENT EVENTS

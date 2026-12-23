@@ -1,0 +1,247 @@
+
+/*  =
+   NOYA - MODERN BENGALI HERITAGE FOOTER
+    = */
+
+.noya-heritage-footer {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient( 110deg, #fffdf9 0%, #ffffff 48%, #fffaf5 100% );
+    border: 1px solid #eee7dc;
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(30, 35, 30, .045);
+}
+
+    /* Keep footer content above decorations */
+
+    .noya-heritage-footer .footer-inner,
+    .noya-heritage-footer .footer-bottom {
+        position: relative;
+        z-index: 2;
+    }
+
+/*  =
+   BENGALI CORNER DECORATIONS
+    = */
+
+.footer-corner {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    width: 125px;
+    height: 125px;
+    opacity: .75;
+}
+
+/* Left corner - red and green folk pattern */
+
+.footer-corner-left {
+    top: 0;
+    left: 0;
+    background: radial-gradient( ellipse at top left, rgba(38, 155, 105, .18), transparent 65% ), radial-gradient( ellipse at 15% 15%, rgba(233, 75, 67, .15), transparent 55% );
+    border-top-left-radius: 22px;
+}
+
+/* Right corner - subtle botanical accent */
+
+.footer-corner-right {
+    right: 0;
+    bottom: 0;
+    background: radial-gradient( ellipse at bottom right, rgba(38, 155, 105, .16), transparent 65% ), radial-gradient( ellipse at 90% 90%, rgba(233, 75, 67, .13), transparent 55% );
+    border-bottom-right-radius: 22px;
+}
+
+/*  =
+   ANIMATED KITE
+    = */
+
+.noya-kite {
+    position: absolute;
+    top: 12px;
+    right: 32px;
+    width: 48px;
+    height: 76px;
+    z-index: 3;
+    pointer-events: none;
+    transform-origin: center center;
+    animation: noyaKiteFly 7s ease-in-out infinite;
+}
+
+    .noya-kite svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+/* Kite movement */
+
+@keyframes noyaKiteFly {
+
+    0%, 100% {
+        transform: translate(0, 0) rotate(-7deg);
+    }
+
+    25% {
+        transform: translate(-9px, -7px) rotate(5deg);
+    }
+
+    50% {
+        transform: translate(-15px, 3px) rotate(-3deg);
+    }
+
+    75% {
+        transform: translate(-5px, -5px) rotate(7deg);
+    }
+}
+
+/* Kite tail movement */
+
+.kite-tail {
+    transform-origin: 60px 105px;
+    animation: noyaKiteTail 2.5s ease-in-out infinite;
+}
+
+@keyframes noyaKiteTail {
+
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(8deg);
+    }
+}
+
+/* FOOTER CONTENT */
+
+.noya-heritage-footer .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(130px, 1fr));
+    gap: 24px;
+    padding: 22px 28px 18px;
+}
+
+/* Brand */
+
+.noya-heritage-footer .footer-brand {
+    padding-left: 8px;
+}
+
+    .noya-heritage-footer .footer-brand p {
+        margin: 8px 0 0;
+        color: #686868;
+        line-height: 1.5;
+        font-size: 12px;
+    }
+
+/* Footer columns */
+
+.noya-heritage-footer .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-left: 1px solid #e9e4dc;
+    padding-left: 16px;
+}
+
+    .noya-heritage-footer .footer-column h4 {
+        margin: 0 0 3px;
+        color: #202820;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .noya-heritage-footer .footer-column a {
+        color: #62665f;
+        font-size: 12px;
+        transition: color .2s ease, transform .2s ease;
+    }
+
+        .noya-heritage-footer .footer-column a:hover {
+            color: #269B69;
+            transform: translateX(3px);
+        }
+
+/* BOTTOM BAR */
+
+.noya-heritage-footer .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid #eae5dd;
+    background: rgba(248, 247, 241, .75);
+    padding: 9px 24px;
+}
+
+    .noya-heritage-footer .footer-bottom p,
+    .noya-heritage-footer .footer-bottom span {
+        color: #77766e;
+        font-size: 11px;
+    }
+
+    .noya-heritage-footer .footer-bottom p {
+        margin: 0;
+        font-size: 11px;
+    }
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .noya-heritage-footer .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .noya-kite {
+        width: 47px;
+        height: 76px;
+        top: 8px;
+        right: 15px;
+    }
+
+    .noya-heritage-footer .footer-inner {
+        padding: 20px 22px 16px;
+    }
+
+    .footer-corner {
+        width: 85px;
+        height: 85px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .noya-heritage-footer .footer-inner {
+        gap: 20px 14px;
+    }
+
+    .noya-kite {
+        width: 38px;
+        height: 62px;
+        top: 8px;
+        right: 10px;
+    }
+
+    .noya-heritage-footer .footer-inner {
+        padding: 18px 16px 14px;
+    }
+
+    .noya-heritage-footer .footer-bottom {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .noya-kite,
+    .kite-tail {
+        animation: none;
+    }
+}

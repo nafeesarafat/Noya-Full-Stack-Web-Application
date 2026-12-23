@@ -21,8 +21,6 @@ public class OrdersModel : PageModel
 
     public List<ShippingMethodDto> ShippingMethods { get; set; } = [];
 
-    public List<RefundDto> Refunds { get; set; } = [];
-
     [BindProperty(SupportsGet = true)]
     public string? Status { get; set; }
 
@@ -40,15 +38,6 @@ public class OrdersModel : PageModel
 
     [BindProperty]
     public string? ShipmentNotes { get; set; }
-
-    [BindProperty]
-    public int RefundId { get; set; }
-
-    [BindProperty]
-    public string RefundStatus { get; set; } = "";
-
-    [BindProperty]
-    public string? AdminNote { get; set; }
 
     public string? ErrorMessage { get; set; }
 
@@ -119,34 +108,6 @@ public class OrdersModel : PageModel
         return RedirectToPage(new { Status, Search });
     }
 
-    public async Task<IActionResult> OnPostReviewRefundAsync(
-        CancellationToken ct)
-    {
-        if (!IsAdmin())
-            return RedirectToPage("/LoginPage");
-
-        try
-        {
-            await _api.PutAsync(
-                $"api/admin/orders/refunds/{RefundId}",
-                new
-                {
-                    Status = RefundStatus,
-                    AdminNote
-                },
-                Token(), ct);
-
-            TempData["SuccessMessage"] =
-                "Refund request reviewed.";
-        }
-        catch (HttpRequestException ex)
-        {
-            TempData["ErrorMessage"] = ex.Message;
-        }
-
-        return RedirectToPage(new { Status, Search });
-    }
-
     private async Task LoadData(CancellationToken ct)
     {
         try
@@ -171,10 +132,6 @@ public class OrdersModel : PageModel
             ShippingMethods = await _api.GetAsync<
                 List<ShippingMethodDto>>(
                 "api/admin/orders/shipping-methods", token, ct);
-
-            Refunds = await _api.GetAsync<List<RefundDto>>(
-                "api/admin/orders/refunds?status=Pending",
-                token, ct);
         }
         catch (HttpRequestException ex)
         {

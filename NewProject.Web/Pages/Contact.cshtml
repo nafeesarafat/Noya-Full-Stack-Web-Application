@@ -6,162 +6,229 @@
     Layout = "_StoreLayout";
 }
 
-<section class="contact-page">
-    <div class="contact-hero">
-        <div class="contact-container">
-            <span class="contact-eyebrow">WE ARE HERE TO HELP</span>
-            <h1>Let's start a conversation.</h1>
+<section class="noya-help-page">
+
+    <!-- HERO -->
+    <div class="noya-help-hero">
+        <div class="noya-help-container">
+
+            <span class="noya-help-eyebrow">
+                NOYA CUSTOMER CARE
+            </span>
+
+            <h1>We're here to help.</h1>
+
             <p>
-                Have a question, need assistance, or want to share feedback?
-                We'd love to hear from you.
+                Everything you need to know about your
+                NOYA shopping experience, all in one place.
             </p>
+
         </div>
     </div>
 
-    <div class="contact-container contact-main">
-        <div class="contact-grid">
+    <div class="noya-help-container noya-help-content">
 
-            <div class="contact-info">
-                <span class="contact-section-label">GET IN TOUCH</span>
-                <h2>We're always happy to help.</h2>
-                <p class="contact-info-description">
-                    Reach out to our team. Send us your questions and
-                    we'll get back to you as soon as possible.
+        <!-- QUICK ASSISTANCE -->
+        <div class="noya-help-heading">
+
+            <div>
+                <span class="noya-help-label">
+                    CUSTOMER ASSISTANCE
+                </span>
+
+                <h2>How can we help you?</h2>
+
+                <p>
+                    Choose a category to find the assistance
+                    you need.
                 </p>
-
-                <div class="contact-info-list">
-
-                    <div class="contact-info-item">
-                        <div class="contact-icon">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h3>Email Us</h3>
-                            <p>Send us your questions anytime.</p>
-                            <a href="mailto:support@noya.com">
-                                support@noya.com
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="contact-info-item">
-                        <div class="contact-icon">
-                            <i class="fa-solid fa-headset"></i>
-                        </div>
-                        <div>
-                            <h3>Customer Support</h3>
-                            <p>Need help with an order?</p>
-                            <a asp-page="/MySupport">Visit My Support</a>
-                        </div>
-                    </div>
-
-                    <div class="contact-info-item">
-                        <div class="contact-icon">
-                            <i class="fa-solid fa-clock"></i>
-                        </div>
-                        <div>
-                            <h3>Response Time</h3>
-                            <p>Our team aims to respond within 24–48 hours.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="contact-note">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <p>
-                        For order-related questions, please include your
-                        order number in the message.
-                    </p>
-                </div>
-            </div>
-
-            <div class="contact-form-card">
-
-                <div class="contact-form-heading">
-                    <span class="contact-section-label">SEND A MESSAGE</span>
-                    <h2>How can we help you?</h2>
-                    <p>Fill out the form below and we'll be in touch.</p>
-                </div>
-
-                @if (TempData["ContactSuccess"] != null)
-                {
-                    <div class="contact-alert contact-alert-success">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>@TempData["ContactSuccess"]</span>
-                    </div>
-                }
-
-                @if (Model.ErrorMessage != null)
-                {
-                    <div class="contact-alert contact-alert-error">
-                        <i class="fa-solid fa-circle-exclamation"></i>
-                        <span>@Model.ErrorMessage</span>
-                    </div>
-                }
-
-                <form method="post" class="contact-form">
-
-                    <div asp-validation-summary="ModelOnly"
-                         class="text-danger mb-3"></div>
-
-                    <div class="contact-form-group">
-                        <label asp-for="Input.Name">Full Name</label>
-                        <input asp-for="Input.Name"
-                               class="contact-input"
-                               placeholder="Enter your full name"
-                               maxlength="150" />
-                        <span asp-validation-for="Input.Name"
-                              class="contact-validation"></span>
-                    </div>
-
-                    <div class="contact-form-group">
-                        <label asp-for="Input.Email">Email Address</label>
-                        <input asp-for="Input.Email"
-                               class="contact-input"
-                               type="email"
-                               placeholder="you@example.com" />
-                        <span asp-validation-for="Input.Email"
-                              class="contact-validation"></span>
-                    </div>
-
-                    <div class="contact-form-group">
-                        <label asp-for="Input.Subject">Subject</label>
-                        <input asp-for="Input.Subject"
-                               class="contact-input"
-                               placeholder="What is this about?" />
-                        <span asp-validation-for="Input.Subject"
-                              class="contact-validation"></span>
-                    </div>
-
-                    <div class="contact-form-group">
-                        <label asp-for="Input.Message">Your Message</label>
-                        <textarea asp-for="Input.Message"
-                                  class="contact-input contact-textarea"
-                                  rows="6"
-                                  maxlength="4000"
-                                  placeholder="Write your message here..."></textarea>
-                        <span asp-validation-for="Input.Message"
-                              class="contact-validation"></span>
-                    </div>
-
-                    <button type="submit" class="contact-submit-btn">
-                        Send Message
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-
-                    <p class="contact-privacy-note">
-                        <i class="fa-solid fa-lock"></i>
-                        Your information will only be used to respond to your inquiry.
-                    </p>
-
-                </form>
             </div>
 
         </div>
+
+        <div class="noya-help-grid">
+
+            <!-- ORDER TRACKING -->
+            <a asp-page="/MyOrders"
+               class="noya-help-card">
+
+                <div class="noya-help-card-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <div class="noya-help-card-content">
+                    <h3>Track Your Orders</h3>
+
+                    <p>
+                        View your purchases, check order status
+                        and follow your deliveries.
+                    </p>
+                </div>
+
+                <span class="noya-help-card-link">
+                    View My Orders
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </a>
+
+
+            <!-- SHIPPING -->
+            <a asp-page="/MyOrders"
+               class="noya-help-card">
+
+                <div class="noya-help-card-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+
+                <div class="noya-help-card-content">
+                    <h3>Shipping Information</h3>
+
+                    <p>
+                        Check your order details for delivery
+                        information and shipping charges.
+                    </p>
+                </div>
+
+                <span class="noya-help-card-link">
+                    View Orders
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </a>
+
+
+            <!-- LIVE SUPPORT -->
+            <button type="button"
+                    class="noya-help-card noya-help-card-button"
+                    id="noyaLiveSupport">
+
+                <div class="noya-help-card-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <div class="noya-help-card-content">
+                    <h3>Live Customer Support</h3>
+
+                    <p>
+                        Talk directly with our NOYA support
+                        team through Messenger.
+                    </p>
+                </div>
+
+                <span class="noya-help-card-link">
+                    Start Conversation
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- SUPPORT BANNER -->
+        <div class="noya-help-support-banner">
+
+            <div class="noya-help-support-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <div class="noya-help-support-text">
+                <span>PERSONALIZED ASSISTANCE</span>
+
+                <h2>Need a little more help?</h2>
+
+                <p>
+                    Our support team is ready to assist you.
+                    Send us a message and continue your
+                    conversation directly through NOYA.
+                </p>
+            </div>
+
+            <button type="button"
+                    class="noya-help-chat-button"
+                    id="noyaHelpChatButton">
+
+                <i class="fa-regular fa-message"></i>
+                Open Support Chat
+
+            </button>
+
+        </div>
+
+
+        <!-- CONTACT INFORMATION -->
+        <div class="noya-help-contact">
+
+            <div>
+                <span class="noya-help-label">
+                    OTHER WAYS TO REACH US
+                </span>
+
+                <h2>Contact NOYA</h2>
+
+                <p>
+                    For general business inquiries, you can
+                    reach us through our official email.
+                </p>
+            </div>
+
+            <a href="mailto:support@noya.com"
+               class="noya-help-email">
+
+                <span class="noya-help-email-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </span>
+
+                <span>
+                    <small>Email Support</small>
+                    <strong>support@noya.com</strong>
+                </span>
+
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+            </a>
+
+        </div>
+
     </div>
+
 </section>
 
+
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const chatTrigger =
+                document.getElementById("noyaChatToggle");
+
+            const chatButtons = [
+                document.getElementById("noyaLiveSupport"),
+                document.getElementById("noyaHelpChatButton")
+            ];
+
+            chatButtons.forEach(function (button) {
+
+                if (!button) return;
+
+                button.addEventListener("click", function () {
+
+                    if (!chatTrigger) {
+                        console.error(
+                            "NOYA Support Widget trigger was not found."
+                        );
+                        return;
+                    }
+
+                    chatTrigger.click();
+
+                });
+
+            });
+
+        });
+    </script>
+
 }

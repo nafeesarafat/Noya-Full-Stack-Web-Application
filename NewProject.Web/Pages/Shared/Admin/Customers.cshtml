@@ -18,7 +18,7 @@
                 <div>
                     <span class="management-eyebrow">NOYA MANAGEMENT</span>
                     <h1>Customers Management</h1>
-                    <p>Manage customer accounts, groups and product reviews.</p>
+                    <p>Manage customer accounts and product reviews.</p>
                 </div>
             </div>
 
@@ -78,12 +78,6 @@
                    class="@(Model.Tab == "customers" ? "active" : "")">
                     <i class="fa-solid fa-users"></i>
                     All Customers
-                </a>
-
-                <a href="/admin/customers?Tab=groups"
-                   class="@(Model.Tab == "groups" ? "active" : "")">
-                    <i class="fa-solid fa-layer-group"></i>
-                    Customer Groups
                 </a>
 
                 <a href="/admin/customers?Tab=reviews"
@@ -250,119 +244,6 @@
                 </section>
             }
 
-            @if (Model.Tab == "groups")
-            {
-                <section class="management-panel">
-
-                    <div class="management-panel-header">
-                        <div>
-                            <h2>Customer Groups</h2>
-                            <p>Organize customers into different groups.</p>
-                        </div>
-
-                        <button class="management-primary-btn"
-                                type="button"
-                                onclick="openGroupModal()">
-                            <i class="fa-solid fa-plus"></i>
-                            Create Group
-                        </button>
-                    </div>
-
-                    <div class="management-table-wrapper">
-
-                        <table class="management-table">
-
-                            <thead>
-                                <tr>
-                                    <th>Group Name</th>
-                                    <th>Description</th>
-                                    <th>Members</th>
-                                    <th>Created</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                @if (Model.Groups.Count == 0)
-                                {
-                                    <tr>
-                                        <td colspan="5" class="text-center py-5">
-                                            No customer groups created.
-                                        </td>
-                                    </tr>
-                                }
-
-                                @foreach (var group in Model.Groups)
-                                {
-                                    <tr>
-                                        <td><strong>@group.Name</strong></td>
-                                        <td>@group.Description</td>
-                                        <td>@group.MemberCount</td>
-                                        <td>
-                                            @group.CreatedAtUtc.ToLocalTime()
-                                           
-                                        </td>
-                                        <td>
-                                            <form method="post"
-                                                  asp-page-handler="DeleteGroup"
-                                                  onsubmit="return confirm('Delete this group?')">
-
-                                                <input type="hidden"
-                                                       name="id"
-                                                       value="@group.Id" />
-
-                                                <button type="submit"
-                                                        class="management-icon-btn danger">
-                                                    <i class="fa-solid fa-trash"></i>
-                                                </button>
-
-                                            </form>
-                                        </td>
-                                    </tr>
-                                }
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <div class="management-group-assignment">
-
-                        <h3>Add Customer to Group</h3>
-
-                        <form method="post"
-                              asp-page-handler="AddMember"
-                              class="management-filter">
-
-                            <input name="CustomerId"
-                                   type="number"
-                                   min="1"
-                                   required
-                                   placeholder="Customer ID" />
-
-                            <select name="GroupId" required>
-                                <option value="">Select group</option>
-                                @foreach (var group in Model.Groups)
-                                {
-                                    <option value="@group.Id">
-                                        @group.Name
-                                    </option>
-                                }
-                            </select>
-
-                            <button type="submit"
-                                    class="management-primary-btn">
-                                Add Member
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                </section>
-            }
 
             @if (Model.Tab == "reviews")
             {
@@ -499,60 +380,3 @@
 
 </div>
 
-<!-- CREATE GROUP MODAL -->
-
-<div class="management-modal" id="groupModal">
-
-    <div class="management-modal-card">
-
-        <h2>Create Customer Group</h2>
-
-        <form method="post" asp-page-handler="CreateGroup">
-
-            <label>Group Name</label>
-
-            <input name="GroupName"
-                   required
-                   maxlength="100"
-                   placeholder="Example: VIP Customers" />
-
-            <label>Description</label>
-
-            <textarea name="GroupDescription"
-                      maxlength="500"
-                      placeholder="Describe this customer group"></textarea>
-
-            <div class="management-modal-actions">
-
-                <button type="button"
-                        class="management-secondary-btn"
-                        onclick="closeGroupModal()">
-                    Cancel
-                </button>
-
-                <button type="submit"
-                        class="management-primary-btn">
-                    Create Group
-                </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
-</div>
-
-@section Scripts {
-    <script>
-        function openGroupModal() {
-            document.getElementById("groupModal")
-                .classList.add("show");
-        }
-
-        function closeGroupModal() {
-            document.getElementById("groupModal")
-                .classList.remove("show");
-        }
-    </script>
-}

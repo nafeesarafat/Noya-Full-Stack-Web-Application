@@ -97,7 +97,7 @@
                             <span>Last Login</span>
                             <strong>
                                 @(Model.Profile.LastLoginAtUtc.HasValue
-                                    ? Model.Profile.LastLoginAtUtc.Value.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                                    ? Model.Profile.LastLoginAtUtc.Value.ToLocalTime()
                                     : "Not available")
                             </strong>
                         </div>

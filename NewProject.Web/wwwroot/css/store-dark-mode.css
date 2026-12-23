@@ -502,8 +502,12 @@ body.noya-dark-mode .gaming-product-info {
     background: var(--dm-card);
 }
 
-/* Image areas: keep photos untouched. Only the empty backdrop changes
-   (no filter is applied to <img>). */
+/* Keep homepage product photos from multiplying into the dark backdrop. */
+body.noya-dark-mode .product-image img {
+    mix-blend-mode: normal;
+}
+
+/* Only the empty image backdrop changes in dark mode. */
 body.noya-dark-mode .product-image,
 body.noya-dark-mode .category-image,
 body.noya-dark-mode .category-page .category-image {

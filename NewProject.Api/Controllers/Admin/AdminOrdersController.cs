@@ -33,8 +33,7 @@ public class AdminOrdersController : ControllerBase
         "Processing",
         "Shipped",
         "Delivered",
-        "Cancelled",
-        "Returned"
+        "Cancelled"
     };
 
      
@@ -138,13 +137,8 @@ public class AdminOrdersController : ControllerBase
         var cancelled = await orders.CountAsync(
             x => x.Status == "Cancelled", ct);
 
-        var returned = await orders.CountAsync(
-            x => x.Status == "Returned", ct);
-
         var revenue = await orders
-            .Where(x =>
-                x.Status != "Cancelled" &&
-                x.Status != "Returned")
+            .Where(x => x.Status != "Cancelled")
             .SumAsync(x => (decimal?)x.TotalAmount, ct) ?? 0;
 
         return Ok(new
@@ -156,7 +150,6 @@ public class AdminOrdersController : ControllerBase
             Shipped = shipped,
             Delivered = delivered,
             Cancelled = cancelled,
-            Returned = returned,
             Revenue = revenue
         });
     }
@@ -194,12 +187,6 @@ public class AdminOrdersController : ControllerBase
                 .OrderByDescending(e => e.CreatedAtUtc)
                 .ToListAsync(ct);
 
-        var refunds = await _db.RefundRequests
-            .AsNoTracking()
-            .Where(r => r.OrderId == id)
-            .OrderByDescending(r => r.RequestedAtUtc)
-            .ToListAsync(ct);
-
         return Ok(new
         {
             order.Id,
@@ -225,9 +212,7 @@ public class AdminOrdersController : ControllerBase
 
             Shipment = shipment,
 
-            TrackingHistory = events,
-
-            RefundRequests = refunds
+            TrackingHistory = events
         });
     }
 
@@ -275,10 +260,9 @@ public class AdminOrdersController : ControllerBase
             ["Pending"] = ["Confirmed", "Cancelled"],
             ["Confirmed"] = ["Processing", "Cancelled"],
             ["Processing"] = ["Shipped", "Cancelled"],
-            ["Shipped"] = ["Delivered", "Returned"],
-            ["Delivered"] = ["Returned"],
-            ["Cancelled"] = [],
-            ["Returned"] = []
+            ["Shipped"] = ["Delivered"],
+            ["Delivered"] = [],
+            ["Cancelled"] = []
         };
 
         if (!allowedTransitions.TryGetValue(
@@ -652,94 +636,6 @@ public class AdminOrdersController : ControllerBase
     }
 
      
-    // REFUND REQUESTS
-     
-
-    [HttpGet("refunds")]
-    public async Task<IActionResult> GetRefunds(
-        [FromQuery] string? status,
-        CancellationToken ct)
-    {
-        var query = _db.RefundRequests
-            .AsNoTracking()
-            .AsQueryable();
-
-        if (!string.IsNullOrWhiteSpace(status))
-            query = query.Where(x => x.Status == status);
-
-        var refunds = await query
-            .OrderByDescending(x => x.RequestedAtUtc)
-            .Select(x => new
-            {
-                x.Id,
-                x.OrderId,
-                OrderNumber = _db.Orders
-                    .Where(o => o.Id == x.OrderId)
-                    .Select(o => o.OrderNumber)
-                    .FirstOrDefault(),
-                CustomerName = _db.Users
-                    .Where(u => u.Id == x.UserId)
-                    .Select(u => u.FullName)
-                    .FirstOrDefault(),
-                x.Amount,
-                x.Reason,
-                x.Status,
-                x.AdminNote,
-                x.RequestedAtUtc
-            })
-            .ToListAsync(ct);
-
-        return Ok(refunds);
-    }
-
-    [HttpPut("refunds/{id:int}")]
-    public async Task<IActionResult> ReviewRefund(
-        int id,
-        ReviewRefundRequest request,
-        CancellationToken ct)
-    {
-        if (request.Status != "Approved" &&
-            request.Status != "Rejected")
-        {
-            return BadRequest(new
-            {
-                message = "Status must be Approved or Rejected."
-            });
-        }
-
-        var refund = await _db.RefundRequests
-            .FirstOrDefaultAsync(x => x.Id == id, ct);
-
-        if (refund == null)
-            return NotFound();
-
-        if (refund.Status != "Pending")
-            return Conflict(new
-            {
-                message = "This refund request has already been reviewed."
-            });
-
-        refund.Status = request.Status;
-        refund.AdminNote = request.AdminNote;
-        refund.ProcessedAtUtc = DateTime.UtcNow;
-
-        _db.ActivityLogs.Add(new ActivityLog
-        {
-            UserId = AdminId,
-            UserRole = "Admin",
-            Action = "Refund Reviewed",
-            Module = "Orders",
-            Description = $"Refund #{refund.Id}: {refund.Status}"
-        });
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new
-        {
-            message = "Refund request reviewed.",
-            refund.Status
-        });
-    }
 }
 
  
@@ -767,9 +663,3 @@ public class UpdateTrackingRequest
     public string? Location { get; set; }
 }
 
-public class ReviewRefundRequest
-{
-    public string Status { get; set; } = "";
-
-    public string? AdminNote { get; set; }
-}

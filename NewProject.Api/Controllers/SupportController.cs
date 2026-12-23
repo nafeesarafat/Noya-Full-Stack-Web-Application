@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
+using NewProject.Api.Models;
 using NewProject.Api.Models.AdminManagement;
 
 namespace NewProject.Api.Controllers;
@@ -32,111 +33,46 @@ public class SupportController : ControllerBase
         }
     }
 
-    // =========================================
-    // EXISTING CONTACT SYSTEM - KEEP COMPATIBLE
-    // =========================================
 
-    [HttpPost("contact")]
-    [AllowAnonymous]
-    public async Task<IActionResult> SubmitMessage(
-        SupportContactRequest request,
+    private async Task<SupportConversation> GetOrCreateCustomerConversationAsync(
+        int customerId,
+        string subject,
+        DateTime now,
         CancellationToken ct)
     {
-        if (!ModelState.IsValid)
-            return ValidationProblem(ModelState);
+        var conversation = await _db.SupportConversations
+            .FirstOrDefaultAsync(x => x.CustomerId == customerId, ct);
 
-        var userId = CurrentUserId;
+        if (conversation != null)
+            return conversation;
 
-        var user = userId.HasValue
-            ? await _db.Users.FirstOrDefaultAsync(
-                x => x.Id == userId.Value && !x.IsDeleted, ct)
-            : null;
-
-        var message = new SupportMessage
+        conversation = new SupportConversation
         {
-            UserId = user?.Id,
-            Name = user?.FullName ?? request.Name.Trim(),
-            Email = user?.Email ?? request.Email.Trim(),
-            Subject = request.Subject.Trim(),
-            Message = request.Message.Trim(),
-            Type = "Support",
+            CustomerId = customerId,
+            Subject = subject,
             Status = "New",
-            CreatedAtUtc = DateTime.UtcNow
+            CreatedAtUtc = now,
+            UpdatedAtUtc = now
         };
 
-        _db.SupportMessages.Add(message);
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new
+        _db.SupportConversations.Add(conversation);
+        try
         {
-            message = "Your support message was submitted.",
-            id = message.Id
-        });
-    }
+            await _db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            _db.Entry(conversation).State = EntityState.Detached;
+            var existing = await _db.SupportConversations
+                .FirstOrDefaultAsync(x => x.CustomerId == customerId, ct);
 
-    [HttpGet("my-messages")]
-    [Authorize(Roles = "Customer")]
-    public async Task<IActionResult> GetMyMessages(
-        CancellationToken ct)
-    {
-        if (!CurrentUserId.HasValue)
-            return Unauthorized();
+            if (existing == null)
+                throw;
 
-        var messages = await _db.SupportMessages
-            .AsNoTracking()
-            .Where(x => x.UserId == CurrentUserId.Value)
-            .OrderByDescending(x => x.CreatedAtUtc)
-            .Select(x => new
-            {
-                x.Id,
-                x.Subject,
-                x.Message,
-                x.Type,
-                x.Status,
-                x.AdminReply,
-                x.CreatedAtUtc,
-                x.RepliedAtUtc
-            })
-            .ToListAsync(ct);
+            return existing;
+        }
 
-        return Ok(messages);
-    }
-
-    [HttpGet("unread-count")]
-    [Authorize(Roles = "Customer")]
-    public async Task<IActionResult> GetUnreadCount(
-        CancellationToken ct)
-    {
-        if (!CurrentUserId.HasValue)
-            return Unauthorized();
-
-        var count = await _db.Notifications.CountAsync(x =>
-            x.UserId == CurrentUserId.Value &&
-            x.Type == "Support" && !x.IsRead, ct);
-
-        return Ok(new { count });
-    }
-
-    [HttpPut("mark-read")]
-    [Authorize(Roles = "Customer")]
-    public async Task<IActionResult> MarkAsRead(
-        CancellationToken ct)
-    {
-        if (!CurrentUserId.HasValue)
-            return Unauthorized();
-
-        var notifications = await _db.Notifications
-            .Where(x =>
-                x.UserId == CurrentUserId.Value &&
-                x.Type == "Support" && !x.IsRead)
-            .ToListAsync(ct);
-
-        foreach (var item in notifications)
-            item.IsRead = true;
-
-        await _db.SaveChangesAsync(ct);
-
-        return Ok(new { success = true });
+        return conversation;
     }
 
     // =========================================
@@ -155,14 +91,21 @@ public class SupportController : ControllerBase
 
         var userId = CurrentUserId.Value;
         var customer = await _db.Users
-    .AsNoTracking()
-    .Where(x => x.Id == userId)
-    .Select(x => new
-    {
-        x.FullName,
-        x.ProfileImage
-    })
-    .FirstOrDefaultAsync(ct);
+            .AsNoTracking()
+            .Where(x => x.Id == userId &&
+                        x.Role == "Customer" &&
+                        x.IsActive &&
+                        !x.IsDeleted)
+            .Select(x => new
+            {
+                x.FullName,
+                x.Email,
+                x.ProfileImage
+            })
+            .FirstOrDefaultAsync(ct);
+
+        if (customer == null)
+            return Unauthorized();
 
         var conversation = await _db.SupportConversations
             .Include(x => x.Messages)
@@ -173,11 +116,14 @@ public class SupportController : ControllerBase
         {
             return Ok(new
             {
+                id = (int?)null,
                 conversationId = (int?)null,
+                subject = "NOYA Support",
                 status = "New",
                 messages = Array.Empty<object>(),
-                customerName = customer?.FullName ?? "Customer",
-                customerAvatar = customer?.ProfileImage,
+                customerName = customer.FullName,
+                customerEmail = customer.Email,
+                customerAvatar = customer.ProfileImage
             });
         }
 
@@ -193,8 +139,13 @@ public class SupportController : ControllerBase
 
         return Ok(new
         {
+            id = conversation.Id,
             conversationId = conversation.Id,
+            subject = conversation.Subject,
             status = conversation.Status,
+            customerName = customer.FullName,
+            customerEmail = customer.Email,
+            customerAvatar = customer.ProfileImage,
 
             messages = conversation.Messages
                 .OrderBy(x => x.SentAtUtc)
@@ -226,34 +177,23 @@ public class SupportController : ControllerBase
         var userId = CurrentUserId.Value;
 
         var user = await _db.Users.FirstOrDefaultAsync(
-            x => x.Id == userId && !x.IsDeleted && x.IsActive,
+            x => x.Id == userId &&
+                 x.Role == "Customer" &&
+                 !x.IsDeleted &&
+                 x.IsActive,
             ct);
 
         if (user == null)
             return Unauthorized();
 
-        var conversation =
-            await _db.SupportConversations
-                .FirstOrDefaultAsync(
-                    x => x.CustomerId == userId, ct);
-
-        if (conversation == null)
-        {
-            conversation = new SupportConversation
-            {
-                CustomerId = userId,
-                Subject = "NOYA Support",
-                Status = "New",
-                CreatedAtUtc = DateTime.UtcNow,
-                UpdatedAtUtc = DateTime.UtcNow
-            };
-
-            _db.SupportConversations.Add(conversation);
-
-            await _db.SaveChangesAsync(ct);
-        }
+        await using var transaction = await _db.Database.BeginTransactionAsync(ct);
 
         var now = DateTime.UtcNow;
+        var conversation = await GetOrCreateCustomerConversationAsync(
+            userId,
+            "NOYA Support",
+            now,
+            ct);
 
         conversation.Status = "New";
         conversation.UpdatedAtUtc = now;
@@ -272,6 +212,7 @@ public class SupportController : ControllerBase
         _db.SupportChatMessages.Add(message);
 
         await _db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
 
         return Ok(new
         {

@@ -1,132 +1,92 @@
-﻿@page
+﻿@page "/my-support"
 @model NewProject.UI.Pages.MySupportModel
 
 @{
     ViewData["Title"] = "My Support";
     Layout = "_StoreLayout";
+    var conversation = Model.Conversation;
+    var messages = conversation?.Messages ?? [];
 }
 
-<div class="shopping-shell account-page support-page">
-
-    <div class="shopping-breadcrumb">
-        <a asp-page="/Index">Home</a>
-        <span>/</span>
-        <a asp-page="/Account">My Account</a>
-        <span>/</span>
-        <span>My Support</span>
-    </div>
-
-    <div class="account-heading">
-        <div>
-            <span class="shopping-eyebrow">CUSTOMER SERVICE</span>
-            <h1>My Support</h1>
-            <p>Track your support requests and read replies from our team.</p>
-        </div>
-
-        <div class="account-heading-icon">
-            <i data-lucide="headset"></i>
-        </div>
-    </div>
-
-    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
-    {
-        <div class="shopping-alert">
-            @Model.ErrorMessage
-        </div>
-    }
-
-    @if (Model.Messages.Count == 0 &&
-         string.IsNullOrWhiteSpace(Model.ErrorMessage))
-    {
-        <div class="support-empty">
-            <i data-lucide="messages-square"></i>
-            <h2>No support messages yet</h2>
-            <p>
-                When you contact our support team, your messages
-                and their replies will appear here.
-            </p>
-            <a asp-page="/Index"
-               asp-fragment="contact"
-               class="support-contact-button">
-                Contact Support
+<div class="my-support-page">
+    <div class="my-support-container">
+        <header class="my-support-header">
+            <div>
+                <span class="support-eyebrow">CUSTOMER CARE</span>
+                <h1>My Support</h1>
+                <p>View your support conversation and replies from our team.</p>
+            </div>
+            <a asp-page="/Contact" class="support-new-button">
+                <i class="fa-solid fa-plus"></i>
+                New Request
             </a>
-        </div>
-    }
-    else
-    {
-        <div class="support-ticket-list">
+        </header>
 
-            @foreach (var message in Model.Messages)
-            {
-                var statusClass = (message.Status ?? "New")
-                    .ToLowerInvariant()
-                    .Replace(" ", "-");
+        @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+        {
+            <div class="support-success" role="status">@Model.SuccessMessage</div>
+        }
 
-                <article class="support-ticket-card">
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="support-error" role="alert">@Model.ErrorMessage</div>
+        }
 
-                    <div class="support-ticket-header">
-
-                        <div>
-                            <span class="support-ticket-number">
-                                TICKET #@message.Id
-                            </span>
-
-                            <h2>@message.Subject</h2>
-
-                            <span class="support-ticket-date">
-                                Submitted:
-                                @message.CreatedAtUtc.ToString(
-                                    "dd MMM yyyy, hh:mm tt")
-                            </span>
-                        </div>
-
-                        <span class="support-ticket-status @statusClass">
-                            @message.Status
-                        </span>
-
+        @if (conversation?.ConversationId == null &&
+             string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="support-empty">
+                <i class="fa-regular fa-comments"></i>
+                <h2>No support requests yet</h2>
+                <p>If you need assistance, contact our support team.</p>
+                <a asp-page="/Contact">Contact Support</a>
+            </div>
+        }
+        else if (conversation?.ConversationId != null)
+        {
+            <article class="support-request-card">
+                <div class="support-request-heading">
+                    <div>
+                        <span class="support-request-type">SUPPORT CONVERSATION</span>
+                        <h2>@conversation.Subject</h2>
                     </div>
+                    <span class="support-status @(
+                          conversation.Status.Equals("Replied", StringComparison.OrdinalIgnoreCase)
+                            ? "status-replied"
+                            : conversation.Status.Equals("Closed", StringComparison.OrdinalIgnoreCase)
+                                ? "status-closed"
+                                : "status-pending")">
+                        @conversation.Status
+                    </span>
+                </div>
 
-                    <div class="support-customer-message">
-                        <strong>Your Message</strong>
-                        <p>@message.Message</p>
-                    </div>
-
-                    @if (!string.IsNullOrWhiteSpace(message.AdminReply))
+                <div class="support-message-list" aria-live="polite">
+                    @foreach (var item in messages)
                     {
-                        <div class="support-admin-reply">
-
-                            <div class="support-reply-heading">
-                                <i data-lucide="headset"></i>
-
-                                <div>
-                                    <strong>Reply from NOYA Support</strong>
-
-                                    @if (message.RepliedAtUtc.HasValue)
-                                    {
-                                        <span>
-                                            @message.RepliedAtUtc.Value.ToString(
-                                                "dd MMM yyyy, hh:mm tt")
-                                        </span>
-                                    }
-                                </div>
+                        var isAdmin = item.SenderRole.Equals("Admin", StringComparison.OrdinalIgnoreCase);
+                        <div class="support-message @(isAdmin ? "admin-message" : "customer-message")">
+                            <div class="support-message-label">
+                                <i class="@(isAdmin ? "fa-solid fa-headset" : "fa-regular fa-user")"></i>
+                                @(isAdmin ? "NOYA Support Team" : "You")
+                                <small>@item.SentAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</small>
                             </div>
-
-                            <p>@message.AdminReply</p>
-
+                            <p>@item.Content</p>
                         </div>
                     }
-                    else
-                    {
-                        <div class="support-waiting-reply">
-                            <i data-lucide="clock-3"></i>
-                            Our support team has not replied yet.
-                        </div>
-                    }
+                </div>
 
-                </article>
-            }
-
-        </div>
-    }
-
+                <form method="post" asp-page-handler="Reply" class="support-reply-form">
+                    <label asp-for="ReplyContent">Continue the conversation</label>
+                    <textarea asp-for="ReplyContent" maxlength="4000" rows="3"
+                              placeholder="Write a message..." required></textarea>
+                    <span asp-validation-for="ReplyContent" class="contact-validation"></span>
+                    <button type="submit" class="support-new-button">Send Reply</button>
+                </form>
+            </article>
+        }
+    </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

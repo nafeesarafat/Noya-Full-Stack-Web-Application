@@ -1,5 +1,8 @@
-﻿@page "/admin/support"
+﻿
+@page "/admin/support"
 @model NewProject.UI.Pages.AdminSupportModel
+@using System
+@inject IConfiguration Configuration
 
 @{
     ViewData["Title"] = "Support Inbox";
@@ -7,206 +10,221 @@
 }
 
 <div class="sn-admin-app">
-
     <partial name="Admin/_AdminSidebar" />
 
     <div class="sn-main-wrapper">
+        <main class="sn-main-content noya-support-page">
 
-        <main class="sn-main-content">
-
-            <div class="management-heading">
+            <header class="noya-support-heading">
                 <div>
                     <span class="management-eyebrow">
                         CUSTOMER SERVICE
                     </span>
-
                     <h1>Support Inbox</h1>
-
-                    <p>
-                        Manage customer enquiries and support requests.
-                    </p>
+                    <p>Manage customer conversations and support requests.</p>
                 </div>
-            </div>
 
-            @if (TempData["SuccessMessage"] != null)
-            {
-                <div class="alert alert-success">
-                    @TempData["SuccessMessage"]
+                <div class="noya-inbox-total">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span id="noyaInboxTotal">
+                        @Model.Result.Total conversations
+                    </span>
                 </div>
-            }
+            </header>
 
-            @if (TempData["ErrorMessage"] != null)
+            @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
             {
-                <div class="alert alert-danger">
-                    @TempData["ErrorMessage"]
-                </div>
-            }
-
-            @if (Model.ErrorMessage != null)
-            {
-                <div class="alert alert-danger">
+                <div class="alert alert-danger" role="alert">
                     @Model.ErrorMessage
                 </div>
             }
 
-            <section class="management-panel p-4">
+            <section class="noya-messenger"
+                     id="noyaAdminMessenger"
+                     data-api-base="@Configuration["ApiSettings:BaseUrl"]">
 
-                <form method="get"
-                      class="management-filter mb-4">
+                <!-- LEFT: INBOX -->
+                <aside class="noya-inbox-sidebar">
 
-                    <select name="Status"
-                            class="form-select">
-
-                        <option value="">All Messages</option>
-
-                        @foreach (var status in new[]
-                        {
-                            "New", "InProgress", "Replied", "Closed"
-                        })
-                        {
-                            <option value="@status"
-                                    selected="@(Model.Status == status)">
-                                @status
-                            </option>
-                        }
-
-                    </select>
-
-                    <button type="submit"
-                            class="management-primary-btn">
-                        Filter
-                    </button>
-
-                    <a href="/admin/support"
-                       class="management-secondary-btn">
-                        Reset
-                    </a>
-
-                </form>
-
-                <p class="text-muted">
-                    Total messages: @Model.Result.Total
-                </p>
-
-                @if (!Model.Result.Messages.Any())
-                {
-                    <div class="text-center p-5">
-                        <i class="fa-solid fa-inbox fa-3x mb-3"></i>
-                        <h4>No support messages</h4>
-                    </div>
-                }
-
-                @foreach (var message in Model.Result.Messages)
-                {
-                    <div class="support-message-card">
-
-                        <div class="d-flex justify-content-between
-                            flex-wrap gap-2">
-
-                            <div>
-                                <h5 class="fw-bold">
-                                    @message.Subject
-                                </h5>
-
-                                <p class="text-muted mb-1">
-                                    @message.Name
-                                    · @message.Email
-                                </p>
-
-                                <small class="text-muted">
-                                    @message.CreatedAtUtc.ToLocalTime()
-                                    .ToString("dd MMM yyyy, hh:mm tt")
-                                </small>
-                            </div>
-
-                            <span class="badge bg-secondary">
-                                @message.Status
+                    <div class="noya-inbox-top">
+                        <div class="noya-inbox-title">
+                            <h2>Inbox</h2>
+                            <span id="noyaUnreadTotal"
+                                  class="noya-unread-total">
+                                @Model.Result.Unread unread
                             </span>
-
                         </div>
 
-                        <hr />
-
-                        <div class="mb-3">
-                            <strong>Message</strong>
-                            <p class="mt-2"
-                               style="white-space:pre-wrap">@message.Message</p>
+                        <div class="noya-inbox-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="noyaConversationSearch"
+                                   type="search"
+                                   placeholder="Search conversations..."
+                                   autocomplete="off" />
                         </div>
 
-                        @if (!string.IsNullOrWhiteSpace(message.AdminReply))
+                        <div class="noya-inbox-filters">
+                            <button type="button"
+                                    class="active"
+                                    data-filter="All">
+                                All
+                            </button>
+
+                            <button type="button"
+                                    data-filter="Unread">
+                                Unread
+                            </button>
+
+                            <button type="button"
+                                    data-filter="Replied">
+                                Replied
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="noya-conversation-list"
+                         id="noyaConversationList">
+
+                        @foreach (var item in Model.Result.Conversations)
                         {
-                            <div class="alert alert-success">
-                                <strong>Previous Reply</strong>
-                                <p class="mb-0 mt-2"
-                                   style="white-space:pre-wrap">@message.AdminReply</p>
-                            </div>
+                            <button type="button"
+                                    class="noya-conversation-item @(item.UnreadCount > 0 ? "unread" : "")"
+                                    data-id="@item.Id">
+
+                                <div class="noya-conversation-avatar">
+                                    @if (!string.IsNullOrWhiteSpace(item.CustomerAvatar))
+                                    {
+                                        <img src="@item.CustomerAvatar"
+                                             alt="@item.CustomerName" />
+                                    }
+                                    else
+                                    {
+                                        <span>
+                                            @(string.IsNullOrWhiteSpace(item.CustomerName)
+                                                ? "N"
+                                                : item.CustomerName.Substring(0, 1).ToUpperInvariant())
+                                        </span>
+                                    }
+                                </div>
+
+                                <div class="noya-conversation-info">
+                                    <div class="noya-conversation-name">
+                                        <strong>@item.CustomerName</strong>
+
+                                        @if (item.UnreadCount > 0)
+                                        {
+                                            <span class="noya-unread-dot"></span>
+                                        }
+                                    </div>
+
+                                    <small class="noya-conversation-email">@item.CustomerEmail</small>
+                                    <p>@item.LastMessage</p>
+                                    <div class="noya-conversation-meta">
+                                        <small>@item.UpdatedAtUtc.ToLocalTime().ToString("dd MMM, hh:mm tt")</small>
+                                        <span class="noya-conversation-status">@item.Status</span>
+                                    </div>
+                                </div>
+                            </button>
                         }
 
-                        <form method="post"
-                              asp-page-handler="Reply">
+                    </div>
 
-                            <input type="hidden"
-                                   name="MessageId"
-                                   value="@message.Id" />
+                    <div class="noya-inbox-footer">
+                        Showing @Model.Result.Total conversations
+                    </div>
 
-                            <label class="form-label">
-                                Admin Reply
+                </aside>
+
+                <!-- RIGHT: CHAT -->
+                <section class="noya-chat-main"
+                         id="noyaAdminChat">
+
+                    <div class="noya-chat-placeholder"
+                         id="noyaAdminPlaceholder">
+
+                        <i class="fa-regular fa-comments"></i>
+
+                        <h3>Your conversations</h3>
+
+                        <p>Select a customer to start replying.</p>
+                    </div>
+
+                    <div id="noyaActiveConversation" hidden>
+
+                        <header class="noya-active-header">
+                            <div class="noya-active-customer">
+
+                                <div class="noya-conversation-avatar"
+                                     id="noyaActiveAvatar">
+                                    <span>N</span>
+                                </div>
+
+                                <div>
+                                    <h3 id="noyaActiveName">Customer</h3>
+                                    <p id="noyaActiveEmail"></p>
+                                </div>
+                            </div>
+
+                            <div class="noya-active-header-actions">
+                                <span id="noyaActiveStatus"
+                                      class="noya-status-badge">
+                                    New
+                                </span>
+                                <button type="button"
+                                        id="noyaDeleteConversation"
+                                        class="noya-delete-conversation"
+                                        aria-label="Delete conversation">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    Delete
+                                </button>
+                            </div>
+                        </header>
+
+                        <div class="noya-chat-history"
+                             id="noyaAdminMessages">
+                        </div>
+
+                        <form id="noyaAdminReplyForm"
+                              class="noya-reply-area">
+
+                            <label for="noyaAdminReply">
+                                Reply to customer
                             </label>
 
-                            <textarea name="Reply"
-                                      class="form-control mb-3"
-                                      rows="3"
+                            <textarea id="noyaAdminReply"
                                       maxlength="4000"
-                                      required>@message.AdminReply</textarea>
+                                      rows="3"
+                                      placeholder="Write a message..."
+                                      required></textarea>
 
-                            <button type="submit"
-                                    class="management-primary-btn">
-                                Save Reply
-                            </button>
+                            <div class="noya-reply-bottom">
+                                <small>Maximum 4000 characters</small>
 
-                        </form>
+                                <button type="submit"
+                                        id="noyaAdminSend">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    Send Reply
+                                </button>
+                            </div>
 
-                        <hr />
-
-                        <form method="post"
-                              asp-page-handler="Status"
-                              class="d-flex gap-2 align-items-center">
-
-                            <input type="hidden"
-                                   name="MessageId"
-                                   value="@message.Id" />
-
-                            <select name="NewStatus"
-                                    class="form-select"
-                                    style="max-width:200px">
-
-                                @foreach (var status in new[]
-                                {
-                                    "New", "InProgress", "Replied", "Closed"
-                                })
-                                {
-                                    <option value="@status"
-                                            selected="@(message.Status == status)">
-                                        @status
-                                    </option>
-                                }
-
-                            </select>
-
-                            <button type="submit"
-                                    class="btn btn-outline-dark">
-                                Update Status
-                            </button>
-
+                            <p id="noyaAdminReplyStatus"
+                               class="noya-chat-status"
+                               role="status"
+                               aria-live="polite">
+                            </p>
                         </form>
 
                     </div>
-                }
+
+                </section>
 
             </section>
 
         </main>
-
     </div>
-
 </div>
+
+@section Scripts {
+    <script src="~/js/Admin/admin-support-chat.js"
+            asp-append-version="true"></script>
+}

@@ -191,30 +191,6 @@ public class ShoppingApiClient
     }
 
 
-    // GET CUSTOMER SUPPORT MESSAGES
-
-    public async Task<List<SupportMessageDto>>
-        GetMySupportMessagesAsync(
-            string token,
-            CancellationToken ct = default)
-    {
-        using var request = Create(
-            HttpMethod.Get,
-            "api/support/my-messages",
-            token);
-
-        using var response = await _http.SendAsync(
-            request,
-            ct);
-
-        await EnsureSuccess(response, ct);
-
-        return await response.Content
-            .ReadFromJsonAsync<List<SupportMessageDto>>(
-                cancellationToken: ct) ?? [];
-    }
-
-
     // GET SINGLE ORDER
     public async Task<OrderDto?> GetOrderAsync(
         int id,
@@ -321,46 +297,71 @@ public class ShoppingApiClient
                 cancellationToken: ct))!;
     }
 
-
-
-    // SUBMIT CONTACT / SUPPORT MESSAGE
-    public async Task SubmitContactAsync(
-        SupportContactInput input,
-        string? token = null,
-        CancellationToken ct = default)
+    public class SupportUnreadResponse
     {
-        using var request = new HttpRequestMessage(
-            HttpMethod.Post,
-            "api/support/contact");
-
-        request.Content = JsonContent.Create(input);
-
-        if (!string.IsNullOrWhiteSpace(token))
-        {
-            request.Headers.Authorization =
-                new AuthenticationHeaderValue(
-                    "Bearer", token);
-        }
-
-        using var response = await _http.SendAsync(
-            request, ct);
-
-        await EnsureSuccess(response, ct);
+        public int Count { get; set; }
     }
 
 
-    // GET UNREAD SUPPORT COUNT
-    public async Task<int> GetSupportUnreadCountAsync(
+    // =========================================
+    // MESSENGER SUPPORT API
+    // =========================================
+
+    public async Task<SupportConversationDto?>
+        GetSupportChatAsync(
+            string token,
+            CancellationToken ct = default)
+    {
+        using var request = Create(
+            HttpMethod.Get,
+            "api/support/chat",
+            token);
+
+        using var response = await _http.SendAsync(request, ct);
+
+        await EnsureSuccess(response, ct);
+
+        return await response.Content
+            .ReadFromJsonAsync<SupportConversationDto>(
+                cancellationToken: ct);
+    }
+
+    public async Task<SupportChatSendResultDto>
+        SendSupportChatMessageAsync(
+            string content,
+            string token,
+            CancellationToken ct = default)
+    {
+        using var request = Create(
+            HttpMethod.Post,
+            "api/support/chat/messages",
+            token);
+
+        request.Content = JsonContent.Create(
+            new SendSupportChatMessageDto
+            {
+                Content = content
+            });
+
+        using var response = await _http.SendAsync(request, ct);
+
+        await EnsureSuccess(response, ct);
+
+        return (await response.Content
+            .ReadFromJsonAsync<SupportChatSendResultDto>(
+                cancellationToken: ct))!;
+    }
+
+    public async Task<int> GetMessengerUnreadCountAsync(
         string token,
         CancellationToken ct = default)
     {
         using var request = Create(
             HttpMethod.Get,
-            "api/support/unread-count",
+            "api/support/chat/unread-count",
             token);
 
-        using var response = await _http.SendAsync(
-            request, ct);
+        using var response = await _http.SendAsync(request, ct);
 
         await EnsureSuccess(response, ct);
 
@@ -371,26 +372,7 @@ public class ShoppingApiClient
         return result?.Count ?? 0;
     }
 
-    // MARK SUPPORT NOTIFICATIONS AS READ
-    public async Task MarkSupportNotificationsReadAsync(
-        string token,
-        CancellationToken ct = default)
-    {
-        using var request = Create(
-            HttpMethod.Put,
-            "api/support/mark-read",
-            token);
 
-        using var response = await _http.SendAsync(
-            request, ct);
-
-        await EnsureSuccess(response, ct);
-    }
-
-    public class SupportUnreadResponse
-    {
-        public int Count { get; set; }
-    }
 
 
 

@@ -96,7 +96,7 @@
                         @foreach (var status in new[]
                         {
                             "Pending", "Confirmed", "Processing",
-                            "Shipped", "Delivered", "Cancelled", "Returned"
+                            "Shipped", "Delivered", "Cancelled"
                         })
                         {
                             <option value="@status"
@@ -187,8 +187,7 @@
                                             </a>
 
                                             @if (order.Status != "Delivered" &&
-                                                 order.Status != "Cancelled" &&
-                                                 order.Status != "Returned")
+                                                 order.Status != "Cancelled")
                                             {
                                                 <button type="button"
                                                         class="management-icon-btn"
@@ -222,67 +221,6 @@
 
             </section>
 
-            <section class="management-panel mt-4">
-
-                <div class="management-panel-header">
-                    <div>
-                        <h2>Pending Refund Requests</h2>
-                        <p>Review refund applications.</p>
-                    </div>
-                </div>
-
-                <div class="management-table-wrapper">
-
-                    <table class="management-table">
-
-                        <thead>
-                            <tr>
-                                <th>Order</th>
-                                <th>Customer</th>
-                                <th>Amount</th>
-                                <th>Reason</th>
-                                <th>Date</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            @if (Model.Refunds.Count == 0)
-                            {
-                                <tr>
-                                    <td colspan="6" class="text-center py-4">
-                                        No pending refund requests.
-                                    </td>
-                                </tr>
-                            }
-
-                            @foreach (var refund in Model.Refunds)
-                            {
-                                <tr>
-                                    <td>@refund.OrderNumber</td>
-                                    <td>@refund.CustomerName</td>
-                                    <td>৳@refund.Amount.ToString("N2")</td>
-                                    <td>@refund.Reason</td>
-                                    <td>@refund.RequestedAtUtc.ToLocalTime()</td>
-                                    <td>
-                                        <button type="button"
-                                                class="management-primary-btn"
-                                                onclick="openRefundModal(@refund.Id)">
-                                            Review
-                                        </button>
-                                    </td>
-                                </tr>
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
-
         </main>
 
     </div>
@@ -308,7 +246,6 @@
                 <option value="Shipped">Shipped</option>
                 <option value="Delivered">Delivered</option>
                 <option value="Cancelled">Cancelled</option>
-                <option value="Returned">Returned</option>
             </select>
 
             <div class="management-modal-actions">
@@ -377,48 +314,6 @@
     </div>
 </div>
 
-<!-- REFUND MODAL -->
-
-<div class="management-modal" id="refundModal">
-    <div class="management-modal-card">
-
-        <h2>Review Refund</h2>
-
-        <form method="post" asp-page-handler="ReviewRefund">
-
-            <input type="hidden"
-                   name="RefundId"
-                   id="refundId" />
-
-            <label>Decision</label>
-
-            <select name="RefundStatus" required>
-                <option value="Approved">Approve</option>
-                <option value="Rejected">Reject</option>
-            </select>
-
-            <label>Admin Note</label>
-
-            <textarea name="AdminNote"></textarea>
-
-            <div class="management-modal-actions">
-
-                <button type="button"
-                        class="management-secondary-btn"
-                        onclick="closeModals()">
-                    Cancel
-                </button>
-
-                <button type="submit" class="management-primary-btn">
-                    Submit Review
-                </button>
-
-            </div>
-
-        </form>
-    </div>
-</div>
-
 @section Scripts {
     <script>
         function closeModals() {
@@ -445,10 +340,5 @@
                 .classList.add("show");
         }
 
-        function openRefundModal(id) {
-            document.getElementById("refundId").value = id;
-            document.getElementById("refundModal")
-                .classList.add("show");
-        }
     </script>
 }

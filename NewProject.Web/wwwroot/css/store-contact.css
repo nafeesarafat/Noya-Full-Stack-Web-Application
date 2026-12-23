@@ -1,342 +1,470 @@
 ﻿
 /* =========================================
-   NOYA CONTACT PAGE
+   NOYA HELP CENTER
 ========================================= */
 
-.contact-page {
-    background: #f8f9fb;
+.noya-help-page {
+    min-height: 75vh;
+    background: #f7f8fa;
     color: #171717;
-    min-height: 70vh;
 }
 
-.contact-container {
+.noya-help-container {
     width: min(1160px, calc(100% - 40px));
     margin: 0 auto;
 }
 
-/* Hero */
+/* HERO */
 
-.contact-hero {
-    background: #fff;
-    padding: 75px 0 65px;
-    border-bottom: 1px solid #eeeeee;
+.noya-help-hero {
+    padding: 85px 20px 75px;
     text-align: center;
+    background: #fff;
+    border-bottom: 1px solid #eaeaea;
 }
 
-.contact-eyebrow,
-.contact-section-label {
+.noya-help-eyebrow,
+.noya-help-label {
     display: inline-block;
     color: #777;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 750;
     letter-spacing: 2px;
     margin-bottom: 15px;
 }
 
-.contact-hero h1 {
-    font-size: clamp(34px, 5vw, 52px);
-    font-weight: 750;
-    letter-spacing: -1.8px;
+.noya-help-hero h1 {
+    margin: 0 0 17px;
+    color: #171717;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 800;
+    letter-spacing: -2px;
     line-height: 1.15;
-    margin: 0 0 18px;
 }
 
-.contact-hero p {
+.noya-help-hero p {
+    max-width: 590px;
+    margin: auto;
     color: #777;
     font-size: 15px;
     line-height: 1.8;
-    max-width: 580px;
-    margin: 0 auto;
 }
 
-/* Main Layout */
+/* MAIN CONTENT */
 
-.contact-main {
+.noya-help-content {
     padding-top: 65px;
     padding-bottom: 85px;
 }
 
-.contact-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 65px;
-    align-items: start;
-}
+/* SECTION HEADING */
 
-/* Information */
-
-.contact-info {
-    padding-top: 15px;
-}
-
-    .contact-info h2 {
-        font-size: 32px;
-        font-weight: 750;
-        letter-spacing: -1px;
-        line-height: 1.25;
-        margin-bottom: 17px;
-    }
-
-.contact-info-description {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 420px;
-    margin-bottom: 35px;
-}
-
-.contact-info-list {
+.noya-help-heading {
     display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.contact-info-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-}
-
-.contact-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border-radius: 13px;
-    background: #eeeeee;
-    color: #171717;
-    display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    font-size: 17px;
-}
-
-.contact-info-item h3 {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 2px 0 5px;
-}
-
-.contact-info-item p {
-    color: #858585;
-    font-size: 13px;
-    margin-bottom: 5px;
-    line-height: 1.6;
-}
-
-.contact-info-item a {
-    color: #171717;
-    font-size: 13px;
-    font-weight: 650;
-    text-decoration: none;
-}
-
-    .contact-info-item a:hover {
-        text-decoration: underline;
-    }
-
-.contact-note {
-    display: flex;
-    gap: 12px;
-    background: #fff;
-    border: 1px solid #eaeaea;
-    border-radius: 12px;
-    padding: 17px;
-    margin-top: 35px;
-    color: #777;
-}
-
-    .contact-note i {
-        color: #333;
-        margin-top: 3px;
-    }
-
-    .contact-note p {
-        font-size: 12px;
-        line-height: 1.7;
-        margin: 0;
-    }
-
-/* Form Card */
-
-.contact-form-card {
-    background: #fff;
-    border: 1px solid #ebebeb;
-    border-radius: 18px;
-    padding: 38px;
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.035);
-}
-
-.contact-form-heading {
     margin-bottom: 28px;
 }
 
-    .contact-form-heading h2 {
-        font-size: 25px;
-        font-weight: 750;
-        letter-spacing: -0.7px;
+    .noya-help-heading h2,
+    .noya-help-contact h2 {
         margin: 0 0 9px;
+        color: #171717;
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
     }
 
-    .contact-form-heading p {
-        color: #858585;
-        font-size: 13px;
+    .noya-help-heading p,
+    .noya-help-contact > div > p {
         margin: 0;
+        color: #777;
+        font-size: 14px;
+        line-height: 1.7;
     }
 
-/* Form Fields */
+/* HELP CARDS */
 
-.contact-form-group {
-    margin-bottom: 21px;
+.noya-help-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
-    .contact-form-group label {
-        display: block;
-        color: #333;
+.noya-help-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 230px;
+    padding: 27px;
+    text-align: left;
+    color: #171717;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    cursor: pointer;
+}
+
+    .noya-help-card:hover {
+        color: #171717;
+        transform: translateY(-4px);
+        border-color: #b9c9dc;
+        box-shadow: 0 12px 30px rgba(0,0,0,.055);
+    }
+
+.noya-help-card-button {
+    width: 100%;
+    font: inherit;
+}
+
+.noya-help-card-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: #06458f;
+    background: #edf3fa;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.noya-help-card-content h3 {
+    margin: 0 0 9px;
+    color: #171717;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.noya-help-card-content p {
+    max-width: 390px;
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.noya-help-card-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 22px;
+    color: #06458f;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+    .noya-help-card-link i {
+        font-size: 11px;
+        transition: transform .2s ease;
+    }
+
+.noya-help-card:hover .noya-help-card-link i {
+    transform: translateX(4px);
+}
+
+/* SUPPORT BANNER */
+
+.noya-help-support-banner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 55px;
+    padding: 35px;
+    background: #101d2d;
+    border-radius: 16px;
+    color: #fff;
+}
+
+.noya-help-support-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 15px;
+    font-size: 24px;
+}
+
+.noya-help-support-text {
+    flex: 1;
+}
+
+    .noya-help-support-text > span {
+        color: #a9bdd5;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 1.7px;
+    }
+
+    .noya-help-support-text h2 {
+        margin: 7px 0 8px;
+        color: #fff;
+        font-size: 23px;
+        font-weight: 750;
+    }
+
+    .noya-help-support-text p {
+        max-width: 540px;
+        margin: 0;
+        color: #c3ccd8;
         font-size: 13px;
-        font-weight: 650;
+        line-height: 1.8;
+    }
+
+.noya-help-chat-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: 0 20px;
+    color: #101d2d;
+    background: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+    .noya-help-chat-button:hover {
+        color: #101d2d;
+        background: #e9eff6;
+        transform: translateY(-2px);
+    }
+
+/* CONTACT INFORMATION */
+
+.noya-help-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 65px;
+    padding-top: 40px;
+    border-top: 1px solid #e5e5e5;
+}
+
+    .noya-help-contact h2 {
         margin-bottom: 9px;
     }
 
-.contact-input {
-    display: block;
-    width: 100%;
-    min-height: 49px;
-    border: 1px solid #e5e5e5;
-    border-radius: 9px;
-    padding: 12px 15px;
-    background: #fff;
+    .noya-help-contact > div > p {
+        max-width: 500px;
+    }
+
+.noya-help-email {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 19px;
     color: #171717;
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: border-color .2s ease;
 }
 
-    .contact-input::placeholder {
-        color: #aaa;
+    .noya-help-email:hover {
+        color: #171717;
+        border-color: #aebed0;
     }
 
-    .contact-input:focus {
-        border-color: #333;
-        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
-    }
-
-.contact-textarea {
-    min-height: 145px;
-    resize: vertical;
-}
-
-.contact-validation {
-    display: block;
-    color: #dc3545;
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-/* Submit */
-
-.contact-submit-btn {
-    width: 100%;
-    min-height: 52px;
-    border: none;
-    border-radius: 9px;
-    background: #171717;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 650;
+.noya-help-email-icon {
+    width: 42px;
+    height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    color: #06458f;
+    background: #edf3fa;
+    border-radius: 10px;
 }
 
-    .contact-submit-btn:hover {
-        background: #333;
-        transform: translateY(-1px);
-    }
-
-.contact-privacy-note {
+.noya-help-email > span:nth-child(2) {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    color: #999;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.noya-help-email small {
+    color: #888;
     font-size: 11px;
-    text-align: center;
-    margin: 17px 0 0;
 }
 
-/* Alerts */
-
-.contact-alert {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 14px 16px;
-    border-radius: 9px;
+.noya-help-email strong {
     font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 22px;
+    font-weight: 750;
 }
 
-.contact-alert-success {
-    background: #edf8f0;
-    color: #236b39;
-    border: 1px solid #d4ebda;
+.noya-help-email > i:last-child {
+    margin-left: 10px;
+    color: #888;
+    font-size: 12px;
 }
 
-.contact-alert-error {
-    background: #fff1f0;
-    color: #a52a2a;
-    border: 1px solid #f3d4d2;
+/* FOCUS ACCESSIBILITY */
+
+.noya-help-page a:focus-visible,
+.noya-help-page button:focus-visible {
+    outline: 3px solid #4389ce;
+    outline-offset: 4px;
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
-@media (max-width: 900px) {
-    .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
+@media (max-width: 768px) {
+
+    .noya-help-hero {
+        padding: 65px 20px;
     }
 
-    .contact-info {
-        padding-top: 0;
-    }
-
-    .contact-info-description {
-        max-width: 650px;
-    }
-}
-
-@media (max-width: 576px) {
-    .contact-container {
-        width: min(100% - 28px, 1160px);
-    }
-
-    .contact-hero {
-        padding: 55px 0 45px;
-    }
-
-        .contact-hero h1 {
-            font-size: 34px;
-        }
-
-    .contact-main {
-        padding-top: 38px;
+    .noya-help-content {
+        padding-top: 45px;
         padding-bottom: 55px;
     }
 
-    .contact-info h2 {
-        font-size: 27px;
+    .noya-help-grid {
+        gap: 14px;
     }
 
-    .contact-form-card {
-        padding: 23px 18px;
-        border-radius: 14px;
+    .noya-help-card {
+        padding: 20px;
+        min-height: 230px;
     }
 
-    .contact-form-heading h2 {
-        font-size: 22px;
+    .noya-help-support-banner {
+        flex-wrap: wrap;
+        padding: 25px;
     }
+
+    .noya-help-support-text {
+        flex-basis: calc(100% - 85px);
+    }
+
+    .noya-help-chat-button {
+        width: 100%;
+    }
+
+    .noya-help-contact {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .noya-help-container {
+        width: calc(100% - 30px);
+    }
+
+    .noya-help-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .noya-help-card {
+        min-height: 205px;
+    }
+
+    .noya-help-hero h1 {
+        font-size: 37px;
+        letter-spacing: -1.3px;
+    }
+
+    .noya-help-support-banner {
+        gap: 15px;
+    }
+
+    .noya-help-support-text h2 {
+        font-size: 19px;
+    }
+
+    .noya-help-email {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.noya-dark-mode .noya-help-page {
+    background: #0b0f16;
+    color: #f1f3f6;
+}
+
+body.noya-dark-mode .noya-help-hero {
+    background: #111722;
+    border-color: #283140;
+}
+
+    body.noya-dark-mode .noya-help-hero h1,
+    body.noya-dark-mode .noya-help-heading h2,
+    body.noya-dark-mode .noya-help-contact h2,
+    body.noya-dark-mode .noya-help-card-content h3 {
+        color: #f1f3f6;
+    }
+
+    body.noya-dark-mode .noya-help-hero p,
+    body.noya-dark-mode .noya-help-heading p,
+    body.noya-dark-mode .noya-help-contact > div > p,
+    body.noya-dark-mode .noya-help-card-content p {
+        color: #aab4c2;
+    }
+
+body.noya-dark-mode .noya-help-eyebrow,
+body.noya-dark-mode .noya-help-label {
+    color: #9dbde5;
+}
+
+body.noya-dark-mode .noya-help-card {
+    background: #151d29;
+    border-color: #2b3748;
+    color: #f1f3f6;
+}
+
+    body.noya-dark-mode .noya-help-card:hover {
+        border-color: #5279a6;
+        box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+
+body.noya-dark-mode .noya-help-card-icon,
+body.noya-dark-mode .noya-help-email-icon {
+    color: #a9c9ef;
+    background: #22334a;
+}
+
+body.noya-dark-mode .noya-help-card-link {
+    color: #a9c9ef;
+}
+
+body.noya-dark-mode .noya-help-support-banner {
+    background: #17263a;
+}
+
+body.noya-dark-mode .noya-help-email {
+    color: #f1f3f6;
+    background: #151d29;
+    border-color: #2b3748;
+}
+
+    body.noya-dark-mode .noya-help-email:hover {
+        color: #fff;
+        border-color: #5279a6;
+    }
+
+body.noya-dark-mode .noya-help-contact {
+    border-top-color: #2b3748;
 }

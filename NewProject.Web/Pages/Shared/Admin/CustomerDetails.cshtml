@@ -22,6 +22,16 @@
                 Back to Customers
             </a>
 
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+            }
+
             <div class="management-heading mt-3">
                 <div>
                     <span class="management-eyebrow">CUSTOMER PROFILE</span>
@@ -29,10 +39,19 @@
                     <p>Customer account and shopping activity.</p>
                 </div>
 
-                <span class="management-status @(customer.IsActive
-                      ? "status-delivered" : "status-cancelled")">
-                    @(customer.IsActive ? "Active" : "Blocked")
-                </span>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="management-status @(customer.IsActive
+                          ? "status-delivered" : "status-cancelled")">
+                        @(customer.IsActive ? "Active" : "Blocked")
+                    </span>
+
+                    <button type="button"
+                            class="management-primary-btn"
+                            onclick="openCustomerEditModal()">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        Edit Customer
+                    </button>
+                </div>
             </div>
 
             <div class="management-stat-grid">
@@ -108,26 +127,6 @@
                 </div>
 
             </section>
-
-            <section class="management-panel mt-4">
-
-                <h2>Customer Groups</h2>
-
-                @if (Model.Result.Groups.Count == 0)
-                {
-                    <p>This customer is not assigned to any group.</p>
-                }
-                else
-                {
-                    <div class="management-group-list">
-                        @foreach (var group in Model.Result.Groups)
-                        {
-                            <span class="management-group-chip">
-                                @group.Name
-                            </span>
-                        }
-                    </div>
-                }
 
             </section>
 
@@ -221,3 +220,73 @@
     </div>
 
 </div>
+
+<div id="customerEditModal" class="management-modal" role="dialog" aria-modal="true">
+    <div class="management-modal-card">
+        <h2>Edit Customer Information</h2>
+
+        <form method="post" asp-page-handler="Update">
+            <input type="hidden" name="id" value="@customer.Id" />
+
+            <label asp-for="FullName">Full Name</label>
+            <input asp-for="FullName" required minlength="2" maxlength="100" />
+
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" type="email" required maxlength="256" />
+
+            <label asp-for="PhoneNumber">Phone Number</label>
+            <input asp-for="PhoneNumber" maxlength="20" />
+
+            <label asp-for="DateOfBirth">Date of Birth</label>
+            <input asp-for="DateOfBirth" type="date"
+                   value="@(customer.DateOfBirth?.ToString("yyyy-MM-dd") ?? "")" />
+
+            <label asp-for="Gender">Gender</label>
+            <select asp-for="Gender">
+                <option value="">Not specified</option>
+                <option value="Male" selected="@(customer.Gender == "Male")">Male</option>
+                <option value="Female" selected="@(customer.Gender == "Female")">Female</option>
+                <option value="Other" selected="@(customer.Gender == "Other")">Other</option>
+            </select>
+
+            <label>
+                <input asp-for="IsActive" type="checkbox" />
+                Customer account is active
+            </label>
+
+            <div class="management-modal-actions">
+                <button type="button"
+                        class="management-secondary-btn"
+                        onclick="closeCustomerEditModal()">
+                    Cancel
+                </button>
+                <button type="submit" class="management-primary-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openCustomerEditModal() {
+        document.getElementById('customerEditModal').classList.add('show');
+    }
+
+    function closeCustomerEditModal() {
+        document.getElementById('customerEditModal').classList.remove('show');
+    }
+
+    document.getElementById('customerEditModal').addEventListener('click', function (event) {
+        if (event.target === this) {
+            closeCustomerEditModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeCustomerEditModal();
+        }
+    });
+</script>
