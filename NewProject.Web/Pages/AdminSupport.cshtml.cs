@@ -176,4 +176,35 @@ public class AdminSupportModel : PageModel
             });
         }
     }
+    // =========================================
+    // SIDEBAR SUPPORT UNREAD COUNT
+    // =========================================
+
+    public async Task<IActionResult> OnGetUnreadAsync(
+        CancellationToken ct)
+    {
+        if (!IsAdmin)
+            return Unauthorized();
+
+        try
+        {
+            var result =
+                await _api.GetAsync<SupportConversationListDto>(
+                    "api/admin/support/chat",
+                    Token,
+                    ct);
+
+            return new JsonResult(new
+            {
+                unread = result.Unread
+            });
+        }
+        catch (HttpRequestException ex)
+        {
+            return StatusCode(502, new
+            {
+                message = ex.Message
+            });
+        }
+    }
 }

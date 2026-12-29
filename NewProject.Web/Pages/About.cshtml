@@ -5,459 +5,361 @@
     Layout = "_StoreLayout";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+@section Styles {
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <title>About — Nafis Arafat</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
 
     <link rel="stylesheet"
           href="~/css/store-about.css"
           asp-append-version="true" />
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<div class="noya-about">
 
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet" />
-</head>
+    <!-- HERO INTRO -->
+    <section class="na-hero">
 
-<body>
+        <div class="na-hero-top">
+            <span>INDEPENDENT DEVELOPER & CREATOR</span>
+            <span>ABOUT / 001</span>
+        </div>
 
-    <main class="noya-editorial">
+        <div class="na-hero-collage">
 
-        <!-- HERO -->
-        <section class="portfolio-hero">
-
-            <div class="hero-background-glow"></div>
-            <div class="hero-grid"></div>
-
-            <div class="hero-content">
-
-                <div class="hero-copy noya-reveal">
-
-                    <div class="hero-eyebrow">
-                        <span></span>
-                        WELCOME TO MY WORLD
-                    </div>
-
-                    <span class="hero-small-text">ABOUT ME / 01</span>
-
-                    <h1>
-                        NAFIS
-                        <span>ARAFAT.</span>
-                    </h1>
-
-                    <h2>Full Stack Developer</h2>
-
-                    <p>
-                        I build modern digital experiences with
-                        clean code, thoughtful design and
-                        technology that makes a difference.
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a href="/Products" class="hero-primary-btn">
-                            EXPLORE NOYA <span>↗</span>
-                        </a>
-
-                        <a href="#about-story" class="hero-secondary-btn">
-                            MY STORY
-                        </a>
-
-                    </div>
-
-                    <div class="hero-socials">
-                        <a href="https://github.com/" target="_blank" rel="noopener">GH</a>
-                        <a href="https://linkedin.com/" target="_blank" rel="noopener">IN</a>
-                        <a href="mailto:">MAIL</a>
-                    </div>
-
-                </div>
-
-
-                <!-- LAYERED PORTRAITS -->
-                <div class="hero-visual noya-reveal">
-
-                    <div class="portrait-glow"></div>
-
-                    <div class="portrait-card portrait-card-back">
-                        <img src="@Url.Content("~/images/about/nafis.png")"
-                             alt="Lifestyle portrait" />
-                    </div>
-
-                    <div class="portrait-card portrait-card-middle">
-                        <img src="@Url.Content("~/images/about/ca65b68f7010a3497eb58fcfd8e96d7b.png")"
-                             alt="Creative product photography" />
-                    </div>
-
-                    <div class="portrait-card portrait-card-main">
-                        <img src="@Url.Content("~/images/about/nafis.png")"
-                             alt="Nafis Arafat portrait" />
-
-                        <div class="portrait-shade"></div>
-
-                        <div class="portrait-caption">
-                            <span>NAFIS ARAFAT</span>
-                            <span>THE CREATIVE MIND</span>
-                        </div>
-                    </div>
-
-                    <div class="floating-info-card">
-                        <span class="info-card-top">
-                            CURRENTLY BUILDING
-                        </span>
-
-                        <h3>NOYA<span>.</span></h3>
-
-                        <p>
-                            Fresh ideas.<br />
-                            Modern experiences.
-                        </p>
-
-                        <div class="info-card-bottom">
-                            <span>2026</span>
-                            <span>↗</span>
-                        </div>
-                    </div>
-
-                    <div class="hero-vertical-text">
-                        DESIGN · DEVELOP · DISCOVER
-                    </div>
-
-                </div>
-
+            <div class="na-photo na-photo-main">
+                <img src="@Url.Content("~/images/about/nafis.png")"
+                     alt="Nafis Arafat standing in a modern interior"
+                     fetchpriority="high" />
+                <span class="na-photo-caption">NAFIS ARAFAT / 01</span>
             </div>
 
-
-            <!-- BOTTOM TECHNOLOGY BAR -->
-            <div class="technology-bar noya-reveal">
-
-                <div class="tech-item">
-                    <span class="tech-symbol">.NET</span>
-                    <div>
-                        <strong>.NET</strong>
-                        <small>ASP.NET Core</small>
-                    </div>
-                </div>
-
-                <div class="tech-item">
-                    <span class="tech-symbol">⚛</span>
-                    <div>
-                        <strong>REACT</strong>
-                        <small>Frontend</small>
-                    </div>
-                </div>
-
-                <div class="tech-item">
-                    <span class="tech-symbol">SQL</span>
-                    <div>
-                        <strong>SQL SERVER</strong>
-                        <small>Database</small>
-                    </div>
-                </div>
-
-                <div class="tech-item">
-                    <span class="tech-symbol">GH</span>
-                    <div>
-                        <strong>GITHUB</strong>
-                        <small>Version Control</small>
-                    </div>
-                </div>
-
+            <div class="na-photo na-photo-secondary">
+                <img src="@Url.Content("~/images/about/IMG_20230708_225402_454.jpg")"
+                     alt="Nafis Arafat portrait" />
+                <span class="na-photo-caption">PERSONAL / 02</span>
             </div>
 
-        </section>
+            <div class="na-photo na-photo-detail">
+                <img src="@Url.Content("~/images/about/ca65b68f7010a3497eb58fcfd8e96d7b.png")"
+                     alt="Creative inspiration and visual reference" />
+            </div>
+
+            <div class="na-collage-note">
+                <span>CREATIVE.</span>
+                <span>RELIABLE.</span>
+                <span>RESULTS-DRIVEN.</span>
+                <small>MY PERSONAL APPROACH</small>
+            </div>
+
+        </div>
+
+        <div class="na-hero-intro">
+
+            <span class="na-eyebrow">HELLO, I'M NAFIS</span>
+
+            <h1>
+                Building the<br />
+                future of <span>digital</span><br />
+                experiences.
+            </h1>
+
+            <p>
+                I'm Nafis Arafat, a Full Stack Developer passionate
+                about creating meaningful digital products through
+                thoughtful engineering, modern design and technology.
+            </p>
+
+            <a href="#na-story" class="na-text-link">
+                GET TO KNOW ME <span>↗</span>
+            </a>
+
+        </div>
+
+        <div class="na-hero-bottom">
+            <span>DESIGN WITH PURPOSE.</span>
+            <span>DEVELOP WITH PASSION.</span>
+            <span>BUILD FOR THE FUTURE.</span>
+        </div>
+
+    </section>
 
 
-        <!-- ABOUT STORY -->
-        <section class="about-story" id="about-story">
+    <!-- STORY -->
+    <section class="na-story" id="na-story">
 
-            <div class="story-heading noya-reveal">
+        <div class="na-section-meta">
+            <span>01 — THE PERSON</span>
+            <span>A LITTLE ABOUT ME</span>
+        </div>
 
-                <span class="section-label">
-                    02 / THE STORY
-                </span>
+        <div class="na-story-grid">
+
+            <div class="na-story-heading">
 
                 <h2>
-                    CREATIVE.<br />
-                    RELIABLE.<br />
-                    <span>RESULTS-DRIVEN.</span>
+                    More than<br />
+                    just writing<br />
+                    <span>code.</span>
                 </h2>
 
-            </div>
-
-            <div class="story-grid">
-
-                <div class="story-image noya-reveal">
-
-                    <img src="@Url.Content("~/images/about/IMG_20230708_225402_454.jpg")"
-                         alt="Nafis Arafat" />
-
-                    <div class="story-image-overlay">
-                        <span>THINK DIFFERENTLY.</span>
-                        <span>BUILD BETTER.</span>
-                    </div>
-
-                </div>
-
-                <div class="story-copy noya-reveal">
-
-                    <span class="section-label">
-                        A LITTLE ABOUT ME
-                    </span>
-
-                    <h3>
-                        BUILDING IDEAS<br />
-                        INTO <span>REALITY.</span>
-                    </h3>
-
-                    <p>
-                        I'm Nafis Arafat, a Full Stack Developer
-                        passionate about building modern,
-                        scalable and user-friendly applications.
-                    </p>
-
-                    <p>
-                        I enjoy transforming ideas into functional
-                        digital products by combining backend
-                        engineering, frontend development and
-                        thoughtful user experiences.
-                    </p>
-
-                    <div class="story-divider"></div>
-
-                    <span class="story-signature">
-                        NA FIS ARAFAT
-                    </span>
-
-                    <span class="signature-caption">
-                        DEVELOPER · CREATOR · PROBLEM SOLVER
-                    </span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- NOYA PROJECT -->
-        <section class="noya-project-section">
-
-            <div class="project-heading noya-reveal">
-
-                <span class="section-label">
-                    03 / FEATURED PROJECT
-                </span>
-
-                <h2>
-                    MORE THAN<br />
-                    JUST <span>AN IDEA.</span>
-                </h2>
-
-            </div>
-
-            <div class="project-glass-panel noya-reveal">
-
-                <div class="project-image">
-
-                    <img src="@Url.Content("~/images/about/ca65b68f7010a3497eb58fcfd8e96d7b.png")"
-                         alt="NOYA project showcase" />
-
-                    <span class="project-image-tag">
-                        PROJECT / 001
-                    </span>
-
-                </div>
-
-                <div class="project-information">
-
-                    <span class="section-label">
-                        MY LATEST WORK
-                    </span>
-
-                    <h3>NOYA<span>.</span></h3>
-
-                    <p class="project-subtitle">
-                        FRESH & MODERN E-COMMERCE
-                    </p>
-
-                    <p>
-                        NOYA is an e-commerce platform built
-                        around a simple idea: making online
-                        shopping modern, convenient and
-                        enjoyable.
-                    </p>
-
-                    <div class="project-tags">
-                        <span>ASP.NET CORE</span>
-                        <span>RAZOR PAGES</span>
-                        <span>SQL SERVER</span>
-                        <span>EF CORE</span>
-                    </div>
-
-                    <a href="/Products" class="project-link">
-                        EXPLORE NOYA <span>↗</span>
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- PHILOSOPHY -->
-        <section class="philosophy-section">
-
-            <div class="philosophy-heading noya-reveal">
-
-                <span class="section-label">
-                    04 / MY APPROACH
-                </span>
-
-                <h2>
-                    THE WAY<br />
-                    <span>I SEE IT.</span>
-                </h2>
-
-                <p>
-                    Every great result starts with the right mindset.
+                <p class="na-story-lead">
+                    I believe great digital experiences begin
+                    with understanding people and solving
+                    real problems.
                 </p>
 
             </div>
 
-            <div class="philosophy-grid">
-
-                <article class="philosophy-card noya-reveal">
-
-                    <span class="philosophy-number">01</span>
-
-                    <div class="philosophy-icon">✳</div>
-
-                    <h3>QUALITY</h3>
-
-                    <p>
-                        Writing clean code and creating
-                        experiences that deliver real value.
-                    </p>
-
-                    <span class="philosophy-footer">DO IT RIGHT.</span>
-
-                </article>
-
-                <article class="philosophy-card noya-reveal">
-
-                    <span class="philosophy-number">02</span>
-
-                    <div class="philosophy-icon">◈</div>
-
-                    <h3>SIMPLICITY</h3>
-
-                    <p>
-                        Keeping solutions intuitive,
-                        practical and easy to use.
-                    </p>
-
-                    <span class="philosophy-footer">KEEP IT SIMPLE.</span>
-
-                </article>
-
-                <article class="philosophy-card noya-reveal">
-
-                    <span class="philosophy-number">03</span>
-
-                    <div class="philosophy-icon">✧</div>
-
-                    <h3>INNOVATION</h3>
-
-                    <p>
-                        Exploring new technologies and
-                        continuously improving my craft.
-                    </p>
-
-                    <span class="philosophy-footer">THINK FORWARD.</span>
-
-                </article>
-
+            <div class="na-story-image">
+                <img src="@Url.Content("~/images/about/IMG_20230708_225402_454.jpg")"
+                     alt="Nafis Arafat" />
+                <span>NAFIS ARAFAT / DEVELOPER</span>
             </div>
 
-        </section>
+        </div>
+
+        <div class="na-story-description">
+
+            <p>
+                I'm Nafis Arafat, a Full Stack Developer who enjoys
+                transforming ideas into practical, reliable and
+                user-friendly applications.
+            </p>
+
+            <p>
+                My interests span backend engineering, frontend
+                development, database architecture and building
+                complete software solutions. I enjoy understanding
+                how every part of an application works together.
+            </p>
+
+            <p>
+                For me, development is not just about making
+                something work. It's about making it work well,
+                look thoughtful and provide genuine value.
+            </p>
+
+            <div class="na-signature">
+                Nafis Arafat
+                <small>DEVELOPER · CREATOR · PROBLEM SOLVER</small>
+            </div>
+
+        </div>
+
+    </section>
 
 
-        <!-- FINAL STATEMENT -->
-        <section class="final-statement">
+    <!-- TECHNOLOGY -->
+    <section class="na-technology">
 
-            <div class="final-glow"></div>
+        <div class="na-section-meta">
+            <span>02 — MY TOOLKIT</span>
+            <span>TECHNOLOGY & ENGINEERING</span>
+        </div>
 
-            <div class="final-content noya-reveal">
+        <h2>
+            The tools behind<br />
+            the <span>ideas.</span>
+        </h2>
 
-                <span class="section-label">
-                    05 / THE VISION
+        <div class="na-tech-grid">
+
+            <div class="na-tech-item">
+                <span>01</span>
+                <h3>.NET</h3>
+                <p>ASP.NET Core · C# · Razor Pages</p>
+            </div>
+
+            <div class="na-tech-item">
+                <span>02</span>
+                <h3>FRONTEND</h3>
+                <p>JavaScript · React · Next.js</p>
+            </div>
+
+            <div class="na-tech-item">
+                <span>03</span>
+                <h3>DATABASE</h3>
+                <p>SQL Server · PostgreSQL · EF Core</p>
+            </div>
+
+            <div class="na-tech-item">
+                <span>04</span>
+                <h3>WORKFLOW</h3>
+                <p>Git · GitHub · REST APIs</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED PROJECT -->
+    <section class="na-project">
+
+        <div class="na-section-meta">
+            <span>03 — FEATURED PROJECT</span>
+            <span>BUILT WITH PURPOSE</span>
+        </div>
+
+        <div class="na-project-layout">
+
+            <div class="na-project-visual">
+                <img src="@Url.Content("~/images/about/ca65b68f7010a3497eb58fcfd8e96d7b.png")"
+                     alt="NOYA project visual" />
+
+                <span class="na-project-image-label">
+                    PROJECT / 001
                 </span>
+            </div>
 
-                <h2>
-                    THINK.<br />
-                    BUILD.<br />
-                    <span>CREATE.</span>
-                </h2>
+            <div class="na-project-copy">
+
+                <span class="na-eyebrow">MY E-COMMERCE PROJECT</span>
+
+                <h2>NOYA<span>.</span></h2>
+
+                <h3>FRESH & MODERN E-COMMERCE</h3>
 
                 <p>
-                    TURNING IDEAS INTO MEANINGFUL DIGITAL EXPERIENCES.
+                    NOYA is a full-stack e-commerce platform focused
+                    on creating a modern and convenient shopping
+                    experience.
                 </p>
 
-                <a href="/Products" class="final-button">
-                    DISCOVER NOYA <span>↗</span>
+                <p>
+                    Built with ASP.NET Core, Razor Pages, Entity
+                    Framework Core and SQL Server, the project brings
+                    together product management, customer accounts,
+                    orders and administration.
+                </p>
+
+                <div class="na-project-tags">
+                    <span>ASP.NET CORE</span>
+                    <span>RAZOR PAGES</span>
+                    <span>SQL SERVER</span>
+                    <span>EF CORE</span>
+                </div>
+
+                <a asp-page="/Products" class="na-text-link">
+                    EXPLORE NOYA <span>↗</span>
                 </a>
 
             </div>
 
-            <span class="final-side-label">
-                NAFIS ARAFAT / 2026
-            </span>
+        </div>
 
-        </section>
-
-    </main>
+    </section>
 
 
-    <!-- SCROLL REVEAL -->
+    <!-- PHILOSOPHY -->
+    <section class="na-philosophy">
+
+        <div class="na-section-meta">
+            <span>04 — MY PHILOSOPHY</span>
+            <span>HOW I APPROACH MY WORK</span>
+        </div>
+
+        <h2>
+            What drives<br />
+            the <span>work.</span>
+        </h2>
+
+        <div class="na-values-grid">
+
+            <article class="na-value-card">
+                <span class="na-value-number">01 / QUALITY</span>
+                <h3>Do it right.</h3>
+                <p>
+                    Focus on clean architecture, maintainable code
+                    and solutions that deliver lasting value.
+                </p>
+                <span class="na-value-arrow">↗</span>
+            </article>
+
+            <article class="na-value-card">
+                <span class="na-value-number">02 / SIMPLICITY</span>
+                <h3>Keep it clear.</h3>
+                <p>
+                    Build intuitive experiences and avoid
+                    unnecessary complexity.
+                </p>
+                <span class="na-value-arrow">↗</span>
+            </article>
+
+            <article class="na-value-card">
+                <span class="na-value-number">03 / GROWTH</span>
+                <h3>Think forward.</h3>
+                <p>
+                    Stay curious, explore new technologies
+                    and continuously improve.
+                </p>
+                <span class="na-value-arrow">↗</span>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+    <section class="na-closing">
+
+        <span class="na-eyebrow">THE NEXT CHAPTER</span>
+
+        <h2>
+            Ideas become<br />
+            <span>reality.</span>
+        </h2>
+
+        <p>
+            Thoughtful design. Reliable engineering.
+            Meaningful digital experiences.
+        </p>
+
+        <a asp-page="/Products" class="na-closing-button">
+            DISCOVER NOYA <span>↗</span>
+        </a>
+
+        <div class="na-closing-index">
+            NAFIS ARAFAT / 2026
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
     <script>
-            document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function () {
 
-                const elements =
-                    document.querySelectorAll(".noya-reveal");
+            const elements = document.querySelectorAll(
+                ".noya-about .na-reveal"
+            );
 
-                if (!("IntersectionObserver" in window)) {
-                    elements.forEach(element =>
-                        element.classList.add("is-visible")
-                    );
-                    return;
-                }
+            if (!("IntersectionObserver" in window)) {
+                elements.forEach(element =>
+                    element.classList.add("is-visible")
+                );
+                return;
+            }
 
-                const observer = new IntersectionObserver((entries) => {
-
+            const observer = new IntersectionObserver(
+                entries => {
                     entries.forEach(entry => {
-
                         if (entry.isIntersecting) {
                             entry.target.classList.add("is-visible");
                             observer.unobserve(entry.target);
                         }
-
                     });
+                },
+                { threshold: 0.12 }
+            );
 
-                }, {
-                    threshold: 0.12
-                });
+            elements.forEach(element => observer.observe(element));
 
-                elements.forEach(element => observer.observe(element));
-
-            });
+        });
     </script>
-
-</body>
-</html>
+}

@@ -405,3 +405,18 @@
         border-bottom: 1px solid rgba(232, 232, 240, 0.6);
     }
 }
+
+/* Dashboard breadcrumb spacing */
+
+.sn-admin-dashboard-page .sn-dashboard-heading--compact {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+    /* Move dashboard content downward */
+    .sn-admin-dashboard-page .sn-dashboard-heading--compact::after {
+        content: "";
+        display: block;
+        height: 45px;
+    }
+

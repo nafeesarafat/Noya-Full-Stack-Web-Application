@@ -536,13 +536,19 @@
             </div>
 
             <a href="/admin/support"
-               class="sn-nav-link @(isSupport ? "sn-nav-active" : "")">
+               class="sn-nav-link sn-support-nav @(isSupport ? "sn-nav-active" : "")">
 
                 <svg class="sn-icon">
                     <use href="#sn-icon-headset"></use>
                 </svg>
 
                 <span>Support Inbox</span>
+
+                <span id="snSupportUnreadBadge"
+                      class="sn-support-unread-badge"
+                      hidden>
+                    0
+                </span>
 
             </a>
 
