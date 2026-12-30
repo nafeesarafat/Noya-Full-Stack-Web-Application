@@ -9,6 +9,7 @@ using NewProject.Api.Services;
 using Microsoft.OpenApi.Models;
 
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
@@ -55,6 +56,7 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ProfileImageStorage>();
 builder.Services.AddScoped<GmailEmailSender>();
 builder.Services.AddScoped<AdminAccountSeeder>();
+builder.Services.AddScoped<NotificationService>();
 
 // invoice service
 builder.Services.AddScoped<InvoicePdfService>();
@@ -104,22 +106,39 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider
         .GetRequiredService<AppDbContext>();
 
-    if (!await db.Database.CanConnectAsync())
+    // Apply pending schema changes when database is reachable.
+    using (var serviceScope = app.Services.CreateScope())
     {
-        app.Logger.LogError(
-            "The configured SQL Server database is unreachable. " +
-            "Skipping migrations and admin seeding; database-backed endpoints " +
-            "will remain unavailable until SQL Server access is fixed.");
-    }
-    else
-    {
-        await db.Database.MigrateAsync();
+        var database = serviceScope.ServiceProvider
+            .GetRequiredService<AppDbContext>();
 
-        // Create built-in admin account if it does not exist.
-        var seeder = scope.ServiceProvider
-            .GetRequiredService<AdminAccountSeeder>();
+        try
+        {
+            await database.Database.OpenConnectionAsync();
+            await database.Database.CloseConnectionAsync();
 
-        await seeder.SeedAsync();
+            app.Logger.LogInformation(
+                "Successfully connected to SQL Server database.");
+
+            app.Logger.LogInformation(
+                "Applying pending EF Core migrations...");
+
+            await database.Database.MigrateAsync();
+
+            app.Logger.LogInformation(
+                "Database migrations completed.");
+
+            var seeder = serviceScope.ServiceProvider
+                .GetRequiredService<AdminAccountSeeder>();
+
+            await seeder.SeedAsync();
+        }
+        catch (Exception ex)
+        {
+            app.Logger.LogError(
+                ex,
+                "Database initialization failed. Check SQL Server connection or migrations.");
+        }
     }
 }
 

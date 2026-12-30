@@ -1,4 +1,4 @@
-﻿@using System
+@using System
 @using System.IO
 @using System.Linq
 @using System.Collections.Generic
@@ -54,6 +54,7 @@
         : "A";
 
     var isDashboard = currentPath == "/dashboard";
+    var isNotifications = currentPath == "/notifications";
 
     var isAddProduct = currentPath == "/addproduct";
     var isProductForm = currentPath.Contains("/products/form");
@@ -129,6 +130,11 @@
         <rect x="3" y="12" width="4" height="7" rx="2" />
         <rect x="17" y="12" width="4" height="7" rx="2" />
         <path d="M17 19c-1 2-3 2-5 2" />
+    </symbol>
+
+    <symbol id="sn-icon-bell" viewBox="0 0 24 24">
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
     </symbol>
 
     <symbol id="sn-icon-store" viewBox="0 0 24 24">
@@ -288,6 +294,27 @@
                 <span>Dashboard</span>
 
             </a>
+
+            <button type="button"
+                    class="sn-nav-link sn-notif-nav @(isNotifications ? "sn-nav-active" : "")"
+                    data-open-notification-panel
+                    aria-controls="noyaNotifPanel"
+                    aria-expanded="false">
+
+                <svg class="sn-icon">
+                    <use href="#sn-icon-bell"></use>
+                </svg>
+
+                <span>Notifications</span>
+
+                <span id="snNotifUnreadBadge"
+                      class="sn-support-unread-badge sn-notif-unread-badge"
+                      data-notif-unread-badge
+                      hidden>
+                    0
+                </span>
+
+            </button>
 
         </div>
 
@@ -724,3 +751,5 @@
     </div>
 
 </aside>
+
+<partial name="Admin/_AdminNotificationPanel" />

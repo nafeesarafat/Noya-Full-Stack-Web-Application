@@ -1,4 +1,4 @@
-﻿
+
 document.addEventListener("DOMContentLoaded", () => {
     const root = document.getElementById("noyaAdminMessenger");
     if (!root) return;
@@ -384,7 +384,27 @@ document.addEventListener("DOMContentLoaded", () => {
         await openConversation(id);
     }
 
-    loadInbox();
+    let pendingConversationId = (() => {
+        const raw = new URLSearchParams(window.location.search).get("conversationId");
+        const parsed = Number.parseInt(raw || "", 10);
+        return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+    })();
+
+    async function initInbox() {
+        await loadInbox();
+
+        if (pendingConversationId) {
+            const targetId = pendingConversationId;
+            pendingConversationId = null;
+
+            const exists = conversations.some(item => item.id === targetId);
+            if (exists) {
+                await openConversation(targetId);
+            }
+        }
+    }
+
+    initInbox();
 
     // Update incoming conversations.
     setInterval(loadInbox, 5000);

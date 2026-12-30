@@ -6,6 +6,7 @@ public class Notification
 {
     public int Id { get; set; }
 
+    // Notification recipient
     public int? UserId { get; set; }
 
     [Required, MaxLength(150)]
@@ -17,7 +18,18 @@ public class Notification
     [MaxLength(30)]
     public string Type { get; set; } = "Information";
 
-    public bool IsRead { get; set; }
+    // Optional navigation destination
+    [MaxLength(500)]
+    public string? ActionUrl { get; set; }
 
-    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    // Related existing entity ID
+    public int? ReferenceId { get; set; }
+
+    [MaxLength(50)]
+    public string? ReferenceType { get; set; }
+
+    public bool IsRead { get; set; } = false;
+
+    public DateTime CreatedAtUtc { get; set; }
+        = DateTime.UtcNow;
 }

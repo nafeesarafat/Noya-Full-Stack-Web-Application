@@ -1,5 +1,33 @@
-﻿@model NewProject.UI.Pages.DashboardModel
+@inject NewProject.UI.Services.NotificationApiClient NotificationApi
+@using Microsoft.AspNetCore.Http
 
+@model NewProject.UI.Pages.DashboardModel
+
+@{
+    var adminToken =
+        Context.Session.GetString("AuthToken");
+
+    var adminUnreadCount = 0;
+
+    if (!string.IsNullOrWhiteSpace(adminToken))
+    {
+        try
+        {
+            var result = await NotificationApi.GetAsync(
+                adminToken,
+                true,
+                page: 1,
+                pageSize: 1,
+                ct: Context.RequestAborted);
+
+            adminUnreadCount = result.UnreadCount;
+        }
+        catch (HttpRequestException)
+        {
+            adminUnreadCount = 0;
+        }
+    }
+}
 <header class="sn-topbar">
 
     <div class="sn-topbar-glass">
@@ -28,11 +56,25 @@
                 <span>Visit Store</span>
             </a>
 
-            <button type="button"
-                    class="sn-icon-button"
-                    aria-label="Notifications">
+            <a href="/notifications"
+               class="sn-icon-button noya-admin-notification-bell"
+               data-open-notification-panel
+               aria-controls="noyaNotifPanel"
+               aria-expanded="false"
+               aria-label="Notifications"
+               title="Notifications">
+
                 <i class="fa-regular fa-bell"></i>
-            </button>
+
+                <span class="noya-notification-badge"
+                      data-notif-unread-badge
+                      hidden="@(adminUnreadCount <= 0)">
+                    @(adminUnreadCount > 99
+                        ? "99+"
+                        : adminUnreadCount)
+                </span>
+
+            </a>
 
             <div class="sn-user-menu">
 

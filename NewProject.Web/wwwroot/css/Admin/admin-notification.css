@@ -1,0 +1,1552 @@
+/* =========================================================
+   NOYA ADMIN NOTIFICATION CENTER
+   Scoped to .noya-notification-page to prevent collisions
+   with Bootstrap and other Admin module stylesheets.
+========================================================= */
+
+/* ADMIN TOPBAR NOTIFICATION BELL & BADGE */
+
+.sn-topbar .noya-admin-notification-bell {
+    position: relative;
+    text-decoration: none;
+}
+
+.sn-topbar .noya-notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+    pointer-events: none;
+}
+
+.sn-topbar .noya-notification-badge[hidden] {
+    display: none !important;
+}
+
+/* ADMIN PAGE WORKSPACE */
+
+.noya-admin-notifications-main {
+    padding: 28px 0 40px;
+}
+
+.noya-notification-page {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 36px 40px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+    color: #0f172a;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+}
+
+.noya-notification-page *,
+.noya-notification-page *::before,
+.noya-notification-page *::after {
+    box-sizing: border-box;
+}
+
+.noya-notification-page .noya-svg-icon {
+    display: block;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* HEADER */
+
+.noya-notification-page .noya-notification-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 24px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.noya-notification-page .noya-notification-heading {
+    min-width: 0;
+}
+
+.noya-notification-page .noya-notification-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.noya-notification-page .noya-notification-eyebrow .noya-svg-icon {
+    width: 13px;
+    height: 13px;
+    color: #2563eb;
+}
+
+.noya-notification-page .noya-notification-heading h1 {
+    margin: 0;
+    padding: 0;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.noya-notification-page .noya-notification-heading p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* HEADER ACTIONS */
+
+.noya-notification-page .noya-notification-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.noya-notification-page .noya-notification-actions form {
+    margin: 0;
+}
+
+.noya-notification-page .noya-notification-action {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.noya-notification-page .noya-notification-action .noya-svg-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.noya-notification-page .noya-action-primary {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+}
+
+.noya-notification-page .noya-action-primary:hover:not(:disabled) {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+}
+
+.noya-notification-page .noya-action-primary:focus-visible,
+.noya-notification-page .noya-action-secondary:focus-visible,
+.noya-notification-page .noya-item-action:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.noya-notification-page .noya-action-primary:disabled {
+    background: #e2e8f0;
+    border-color: #e2e8f0;
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.noya-notification-page .noya-action-secondary {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+}
+
+.noya-notification-page .noya-action-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+/* STATISTICS CARDS */
+
+.noya-notification-page .noya-notification-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.noya-notification-page .noya-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.noya-notification-page .noya-summary-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.noya-notification-page .noya-summary-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.noya-notification-page .noya-summary-icon .noya-svg-icon {
+    width: 21px;
+    height: 21px;
+}
+
+.noya-notification-page .total-icon {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+}
+
+.noya-notification-page .unread-icon {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #2563eb;
+}
+
+.noya-notification-page .noya-summary-body {
+    min-width: 0;
+}
+
+.noya-notification-page .noya-summary-card strong {
+    display: block;
+    color: #0f172a;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.noya-notification-page .noya-summary-card span {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* SECTION HEADER */
+
+.noya-notification-page .noya-notification-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.noya-notification-page .noya-notification-section-header h2 {
+    margin: 0;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.noya-notification-page .noya-notification-section-header > div > span {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.noya-notification-page .noya-notification-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* NOTIFICATION LIST */
+
+.noya-notification-page .noya-notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.noya-notification-page .noya-notification-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 10px 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.noya-notification-page .noya-notification-item:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.noya-notification-page .noya-notification-item.is-unread {
+    background: #f8fbff;
+    border-color: #dbeafe;
+    border-left: 3px solid #2563eb;
+    padding-left: 18px;
+}
+
+.noya-notification-page .noya-notification-item.is-unread:hover {
+    background: #f1f7ff;
+    border-color: #bfdbfe;
+    border-left-color: #1d4ed8;
+}
+
+.noya-notification-page .noya-notification-item.is-read {
+    background: #ffffff;
+}
+
+.noya-notification-page .noya-notification-item.is-read:hover {
+    background: #fafbfc;
+}
+
+/* ACTIONABLE NOTIFICATION CARDS */
+
+.noya-notification-page .noya-notification-item.is-actionable {
+    cursor: pointer;
+}
+
+.noya-notification-page .noya-notification-item.is-actionable:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.noya-notification-page .noya-notification-item.is-actionable:hover {
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+}
+
+.noya-notification-page .noya-notification-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.noya-notification-page .noya-notification-title-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.noya-notification-page .noya-notification-open-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #2563eb;
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.72;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.noya-notification-page .noya-notification-open-hint .noya-svg-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.noya-notification-page .noya-notification-item.is-actionable:hover .noya-notification-open-hint {
+    opacity: 1;
+    transform: translateX(2px);
+}
+
+/* STATUS INDICATOR */
+
+.noya-notification-page .noya-notification-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.noya-notification-page .noya-unread-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+/* TYPE ICONS */
+
+.noya-notification-page .noya-notification-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #2563eb;
+}
+
+.noya-notification-page .noya-notification-icon .noya-svg-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.noya-notification-page .noya-notification-icon.type-order {
+    background: #eff6ff;
+    border-color: #dbeafe;
+    color: #2563eb;
+}
+
+.noya-notification-page .noya-notification-icon.type-shipping {
+    background: #eef2ff;
+    border-color: #e0e7ff;
+    color: #4f46e5;
+}
+
+.noya-notification-page .noya-notification-icon.type-support {
+    background: #ecfdf5;
+    border-color: #d1fae5;
+    color: #059669;
+}
+
+.noya-notification-page .noya-notification-icon.type-inventory {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #d97706;
+}
+
+.noya-notification-page .noya-notification-item.is-read .noya-notification-icon {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #64748b;
+}
+
+/* CONTENT */
+
+.noya-notification-page .noya-notification-content {
+    min-width: 0;
+}
+
+.noya-notification-page .noya-notification-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.noya-notification-page .noya-notification-title-row h3 {
+    margin: 0;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.noya-notification-page .noya-notification-item.is-read .noya-notification-title-row h3 {
+    color: #334155;
+    font-weight: 500;
+}
+
+.noya-notification-page .noya-unread-label,
+.noya-notification-page .noya-read-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.noya-notification-page .noya-unread-label {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.noya-notification-page .noya-read-label {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.noya-notification-page .noya-notification-content p {
+    margin: 5px 0 8px;
+    color: #475569;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.noya-notification-page .noya-notification-item.is-read .noya-notification-content p {
+    color: #64748b;
+}
+
+.noya-notification-page .noya-notification-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.noya-notification-page .noya-notification-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.noya-notification-page .noya-notification-date .noya-svg-icon {
+    width: 13px;
+    height: 13px;
+    color: #94a3b8;
+}
+
+.noya-notification-page .noya-notification-type {
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+/* ITEM ACTIONS */
+
+.noya-notification-page .noya-notification-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.noya-notification-page .noya-notification-item-actions form {
+    margin: 0;
+}
+
+.noya-notification-page .noya-item-action {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.noya-notification-page .noya-item-action .noya-svg-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.noya-notification-page .noya-mark-read {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.noya-notification-page .noya-mark-read:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.noya-notification-page .noya-delete {
+    color: #64748b;
+}
+
+.noya-notification-page .noya-delete:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+/* EMPTY STATE */
+
+.noya-notification-page .noya-notification-empty {
+    padding: 72px 24px;
+    text-align: center;
+    background: #fafbfc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+}
+
+.noya-notification-page .noya-empty-icon {
+    width: 68px;
+    height: 68px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #2563eb;
+}
+
+.noya-notification-page .noya-empty-icon .noya-svg-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.noya-notification-page .noya-notification-empty h3 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.noya-notification-page .noya-notification-empty p {
+    max-width: 380px;
+    margin: 0 auto;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* ERROR STATE */
+
+.noya-notification-page .noya-notification-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.noya-notification-page .noya-notification-error .noya-svg-icon {
+    width: 18px;
+    height: 18px;
+    color: #dc2626;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .noya-notification-page {
+        padding: 26px 24px 32px;
+    }
+
+    .noya-notification-page .noya-notification-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .noya-notification-page .noya-notification-item {
+        grid-template-columns: 8px 42px minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .noya-notification-page .noya-notification-status {
+        padding-top: 18px;
+    }
+
+    .noya-notification-page .noya-notification-item-actions {
+        grid-column: 3;
+        justify-content: flex-start;
+        margin-top: 4px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .noya-admin-notifications-main {
+        padding: 18px 0 28px;
+    }
+
+    .noya-notification-page {
+        padding: 20px 16px 24px;
+        border-radius: 12px;
+    }
+
+    .noya-notification-page .noya-notification-heading h1 {
+        font-size: 23px;
+    }
+
+    .noya-notification-page .noya-notification-actions {
+        width: 100%;
+    }
+
+    .noya-notification-page .noya-notification-actions form {
+        flex: 1 1 0;
+    }
+
+    .noya-notification-page .noya-notification-action {
+        width: 100%;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .noya-notification-page .noya-notification-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .noya-notification-page .noya-summary-card {
+        padding: 16px 18px;
+    }
+
+    .noya-notification-page .noya-notification-item {
+        grid-template-columns: 8px 38px minmax(0, 1fr);
+        gap: 10px 12px;
+        padding: 15px 14px;
+    }
+
+    .noya-notification-page .noya-notification-item.is-unread {
+        padding-left: 12px;
+    }
+
+    .noya-notification-page .noya-notification-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .noya-notification-page .noya-notification-icon .noya-svg-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .noya-notification-page .noya-notification-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .noya-notification-page .noya-item-action {
+        padding: 0 10px;
+    }
+}
+
+/* =========================================================
+   NOYA ADMIN SLIDE-OUT NOTIFICATION PANEL (SIDEBAR DRAWER)
+========================================================= */
+
+.noya-notif-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1240;
+    background: rgba(15, 23, 42, 0.36);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+.noya-notif-backdrop.is-open {
+    opacity: 1;
+}
+
+.noya-notif-backdrop[hidden] {
+    display: none !important;
+}
+
+.noya-notif-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1250;
+    width: min(420px, 100vw);
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-left: 1px solid #e2e8f0;
+    box-shadow: -12px 0 40px rgba(15, 23, 42, 0.14);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #0f172a;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.noya-notif-panel *,
+.noya-notif-panel *::before,
+.noya-notif-panel *::after {
+    box-sizing: border-box;
+}
+
+.noya-notif-panel [hidden] {
+    display: none !important;
+}
+
+.noya-notif-panel.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/* HEADER */
+
+.noya-notif-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, #073b9e 0%, #1d4ed8 100%);
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.noya-notif-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.noya-notif-panel-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.noya-notif-panel-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.noya-notif-panel-heading h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.noya-notif-panel-heading p {
+    margin: 2px 0 0;
+    color: rgba(229, 237, 255, 0.85);
+    font-size: 11.5px;
+    line-height: 1.3;
+}
+
+.noya-notif-unread-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.noya-notif-panel-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.noya-notif-icon-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.noya-notif-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.38);
+}
+
+.noya-notif-icon-btn:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.noya-notif-icon-btn.is-spinning i {
+    animation: noyaNotifSpin 0.7s linear infinite;
+}
+
+@keyframes noyaNotifSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* TOOLBAR */
+
+.noya-notif-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.noya-notif-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    background: #eef2f7;
+    border-radius: 8px;
+}
+
+.noya-notif-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 11px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #475569;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.noya-notif-tab:hover {
+    color: #0f172a;
+}
+
+.noya-notif-tab.is-active {
+    background: #ffffff;
+    color: #1d4ed8;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.noya-notif-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.noya-notif-bulk-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.noya-notif-text-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #2563eb;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.noya-notif-text-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.noya-notif-text-btn.is-danger {
+    color: #64748b;
+}
+
+.noya-notif-text-btn.is-danger:hover:not(:disabled) {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.noya-notif-text-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* BODY */
+
+.noya-notif-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 14px;
+    background: #ffffff;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.noya-notif-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.noya-notif-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+/* LOADING SKELETON */
+
+.noya-notif-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 0;
+}
+
+.noya-notif-skeleton {
+    height: 82px;
+    border-radius: 11px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: noyaNotifShimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes noyaNotifShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ERROR STATE */
+
+.noya-notif-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 4px;
+    padding: 20px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    text-align: center;
+}
+
+.noya-notif-error > i {
+    font-size: 22px;
+    color: #dc2626;
+}
+
+.noya-notif-retry-btn {
+    margin-top: 4px;
+    padding: 6px 14px;
+    border: 1px solid #fca5a5;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #b91c1c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.noya-notif-retry-btn:hover {
+    background: #fee2e2;
+}
+
+/* EMPTY STATE */
+
+.noya-notif-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    text-align: center;
+}
+
+.noya-notif-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #2563eb;
+    font-size: 22px;
+}
+
+.noya-notif-empty h3 {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 15.5px;
+    font-weight: 600;
+}
+
+.noya-notif-empty p {
+    margin: 0;
+    max-width: 260px;
+    color: #64748b;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+/* LIST & ITEMS */
+
+.noya-notif-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.noya-notif-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    background: #ffffff;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.noya-notif-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.noya-notif-card.is-unread {
+    background: #f8fbff;
+    border-color: #dbeafe;
+    border-left: 3px solid #2563eb;
+    padding-left: 11px;
+}
+
+.noya-notif-card.is-unread:hover {
+    background: #f1f7ff;
+    border-color: #bfdbfe;
+}
+
+.noya-notif-card.is-actionable {
+    cursor: pointer;
+}
+
+.noya-notif-card.is-actionable:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.08);
+}
+
+.noya-notif-card.is-actionable:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.noya-notif-card-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.noya-notif-card-title-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.noya-notif-card-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+}
+
+.noya-notif-card-icon.type-order {
+    background: #eff6ff;
+    border-color: #dbeafe;
+    color: #2563eb;
+}
+
+.noya-notif-card-icon.type-shipping {
+    background: #eef2ff;
+    border-color: #e0e7ff;
+    color: #4f46e5;
+}
+
+.noya-notif-card-icon.type-support {
+    background: #ecfdf5;
+    border-color: #d1fae5;
+    color: #059669;
+}
+
+.noya-notif-card-icon.type-inventory {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #d97706;
+}
+
+.noya-notif-card.is-read .noya-notif-card-icon {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #64748b;
+}
+
+.noya-notif-card-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.noya-notif-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.noya-notif-card-title {
+    margin: 0;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.noya-notif-card.is-read .noya-notif-card-title {
+    color: #334155;
+    font-weight: 500;
+}
+
+.noya-notif-dot {
+    width: 7px;
+    height: 7px;
+    min-width: 7px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.noya-notif-card-msg {
+    margin: 4px 0 8px;
+    color: #475569;
+    font-size: 12.25px;
+    line-height: 1.48;
+    overflow-wrap: anywhere;
+}
+
+.noya-notif-card.is-read .noya-notif-card-msg {
+    color: #64748b;
+}
+
+.noya-notif-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.noya-notif-card-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.noya-notif-time {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.noya-notif-type-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.noya-notif-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.noya-notif-mini-btn {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.noya-notif-mini-btn.is-read-btn:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+.noya-notif-mini-btn.is-delete-btn:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+.noya-notif-mini-btn.is-link-btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+/* FOOTER */
+
+.noya-notif-footer {
+    flex-shrink: 0;
+    padding: 12px 18px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.noya-notif-view-all {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 38px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1d4ed8;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.noya-notif-view-all:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+/* NOTIFICATION TOAST */
+
+.noya-notif-toast {
+    position: fixed;
+    bottom: 22px;
+    right: 24px;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.14);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s ease;
+    cursor: pointer;
+}
+
+.noya-notif-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.noya-notif-toast-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 16px;
+}
+
+.noya-notif-toast-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.noya-notif-toast-body strong {
+    display: block;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.noya-notif-toast-body span {
+    display: block;
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+
+.noya-notif-toast-close {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.noya-notif-toast-close:hover {
+    color: #dc2626;
+}
+
+body.noya-notif-panel-open {
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .noya-notif-panel {
+        width: 100vw;
+    }
+
+    .noya-notif-toast {
+        right: 12px;
+        bottom: 12px;
+    }
+}

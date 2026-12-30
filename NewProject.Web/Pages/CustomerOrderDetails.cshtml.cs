@@ -66,6 +66,12 @@ public class CustomerOrderDetailsModel : PageModel
                 return RedirectToPage("/LoginPage");
             }
 
+            if (ex.StatusCode ==
+                System.Net.HttpStatusCode.Forbidden)
+            {
+                return RedirectToPage("/LoginPage");
+            }
+
             ErrorMessage = ex.Message;
 
             return Page();

@@ -1,0 +1,147 @@
+@* Slide-over Notification Panel for the NOYA Admin Dashboard *@
+
+<div id="noyaNotifBackdrop"
+     class="noya-notif-backdrop"
+     hidden
+     aria-hidden="true"></div>
+
+<aside id="noyaNotifPanel"
+       class="noya-notif-panel"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="noyaNotifPanelTitle"
+       aria-hidden="true"
+       tabindex="-1">
+
+    <div id="noyaNotifAntiForgery" hidden>
+        @Html.AntiForgeryToken()
+    </div>
+
+    <!-- HEADER -->
+    <div class="noya-notif-panel-header">
+
+        <div class="noya-notif-panel-heading">
+            <div class="noya-notif-panel-icon" aria-hidden="true">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+
+            <div>
+                <div class="noya-notif-panel-title-row">
+                    <h2 id="noyaNotifPanelTitle">Notifications</h2>
+                    <span id="noyaNotifPanelUnreadPill"
+                          class="noya-notif-unread-pill"
+                          hidden>0</span>
+                </div>
+                <p>Live store alerts &amp; admin activity</p>
+            </div>
+        </div>
+
+        <div class="noya-notif-panel-header-actions">
+
+            <button type="button"
+                    id="noyaNotifRefreshBtn"
+                    class="noya-notif-icon-btn"
+                    title="Refresh notifications"
+                    aria-label="Refresh notifications">
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+
+            <button type="button"
+                    id="noyaNotifCloseBtn"
+                    class="noya-notif-icon-btn"
+                    title="Close panel"
+                    aria-label="Close notifications panel">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- FILTER TABS & BULK ACTIONS -->
+    <div class="noya-notif-toolbar">
+
+        <div class="noya-notif-tabs" role="tablist" aria-label="Filter notifications">
+            <button type="button"
+                    class="noya-notif-tab is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-notif-filter="all">
+                All
+            </button>
+
+            <button type="button"
+                    class="noya-notif-tab"
+                    role="tab"
+                    aria-selected="false"
+                    data-notif-filter="unread">
+                Unread
+                <span id="noyaNotifTabUnreadCount"
+                      class="noya-notif-tab-count"
+                      hidden>0</span>
+            </button>
+        </div>
+
+        <div class="noya-notif-bulk-actions">
+            <button type="button"
+                    id="noyaNotifMarkAllBtn"
+                    class="noya-notif-text-btn"
+                    title="Mark all as read"
+                    disabled>
+                <i class="fa-solid fa-check-double"></i>
+                <span>Mark all</span>
+            </button>
+
+            <button type="button"
+                    id="noyaNotifClearReadBtn"
+                    class="noya-notif-text-btn is-danger"
+                    title="Clear read notifications">
+                <i class="fa-regular fa-trash-can"></i>
+                <span>Clear read</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- BODY -->
+    <div id="noyaNotifBody" class="noya-notif-body">
+
+        <div id="noyaNotifLoading" class="noya-notif-loading" hidden>
+            <div class="noya-notif-skeleton"></div>
+            <div class="noya-notif-skeleton"></div>
+            <div class="noya-notif-skeleton"></div>
+        </div>
+
+        <div id="noyaNotifError" class="noya-notif-error" hidden role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="noyaNotifErrorMessage">Unable to load notifications.</span>
+            <button type="button"
+                    id="noyaNotifRetryBtn"
+                    class="noya-notif-retry-btn">
+                Retry
+            </button>
+        </div>
+
+        <div id="noyaNotifEmpty" class="noya-notif-empty" hidden>
+            <div class="noya-notif-empty-icon" aria-hidden="true">
+                <i class="fa-regular fa-bell-slash"></i>
+            </div>
+            <h3 id="noyaNotifEmptyTitle">You're all caught up!</h3>
+            <p id="noyaNotifEmptyText">New orders, inventory alerts, and customer updates will appear here.</p>
+        </div>
+
+        <div id="noyaNotifList"
+             class="noya-notif-list"
+             aria-live="polite"></div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="noya-notif-footer">
+        <a href="/notifications" class="noya-notif-view-all">
+            <span>View all notifications</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</aside>

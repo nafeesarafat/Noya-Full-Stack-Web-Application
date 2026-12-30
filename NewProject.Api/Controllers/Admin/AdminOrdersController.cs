@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
 using NewProject.Api.Models;
 using NewProject.Api.Models.AdminManagement;
+using NewProject.Api.Services;
 using System.Security.Claims;
 
 namespace NewProject.Api.Controllers;
@@ -15,10 +16,14 @@ namespace NewProject.Api.Controllers;
 public class AdminOrdersController : ControllerBase
 {
     private readonly AppDbContext _db;
+    private readonly NotificationService _notificationService;
 
-    public AdminOrdersController(AppDbContext db)
+    public AdminOrdersController(
+        AppDbContext db,
+        NotificationService notificationService)
     {
         _db = db;
+        _notificationService = notificationService;
     }
 
     private int AdminId =>
@@ -322,6 +327,36 @@ public class AdminOrdersController : ControllerBase
 
         order.Status = newStatus;
 
+        var statusMessage = newStatus switch
+        {
+            "Confirmed" =>
+                $"Your order {order.OrderNumber} has been confirmed.",
+
+            "Processing" =>
+                $"Your order {order.OrderNumber} is now being processed.",
+
+            "Shipped" =>
+                $"Your order {order.OrderNumber} has been shipped.",
+
+            "Delivered" =>
+                $"Your order {order.OrderNumber} has been delivered successfully.",
+
+            "Cancelled" =>
+                $"Your order {order.OrderNumber} has been cancelled.",
+
+            _ =>
+                $"Your order {order.OrderNumber} status has been updated to {newStatus}."
+        };
+
+        _notificationService.AddNotification(
+            order.UserId,
+            "Order Status Updated",
+            statusMessage,
+            "Order",
+            actionUrl: $"/my-orders/{order.Id}",
+            referenceId: order.Id,
+            referenceType: "Order");
+
         if (shipment != null)
         {
             if (newStatus == "Delivered")
@@ -451,6 +486,15 @@ public class AdminOrdersController : ControllerBase
 
         _db.Shipments.Add(shipment);
 
+        _notificationService.AddNotification(
+    order.UserId,
+    "Shipment Created",
+    $"Your order {order.OrderNumber} is being prepared for shipment. Tracking number: {shipment.TrackingNumber}.",
+    "Shipping",
+    actionUrl: $"/my-orders/{order.Id}",
+    referenceId: order.Id,
+    referenceType: "Order");
+
         _db.ShipmentEvents.Add(new ShipmentEvent
         {
             Shipment = shipment,
@@ -535,6 +579,39 @@ public class AdminOrdersController : ControllerBase
         }
 
         shipment.Status = request.Status;
+
+        var trackingMessage = request.Status switch
+        {
+            "Preparing" =>
+                $"Your order {order.OrderNumber} is being prepared.",
+
+            "PickedUp" =>
+                $"Your order {order.OrderNumber} has been picked up by the delivery service.",
+
+            "InTransit" =>
+                $"Your order {order.OrderNumber} is on the way.",
+
+            "OutForDelivery" =>
+                $"Your order {order.OrderNumber} is out for delivery.",
+
+            "Delivered" =>
+                $"Your order {order.OrderNumber} has been delivered.",
+
+            "Cancelled" =>
+                $"The shipment for order {order.OrderNumber} has been cancelled.",
+
+            _ =>
+                $"Your shipment status has been updated to {request.Status}."
+        };
+
+        _notificationService.AddNotification(
+            order.UserId,
+            "Shipment Tracking Updated",
+            trackingMessage,
+            "Shipping",
+            actionUrl: $"/my-orders/{order.Id}",
+            referenceId: order.Id,
+            referenceType: "Order");
 
         if (request.Status == "PickedUp" &&
             !shipment.ShippedAtUtc.HasValue)

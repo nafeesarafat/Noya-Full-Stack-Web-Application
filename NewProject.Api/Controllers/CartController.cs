@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
@@ -19,14 +19,18 @@ public class CartController : ControllerBase
     private readonly OrderInvoiceEmailService _invoiceEmailService;
     private readonly ILogger<CartController> _logger;
 
+    private readonly NotificationService _notificationService;
+
     public CartController(
-        AppDbContext db,
-        OrderInvoiceEmailService invoiceEmailService,
-        ILogger<CartController> logger)
+    AppDbContext db,
+    OrderInvoiceEmailService invoiceEmailService,
+    ILogger<CartController> logger,
+    NotificationService notificationService)
     {
         _db = db;
         _invoiceEmailService = invoiceEmailService;
         _logger = logger;
+        _notificationService = notificationService;
     }
 
     private int CustomerId =>
@@ -239,7 +243,18 @@ public class CartController : ControllerBase
                 Subtotal = subtotal
             });
 
+            var previousStock = product.StockQuantity;
+
             product.StockQuantity -= cartItem.Quantity;
+
+            await _notificationService.CheckInventoryThreshold(
+                product.Name,
+                product.SKU,
+                previousStock,
+                product.StockQuantity,
+                product.MinimumStockLevel,
+                ct,
+                productId: product.Id);
 
 
             _db.StockMovements.Add(new StockMovement
@@ -268,8 +283,35 @@ public class CartController : ControllerBase
 
         _db.CartItems.RemoveRange(cart.Items);
 
-        // Save order in database
-        await _db.SaveChangesAsync(ct);
+        // Save order first inside a transaction so order.Id is generated
+        // before creating actionable notifications that link to this order.
+        await using (var transaction = await _db.Database.BeginTransactionAsync(ct))
+        {
+            await _db.SaveChangesAsync(ct);
+
+            // Customer notification
+            _notificationService.AddNotification(
+                CustomerId,
+                "Order Placed Successfully",
+                $"Your order {order.OrderNumber} has been placed successfully. Total amount: {order.TotalAmount:N2}.",
+                "Order",
+                actionUrl: $"/my-orders/{order.Id}",
+                referenceId: order.Id,
+                referenceType: "Order");
+
+            // Admin notification
+            await _notificationService.AddAdminNotification(
+                "New Order Received",
+                $"A new order {order.OrderNumber} has been placed. Order amount: {order.TotalAmount:N2}.",
+                "Order",
+                ct,
+                actionUrl: $"/admin/orders/details/{order.Id}",
+                referenceId: order.Id,
+                referenceType: "Order");
+
+            await _db.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
+        }
 
         // Send invoice email
         bool invoiceEmailSent = false;

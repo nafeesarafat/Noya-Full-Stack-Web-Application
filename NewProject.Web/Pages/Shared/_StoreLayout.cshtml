@@ -2,6 +2,7 @@
 @using NewProject.UI.Models
 @inject NewProject.UI.Services.ShoppingApiClient ShoppingApi
 @inject IConfiguration Configuration
+@inject NewProject.UI.Services.NotificationApiClient NotificationApi
 
 @{
     var token = Context.Session.GetString("AuthToken");
@@ -54,6 +55,32 @@
     }
 }
 
+@* Notification Count *@
+@{
+    var notificationUnreadCount = 0;
+
+    if (isCustomer || isAdmin)
+    {
+        try
+        {
+            var notificationResult =
+                await NotificationApi.GetAsync(
+                    token!,
+                    isAdmin,
+                    page: 1,
+                    pageSize: 1,
+                    ct: Context.RequestAborted);
+
+            notificationUnreadCount =
+                notificationResult.UnreadCount;
+        }
+        catch (HttpRequestException)
+        {
+            notificationUnreadCount = 0;
+        }
+    }
+}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -93,7 +120,7 @@
     <link rel="stylesheet" href="~/css/store-gaming.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/auth-login.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/store-support-widget.css" asp-append-version="true" />
-
+    <link rel="stylesheet" href="~/css/notification-center.css" asp-append-version="true" />
 
     <!-- Customer Pages CSS -->
     <link rel="stylesheet" href="~/css/store-account-profile.css" asp-append-version="true" />
@@ -235,6 +262,26 @@
 
                 @if (isCustomer)
                     {
+                        @if (isCustomer || isAdmin)
+{
+    <a asp-page="/Notifications"
+       class="noya-notification-bell"
+       aria-label="Notifications"
+       title="Notifications">
+
+        <i class="fa-regular fa-bell"></i>
+
+        @if (notificationUnreadCount > 0)
+        {
+            <span class="noya-notification-badge">
+                @(notificationUnreadCount > 99
+                    ? "99+"
+                    : notificationUnreadCount)
+            </span>
+        }
+
+    </a>
+}
                         <!-- CUSTOMER ACCOUNT -->
                         <details class="profile-menu-wrapper">
 

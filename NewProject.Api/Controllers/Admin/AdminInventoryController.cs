@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
 using NewProject.Api.Models.AdminManagement;
+using NewProject.Api.Services;
 using System.Security.Claims;
 
 namespace NewProject.Api.Controllers;
@@ -14,10 +15,14 @@ namespace NewProject.Api.Controllers;
 public class AdminInventoryController : ControllerBase
 {
     private readonly AppDbContext _db;
+    private readonly NotificationService _notificationService;
 
-    public AdminInventoryController(AppDbContext db)
+    public AdminInventoryController(
+        AppDbContext db,
+        NotificationService notificationService)
     {
         _db = db;
+        _notificationService = notificationService;
     }
 
     private int AdminId =>
@@ -209,6 +214,7 @@ public class AdminInventoryController : ControllerBase
 
         var previous = product.StockQuantity;
 
+
         int updated;
 
         try
@@ -231,6 +237,15 @@ public class AdminInventoryController : ControllerBase
 
         product.StockQuantity = updated;
         product.UpdatedAtUtc = DateTime.UtcNow;
+
+        await _notificationService.CheckInventoryThreshold(
+    product.Name,
+    product.SKU,
+    previous,
+    updated,
+    product.MinimumStockLevel,
+    ct,
+    productId: product.Id);
 
         _db.StockMovements.Add(new StockMovement
         {

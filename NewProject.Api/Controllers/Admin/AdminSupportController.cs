@@ -1,10 +1,11 @@
 
-using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
 using NewProject.Api.Models.AdminManagement;
+using NewProject.Api.Services;
+using System.ComponentModel.DataAnnotations;
 
 namespace NewProject.Api.Controllers.Admin;
 
@@ -15,10 +16,16 @@ public class AdminSupportController : ControllerBase
 {
     private readonly AppDbContext _db;
 
-    public AdminSupportController(AppDbContext db)
+    private readonly NotificationService _notificationService;
+
+    public AdminSupportController(
+        AppDbContext db,
+        NotificationService notificationService)
     {
         _db = db;
-    }
+        _notificationService = notificationService;
+    } 
+
 
     // =========================================
     // MESSENGER ADMIN INBOX
@@ -223,6 +230,9 @@ public class AdminSupportController : ControllerBase
                 Title = "New NOYA Support reply",
                 Message = "Our support team has replied to your conversation.",
                 Type = "Support",
+                ActionUrl = "/my-support",
+                ReferenceId = conversation.Id,
+                ReferenceType = "SupportConversation",
                 CreatedAtUtc = now
             });
         }

@@ -1,7 +1,9 @@
 
 using NewProject.UI.Services;
 
+
 var builder = WebApplication.CreateBuilder(args);
+
 
 builder.Services.AddRazorPages();
 
@@ -28,6 +30,12 @@ builder.Services.AddHttpClient<AdminDashboardApiClient>(
         client.BaseAddress = new Uri(apiBaseUrl);
     });
 
+// NOTIFICATION API
+builder.Services.AddHttpClient<NotificationApiClient>(
+    client =>
+    {
+        client.BaseAddress = new Uri(apiBaseUrl);
+    });
 // SESSION
 
 builder.Services.AddSession(options =>

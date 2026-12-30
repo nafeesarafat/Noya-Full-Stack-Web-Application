@@ -1,12 +1,13 @@
-﻿
-using System.Security.Claims;
-using System.ComponentModel.DataAnnotations;
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NewProject.Api.Data;
 using NewProject.Api.Models;
 using NewProject.Api.Models.AdminManagement;
+using NewProject.Api.Services;
+using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 
 namespace NewProject.Api.Controllers;
 
@@ -15,10 +16,14 @@ namespace NewProject.Api.Controllers;
 public class SupportController : ControllerBase
 {
     private readonly AppDbContext _db;
+    private readonly NotificationService _notificationService;
 
-    public SupportController(AppDbContext db)
+    public SupportController(
+        AppDbContext db,
+        NotificationService notificationService)
     {
         _db = db;
+        _notificationService = notificationService;
     }
 
     private int? CurrentUserId
@@ -210,6 +215,15 @@ public class SupportController : ControllerBase
         };
 
         _db.SupportChatMessages.Add(message);
+
+        await _notificationService.AddAdminNotification(
+    "New Customer Support Message",
+    $"{user.FullName} has sent a new support message.",
+    "Support",
+    ct,
+    actionUrl: $"/admin/support?conversationId={conversation.Id}",
+    referenceId: conversation.Id,
+    referenceType: "SupportConversation");
 
         await _db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
